@@ -21,13 +21,13 @@ supported_versions:
 - '3.12'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:40Z'
+  at: '2026-11-30T06:35:42Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/tree/a626b55c89abbf9750c2be19ad779fbf73db50a5
+  resource: https://github.com/scalar-labs/docs-scalardl/tree/52db30106f6ed9140a64d1955b539f57ece940e4
   title: ScalarDL documentation repository
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-11-19T12:01:08Z'
+  last_modified: '2026-11-26T05:08:45Z'
 ---
 
 # ScalarDL
@@ -38,9 +38,9 @@ Byzantine-fault-detection middleware that makes database state tamper-evident. C
 
 | Version | Newest patch | Maintenance | Concepts | Docs |
 |---|---|---|---|---|
-| [3.14 (latest)](./3.14/index.md) | 3.14.2 | supported | 140 | https://scalardl.scalar-labs.com/docs/latest/ |
-| [3.13](./3.13/index.md) | 3.13.2 | supported | 143 | https://scalardl.scalar-labs.com/docs/3.13/ |
-| [3.12](./3.12/index.md) | 3.12.5 | supported | 141 | https://scalardl.scalar-labs.com/docs/3.12/ |
+| [3.14 (latest)](./3.14/index.md) | 3.14.3 | supported | 140 | https://scalardl.scalar-labs.com/docs/latest/ |
+| [3.13](./3.13/index.md) | 3.13.3 | supported | 143 | https://scalardl.scalar-labs.com/docs/3.13/ |
+| [3.12](./3.12/index.md) | 3.12.6 | supported | 141 | https://scalardl.scalar-labs.com/docs/3.12/ |
 | [3.11](./3.11/index.md) | 3.11.5 | unmaintained | 127 | https://scalardl.scalar-labs.com/docs/3.11/ |
 | [3.10](./3.10/index.md) | 3.10.5 | unmaintained | 132 | https://scalardl.scalar-labs.com/docs/3.10/ |
 

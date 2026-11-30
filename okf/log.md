@@ -268,3 +268,12 @@ generated:
 - ScalarDB PostgreSQL Frontend 3.20 (new, 14 concepts)
 - ScalarDB Community 3.13 (rebuilt, 35 concepts)
 
+## 2026-11-30T06:35:46Z
+
+- ScalarDB 3.20 (rebuilt, 207 concepts)
+- ScalarDB 3.16 (rebuilt, 201 concepts)
+- ScalarDL 3.14 (rebuilt, 140 concepts)
+- ScalarDB Saga 3.20 (rebuilt, 15 concepts)
+- ScalarDB PostgreSQL Frontend 3.20 (rebuilt, 14 concepts)
+- ScalarDB Community 3.13 (rebuilt, 35 concepts)
+

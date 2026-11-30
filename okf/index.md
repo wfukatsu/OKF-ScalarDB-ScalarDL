@@ -11,10 +11,10 @@ tags:
 - scalardb-postgres-frontend
 - bundle-root
 status: stable
-concept_count: 2385
+concept_count: 2383
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:45Z'
+  at: '2026-11-30T06:35:46Z'
 ---
 
 # ScalarDB / ScalarDL Knowledge Bundle
@@ -32,7 +32,7 @@ An OKF bundle containing the ScalarDB and ScalarDL product documentation publish
 
 | Product | Latest | Versions | Concepts |
 |---|---|---|---|
-| [ScalarDB](./products/scalardb/index.md) | 3.20 | 3.20, 3.19, 3.18, 3.17, 3.16, 3.15, 3.14 | 1395 |
+| [ScalarDB](./products/scalardb/index.md) | 3.20 | 3.20, 3.19, 3.18, 3.17, 3.16, 3.15, 3.14 | 1393 |
 | [ScalarDL](./products/scalardl/index.md) | 3.14 | 3.14, 3.13, 3.12, 3.11, 3.10 | 683 |
 | [ScalarDB Saga](./products/scalardb-saga/index.md) | 3.20 | 3.20, 3.19 | 24 |
 | [ScalarDB PostgreSQL Frontend](./products/scalardb-postgres-frontend/index.md) | 3.20 | 3.20 | 14 |

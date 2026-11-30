@@ -14,7 +14,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.14'
-patch_version: 3.14.2
+patch_version: 3.14.3
 doc_id: helm-charts/getting-started-scalardb
 lifecycle_phase: operate
 editions:
@@ -24,13 +24,13 @@ feature_status:
 - Deprecated
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:40Z'
+  at: '2026-11-30T06:35:42Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/a626b55c89abbf9750c2be19ad779fbf73db50a5/docs/helm-charts/getting-started-scalardb.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/52db30106f6ed9140a64d1955b539f57ece940e4/docs/helm-charts/getting-started-scalardb.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-11-19T12:01:08Z'
+  last_modified: '2026-11-26T05:08:45Z'
 ---
 
 # [Deprecated] Getting Started with Helm Charts (ScalarDB Server)

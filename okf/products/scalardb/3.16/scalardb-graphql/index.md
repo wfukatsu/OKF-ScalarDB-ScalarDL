@@ -7,12 +7,12 @@ tags:
 - scalardb
 - v3.16
 - index
-status: stable
+status: deprecated
 product: scalardb
 version: '3.16'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-11-30T06:35:38Z'
 ---
 
 # Scalardb Graphql
@@ -23,5 +23,5 @@ Section overview: [ScalarDB GraphQL Overview](./section-home.md)
 
 ## Concepts
 
-- [How to run two-phase commit transaction](./how-to-run-two-phase-commit-transaction.md) — ScalarDB GraphQL supports two-phase commit style transactions called Two-phase Commit Transactions. With Two-phase Commit Transactions, you can execute a transaction that spans multiple processes/applications (e.g., Microservices). We name...
+- [How to run two-phase commit transaction](./how-to-run-two-phase-commit-transaction.md) — The two-phase commit (2PC) interface is deprecated as of ScalarDB 3.19 and will be removed in a future release.
 - [ScalarDB GraphQL Error Codes](./scalardb-graphql-status-codes.md) — This page provides a list of error codes in ScalarDB GraphQL.

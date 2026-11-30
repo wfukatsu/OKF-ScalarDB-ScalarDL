@@ -9,11 +9,12 @@ tags:
 - phase:implement
 - section:develop
 - edition:enterprise-premium
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: scalardb-cluster/encrypt-data-at-rest
 lifecycle_phase: implement
 breadcrumb:
@@ -24,13 +25,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-11-30T06:35:38Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/scalardb-cluster/encrypt-data-at-rest.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/9788cd6df85133c5c695e77fb9463cb784c64192/versioned_docs/version-3.16/scalardb-cluster/encrypt-data-at-rest.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-11-27T09:15:02Z'
 ---
 
 # Encrypt Data at Rest
@@ -132,7 +133,7 @@ There are some limitations to the encryption feature:
 - Primary-key columns (partition-key columns and clustering-key columns) cannot be encrypted.
 - Secondary-index columns cannot be encrypted.
 - Encrypted columns cannot be specified in the WHERE clauses or ORDER BY clauses.
-- Encrypted columns are stored in the underlying database as the BLOB type, so encrypted columns that are larger than the maximum size of the BLOB type cannot be stored. To see if the database you're using has a maximum size for the BLOB type, see [Database Adapters](../database-adapters.md).
+- Encrypted columns are stored in the underlying database as the `BLOB` type, so encrypted columns that are larger than the maximum size of the `BLOB` type cannot be stored. To see if the database you're using has a maximum size for the `BLOB` type, see [Database Adapters](../database-adapters.md).
 
 ## Wire encryption
 
@@ -153,7 +154,7 @@ This tutorial explains how to encrypt data stored through ScalarDB by using Hash
 
 :::warning
 
-You need to have a license key (trial license or commercial license) to use ScalarDB Cluster. If you don't have a license key, please [contact us](https://www.scalar-labs.com/contact-us).
+You need to have a license key (trial license or commercial license) to use ScalarDB Cluster. If you don't have a license key, you can use a ready-to-use trial license key by following [How to Configure a Trial License Key](../scalar-licensing/trial.md). To obtain a commercial license, please [contact us](https://www.scalar-labs.com/contact-us).
 
 :::
 
@@ -187,7 +188,7 @@ scalar.db.cluster.node.licensing.license_check_cert_pem=<LICENSE_CHECK_CERT_PEM>
 
 ### Step 3. Create the Docker Compose configuration file
 
-Create the following configuration file as `docker-compose.yaml`.
+Create the following configuration file as `docker-compose.yaml`, replacing `<X.Y.Z>` with the version of ScalarDB Cluster that you want to use.
 
 ```yaml
 services:
@@ -218,7 +219,7 @@ services:
 
   scalardb-cluster-standalone:
     container_name: "scalardb-cluster-node"
-    image: "ghcr.io/scalar-labs/scalardb-cluster-node-byol-premium:3.16.6"
+    image: "ghcr.io/scalar-labs/scalardb-cluster-node-byol-premium:<X.Y.Z>"
     ports:
       - 60053:60053
       - 9080:9080
@@ -264,7 +265,7 @@ It may take a few minutes for ScalarDB Cluster to fully start.
 
 ### Step 7. Connect to ScalarDB Cluster
 
-To connect to ScalarDB Cluster, this tutorial uses the SQL CLI, a tool for connecting to ScalarDB Cluster and executing SQL queries. You can download the SQL CLI from the [ScalarDB releases page](https://github.com/scalar-labs/scalardb/releases).
+To connect to ScalarDB Cluster, this tutorial uses the SQL CLI, a tool for connecting to ScalarDB Cluster and executing SQL queries. Download the version of the SQL CLI that matches the version of ScalarDB Cluster that you're using from the [ScalarDB releases page](https://github.com/scalar-labs/scalardb/releases).
 
 Create a configuration file named `scalardb-cluster-sql-cli.properties`. This file will be used to connect to ScalarDB Cluster by using the SQL CLI.
 
@@ -273,10 +274,10 @@ scalar.db.sql.connection_mode=cluster
 scalar.db.sql.cluster_mode.contact_points=indirect:localhost
 ```
 
-Then, start the SQL CLI by running the following command.
+Then, start the SQL CLI by running the following command, replacing `<X.Y.Z>` with the version that you previously downloaded.
 
 ```console
-java -jar scalardb-cluster-sql-cli-3.16.6-all.jar --config scalardb-cluster-sql-cli.properties
+java -jar scalardb-cluster-sql-cli-<X.Y.Z>-all.jar --config scalardb-cluster-sql-cli.properties
 ```
 
 To begin, create the Coordinator tables required for ScalarDB transaction execution.

@@ -11,11 +11,12 @@ tags:
 - edition:community
 - edition:enterprise-standard
 - edition:enterprise-premium
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: scalardb-mcp-server/getting-started-with-scalardb-mcp-server
 lifecycle_phase: implement
 breadcrumb:
@@ -29,13 +30,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-11-30T06:35:38Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/scalardb-mcp-server/getting-started-with-scalardb-mcp-server.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/9788cd6df85133c5c695e77fb9463cb784c64192/versioned_docs/version-3.16/scalardb-mcp-server/getting-started-with-scalardb-mcp-server.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-11-27T09:15:02Z'
 ---
 
 # Getting Started with ScalarDB MCP Server
@@ -164,10 +165,10 @@ For MCP clients with command-line server management (for example, the Claude Cod
 
 Docker images are available from the [ScalarDB MCP Server container registry](https://github.com/scalar-labs/scalardb-mcp-server/pkgs/container/scalardb-mcp-server).
 
-You can pull the Docker image from the container registry by running the following command. Be sure to replace `<VERSION>` with the version that you want to use.
+You can pull the Docker image from the container registry by running the following command. Be sure to replace `<X.Y.Z>` with the version that you want to use.
 
 ```bash
-docker pull ghcr.io/scalar-labs/scalardb-mcp-server:<VERSION>
+docker pull ghcr.io/scalar-labs/scalardb-mcp-server:<X.Y.Z>
 ```
 
 #### Step 3: Choose your ScalarDB deployment type
@@ -179,7 +180,7 @@ Run the following command to add the MCP server:
 ```bash
 claude mcp add scalardb -- docker run --rm -i \
   --name scalardb-mcp-server \
-  ghcr.io/scalar-labs/scalardb-mcp-server:<VERSION> \
+  ghcr.io/scalar-labs/scalardb-mcp-server:<X.Y.Z> \
   --scalar.mcp.db.server.tool.mode=SQL \
   --scalar.db.transaction_manager=cluster \
   --scalar.db.contact_points=indirect:host.docker.internal \
@@ -238,7 +239,7 @@ Run the following command to add the MCP server:
 ```bash
 claude mcp add scalardb -- docker run --rm -i \
   --name scalardb-mcp-server \
-  ghcr.io/scalar-labs/scalardb-mcp-server:<VERSION> \
+  ghcr.io/scalar-labs/scalardb-mcp-server:<X.Y.Z> \
   --scalar.mcp.db.server.tool.mode=CRUD \
   --scalar.db.transaction_manager=consensus-commit \
   --scalar.db.storage=multi-storage \
@@ -284,7 +285,7 @@ Run the following command to add the MCP server:
 
 ```bash
 claude mcp add scalardb \
-  -- java -jar /path/to/scalardb-mcp-server-<VERSION>.jar \
+  -- java -jar /path/to/scalardb-mcp-server-<X.Y.Z>.jar \
   --scalar.mcp.db.server.tool.mode=SQL \
   --scalar.db.transaction_manager=cluster \
   --scalar.db.contact_points=indirect:localhost \
@@ -333,7 +334,7 @@ Run the following command to add the MCP server:
 
 ```bash
 claude mcp add scalardb \
-  -- java -jar /path/to/scalardb-mcp-server-<VERSION>.jar \
+  -- java -jar /path/to/scalardb-mcp-server-<X.Y.Z>.jar \
   --scalar.mcp.db.server.tool.mode=CRUD \
   --scalar.db.transaction_manager=consensus-commit \
   --scalar.db.storage=multi-storage \
@@ -368,10 +369,10 @@ The examples below use the configuration format for Claude Desktop, but most MCP
 
 Docker images are available from the [ScalarDB MCP Server container registry](https://github.com/scalar-labs/scalardb-mcp-server/pkgs/container/scalardb-mcp-server).
 
-You can pull the Docker image from the container registry by running the following command. Be sure to replace `<VERSION>` with the version that you want to use.
+You can pull the Docker image from the container registry by running the following command. Be sure to replace `<X.Y.Z>` with the version that you want to use.
 
 ```bash
-docker pull ghcr.io/scalar-labs/scalardb-mcp-server:<VERSION>
+docker pull ghcr.io/scalar-labs/scalardb-mcp-server:<X.Y.Z>
 ```
 
 #### Step 3: Choose your ScalarDB deployment type
@@ -390,7 +391,7 @@ Add the following to your MCP client configuration file:
         "-i",
         "--rm",
         "--name", "scalardb-mcp-server",
-        "ghcr.io/scalar-labs/scalardb-mcp-server:<VERSION>",
+        "ghcr.io/scalar-labs/scalardb-mcp-server:<X.Y.Z>",
         "--scalar.db.transaction_manager=cluster",
         "--scalar.db.contact_points=indirect:host.docker.internal",
         "--scalar.db.contact_port=60053",
@@ -460,7 +461,7 @@ Add the following to your MCP client configuration file:
         "-i",
         "--rm",
         "--name", "scalardb-mcp-server",
-        "ghcr.io/scalar-labs/scalardb-mcp-server:<VERSION>",
+        "ghcr.io/scalar-labs/scalardb-mcp-server:<X.Y.Z>",
         "--scalar.mcp.db.server.tool.mode=CRUD",
         "--scalar.db.transaction_manager=consensus-commit",
         "--scalar.db.storage=multi-storage",
@@ -515,7 +516,7 @@ Add the following to your MCP client configuration file:
       "command": "java",
       "args": [
         "-jar",
-        "/path/to/scalardb-mcp-server-<VERSION>.jar",
+        "/path/to/scalardb-mcp-server-<X.Y.Z>.jar",
         "--scalar.mcp.db.server.tool.mode=SQL",
         "--scalar.db.transaction_manager=cluster",
         "--scalar.db.contact_points=indirect:localhost",
@@ -573,7 +574,7 @@ Add the following to your MCP client configuration file:
       "command": "java",
       "args": [
         "-jar",
-        "/path/to/scalardb-mcp-server-<VERSION>.jar",
+        "/path/to/scalardb-mcp-server-<X.Y.Z>.jar",
         "--scalar.mcp.db.server.tool.mode=CRUD",
         "--scalar.db.transaction_manager=consensus-commit",
         "--scalar.db.storage=multi-storage",

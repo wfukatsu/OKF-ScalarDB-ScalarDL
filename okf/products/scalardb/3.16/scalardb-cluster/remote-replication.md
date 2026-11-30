@@ -10,11 +10,12 @@ tags:
 - section:manage
 - edition:enterprise-premium
 - feature-status:private-preview
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: scalardb-cluster/remote-replication
 lifecycle_phase: operate
 breadcrumb:
@@ -26,13 +27,13 @@ feature_status:
 - Private Preview
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-11-30T06:35:38Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/scalardb-cluster/remote-replication.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/9788cd6df85133c5c695e77fb9463cb784c64192/versioned_docs/version-3.16/scalardb-cluster/remote-replication.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-11-27T09:15:02Z'
 ---
 
 # Replicate Data for High Availability
@@ -177,6 +178,12 @@ The current private preview version has the following limitations, but they are 
 - The combination of the [encryption feature](./encrypt-data-at-rest.md) and remote replication is not officially supported because it has not been verified.
 
 ### Architectural limitations
+
+:::warning Deprecation notice
+
+The two-phase commit (2PC) interface is deprecated as of ScalarDB 3.19 and will be removed in a future release.
+
+:::
 
 Remote replication has the following architectural limitations, which are inherently challenging to relax due to the architecture:
 
@@ -498,7 +505,7 @@ Replace `<PRIMARY_POD_NAME>` with your actual Pod name. If there are no errors, 
 
 #### 2.3 Create primary site tables
 
-Create a Kubernetes Job to run Schema Loader for the primary site:
+Create a Kubernetes Job to run Schema Loader for the primary site, replacing `<X.Y.Z>` with the version of ScalarDB Cluster that you're using:
 
 ```yaml
 # schema-loader-primary.yaml
@@ -541,7 +548,7 @@ spec:
       restartPolicy: Never
       containers:
       - name: schema-loader
-        image: ghcr.io/scalar-labs/scalardb-cluster-schema-loader:<VERSION>
+        image: ghcr.io/scalar-labs/scalardb-cluster-schema-loader:<X.Y.Z>
         args:
           - "--config"
           - "/config/primary-schema-loader.properties"
@@ -562,7 +569,7 @@ spec:
           name: schema-config-primary
 ```
 
-Replace `<PRIMARY_CLUSTER_CONTACT_POINTS>` with your primary site cluster contact points (same format as [ScalarDB Cluster Java Client SDK configurations](./scalardb-cluster-configurations.md#java-client-sdk-configurations)) and `<VERSION>` with the ScalarDB Cluster version that you're using.
+Replace `<PRIMARY_CLUSTER_CONTACT_POINTS>` with your primary site cluster contact points (same format as [ScalarDB Cluster Java Client SDK configurations](./scalardb-cluster-configurations.md#java-client-sdk-configurations)) and `<X.Y.Z>` with the ScalarDB Cluster version that you're using.
 
 Apply and run the Schema Loader job:
 
@@ -638,7 +645,7 @@ Replace:
 
 #### 3.3 Create backup site tables
 
-Create a Kubernetes Job to run Schema Loader for the backup site:
+Create a Kubernetes Job to run Schema Loader for the backup site, replacing `<X.Y.Z>` with the version of ScalarDB Cluster that you're using:
 
 ```yaml
 # schema-loader-backup.yaml
@@ -681,7 +688,7 @@ spec:
       restartPolicy: Never
       containers:
       - name: schema-loader
-        image: ghcr.io/scalar-labs/scalardb-cluster-schema-loader:<VERSION>
+        image: ghcr.io/scalar-labs/scalardb-cluster-schema-loader:<X.Y.Z>
         args:
           - "--config"
           - "/config/backup-schema-loader.properties"
@@ -702,7 +709,7 @@ spec:
           name: schema-config-backup
 ```
 
-Replace `<BACKUP_CLUSTER_CONTACT_POINTS>` with your backup site cluster contact points (same format as [ScalarDB Cluster Java Client SDK configurations](./scalardb-cluster-configurations.md#java-client-sdk-configurations)) and `<VERSION>` with the ScalarDB Cluster version that you're using.
+Replace `<BACKUP_CLUSTER_CONTACT_POINTS>` with your backup site cluster contact points (same format as [ScalarDB Cluster Java Client SDK configurations](./scalardb-cluster-configurations.md#java-client-sdk-configurations)) and `<X.Y.Z>` with the ScalarDB Cluster version that you're using.
 
 Apply and run the Schema Loader job:
 
@@ -789,7 +796,7 @@ Replace `<BACKUP_POD_NAME>` with your actual Pod name. Ensure there are no error
 
 #### 4.1 Set up the SQL CLI for the primary site and test replication
 
-To test replication between sites, you should use the ScalarDB SQL CLI. Create a Kubernetes Pod to run the SQL CLI for the primary site:
+To test replication between sites, you should use the ScalarDB SQL CLI. Create a Kubernetes Pod to run the SQL CLI for the primary site, replacing `<X.Y.Z>` with the version of ScalarDB Cluster that you're using:
 
 ```yaml
 # sql-cli-primary.yaml
@@ -810,7 +817,7 @@ spec:
   restartPolicy: Never
   containers:
   - name: sql-cli
-    image: ghcr.io/scalar-labs/scalardb-cluster-sql-cli:<VERSION>
+    image: ghcr.io/scalar-labs/scalardb-cluster-sql-cli:<X.Y.Z>
     args:
       - "--config"
       - "/config/primary-sql-cli.properties"
@@ -825,7 +832,7 @@ spec:
       name: sql-cli-config-primary
 ```
 
-Replace `<PRIMARY_CLUSTER_CONTACT_POINTS>` with your primary site cluster contact points and `<VERSION>` with the ScalarDB Cluster version that you're using.
+Replace `<PRIMARY_CLUSTER_CONTACT_POINTS>` with your primary site cluster contact points and `<X.Y.Z>` with the ScalarDB Cluster version that you're using.
 
 Create and connect to the SQL CLI Pod by running the following commands:
 
@@ -846,7 +853,7 @@ INSERT INTO test_namespace.test_table (id, name, value) VALUES (1, 'test_record'
 SELECT * FROM test_namespace.test_table WHERE id = 1;
 ```
 
-Detach from the session by pressing `Ctrl + P`, then `Ctrl + Q`. Then, create a similar Pod for the backup site:
+Detach from the session by pressing `Ctrl + P`, then `Ctrl + Q`. Then, create a similar Pod for the backup site, replacing `<X.Y.Z>` with the version of ScalarDB Cluster that you're using:
 
 ```yaml
 # sql-cli-backup.yaml
@@ -867,7 +874,7 @@ spec:
   restartPolicy: Never
   containers:
   - name: sql-cli
-    image: ghcr.io/scalar-labs/scalardb-cluster-sql-cli:<VERSION>
+    image: ghcr.io/scalar-labs/scalardb-cluster-sql-cli:<X.Y.Z>
     args:
       - "--config"
       - "/config/backup-sql-cli.properties"
@@ -882,7 +889,7 @@ spec:
       name: sql-cli-config-backup
 ```
 
-Replace `<BACKUP_CLUSTER_CONTACT_POINTS>` with your backup site cluster contact points and `<VERSION>` with the ScalarDB Cluster version that you're using.
+Replace `<BACKUP_CLUSTER_CONTACT_POINTS>` with your backup site cluster contact points and `<X.Y.Z>` with the ScalarDB Cluster version that you're using.
 
 Create and connect to the SQL CLI Pod by running the following commands:
 
@@ -917,7 +924,7 @@ In this step, you'll monitor the replication status by using Replication CLI and
 
 Replication CLI can get the status of LogApplier. This includes the number of partitions that contain remaining unapplied write operations in the replication database. This information is important because, if there are zero partitions, it means that all write operations have been successfully replicated and applied to the backup site database. In this case, you can use the synchronized backup site database as a new primary site database.
 
-Create a Kubernetes Pod to run Replication CLI for the backup site:
+Create a Kubernetes Pod to run Replication CLI for the backup site, replacing `<X.Y.Z>` with the version of ScalarDB Cluster that you're using:
 
 ```yaml
 # repl-cli-backup.yaml
@@ -929,14 +936,14 @@ spec:
   restartPolicy: Never
   containers:
   - name: repl-cli-backup
-    image: ghcr.io/scalar-labs/scalardb-cluster-replication-cli:<VERSION>
+    image: ghcr.io/scalar-labs/scalardb-cluster-replication-cli:<X.Y.Z>
     args:
       - "--contact-points"
       - "<BACKUP_CLUSTER_CONTACT_POINTS>"
       - "status"
 ```
 
-Replace `<BACKUP_CLUSTER_CONTACT_POINTS>` with your backup site cluster contact points (in the same format as [ScalarDB Cluster Java Client SDK configurations](./scalardb-cluster-configurations.md#java-client-sdk-configurations)) and `<VERSION>` with the ScalarDB Cluster version that you're using.
+Replace `<BACKUP_CLUSTER_CONTACT_POINTS>` with your backup site cluster contact points (in the same format as [ScalarDB Cluster Java Client SDK configurations](./scalardb-cluster-configurations.md#java-client-sdk-configurations)) and `<X.Y.Z>` with the ScalarDB Cluster version that you're using.
 
 Ensure no new writes are being made to the primary site database to get an accurate synchronization point. Then, apply and run Replication CLI, and check the output:
 

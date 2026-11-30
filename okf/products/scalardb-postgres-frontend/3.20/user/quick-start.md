@@ -2,7 +2,7 @@
 type: Tutorial
 title: 'Quick start: ScalarDB Cluster through PostgreSQL clients'
 description: ScalarDB Cluster nodes can speak the PostgreSQL wire protocol, so that psql, the PostgreSQL JDBC driver and other PostgreSQL clients can run SQL as ScalarDB transactions. This guide starts one ScalarDB Cluster node in Docker with the...
-resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8/docs/user/quick-start.md
+resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/docs/user/quick-start.md
 tags:
 - scalardb-postgres-frontend
 - v3.20
@@ -12,19 +12,19 @@ status: stable
 product: scalardb-postgres-frontend
 product_title: ScalarDB PostgreSQL Frontend
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 prerelease: false
 doc_id: user/quick-start
 lifecycle_phase: implement
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:44Z'
+  at: '2026-11-30T06:35:44Z'
 sources:
 - id: scalardb-postgres-frontend
-  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8/docs/user/quick-start.md
+  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/docs/user/quick-start.md
   title: ScalarDB PostgreSQL Frontend source repository — docs/user/quick-start.md
   author: process:scalar-labs/scalardb-postgres-frontend
-  last_modified: '2026-11-20T09:17:04Z'
+  last_modified: '2026-11-25T11:08:46Z'
 ---
 
 # Quick start: ScalarDB Cluster through PostgreSQL clients

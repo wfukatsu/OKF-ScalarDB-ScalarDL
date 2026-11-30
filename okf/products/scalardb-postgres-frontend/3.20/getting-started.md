@@ -2,7 +2,7 @@
 type: Tutorial
 title: 'Getting started: ScalarDB through the PostgreSQL frontend'
 description: The frontend speaks the PostgreSQL wire protocol and runs SQL as ScalarDB transactions, so psql, the PostgreSQL JDBC driver and other PostgreSQL clients can use ScalarDB. This guide builds the frontend, starts it on top of ScalarDB on...
-resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8/getting-started/README.md
+resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/getting-started/README.md
 tags:
 - scalardb-postgres-frontend
 - v3.20
@@ -11,19 +11,19 @@ status: stable
 product: scalardb-postgres-frontend
 product_title: ScalarDB PostgreSQL Frontend
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 prerelease: false
 doc_id: getting-started
 lifecycle_phase: implement
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:44Z'
+  at: '2026-11-30T06:35:44Z'
 sources:
 - id: scalardb-postgres-frontend
-  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8/getting-started/README.md
+  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/getting-started/README.md
   title: ScalarDB PostgreSQL Frontend source repository — getting-started/README.md
   author: process:scalar-labs/scalardb-postgres-frontend
-  last_modified: '2026-11-20T09:17:04Z'
+  last_modified: '2026-11-25T11:08:46Z'
 ---
 
 # Getting started: ScalarDB through the PostgreSQL frontend
@@ -145,7 +145,7 @@ serves every mode, authentication included. Build it from the root of this repos
 `docker build` or a CI build of other platforms.
 
 Releases are also published as `ghcr.io/scalar-labs/scalardb-postgres-frontend:<version>`, for
-`linux/amd64` and `linux/arm64`, signed and with an SBOM ([RELEASING.md](https://github.com/scalar-labs/scalardb-postgres-frontend/blob/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8/RELEASING.md)); use that
+`linux/amd64` and `linux/arm64`, signed and with an SBOM ([RELEASING.md](https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/RELEASING.md)); use that
 name in place of `scalardb-postgres-frontend:3.20.0` below to run a released version without building
 it.
 
@@ -322,8 +322,8 @@ What the session sees: `current_user`, `session_authorization` and `is_superuser
 user; a wrong password is `28P01` after a one-second delay and the connection closes; a missing
 privilege is `42501` and the session goes on; a token that expires mid-session is `28000` and the
 session ends, which pools handle by reconnecting; `SET ROLE` and `SET SESSION AUTHORIZATION` are
-refused. The design is in [docs/auth-design.md](https://github.com/scalar-labs/scalardb-postgres-frontend/blob/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8/docs/auth-design.md), and
-[difftest/cluster-auth](https://github.com/scalar-labs/scalardb-postgres-frontend/blob/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8/difftest/cluster-auth/README.md) is a working demo against a local Cluster node.
+refused. The design is in [docs/auth-design.md](https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/docs/auth-design.md), and
+[difftest/cluster-auth](https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/difftest/cluster-auth/README.md) is a working demo against a local Cluster node.
 
 A superuser manages users and privileges in SQL; they live in Cluster:
 
@@ -363,7 +363,7 @@ row-level security does, and an `INSERT` is tagged with the user's default row t
 data tag column itself (`42501` if the user may not write that tag). The data tag column reads as
 text, such as `CONF::`, and cannot appear in `WHERE` or `ORDER BY` (`0A000`). A superuser bypasses ABAC.
 
-[difftest/cluster-security](https://github.com/scalar-labs/scalardb-postgres-frontend/blob/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8/difftest/cluster-security/README.md) runs both against a local Cluster node.
+[difftest/cluster-security](https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/difftest/cluster-security/README.md) runs both against a local Cluster node.
 
 ## Limitations to know
 

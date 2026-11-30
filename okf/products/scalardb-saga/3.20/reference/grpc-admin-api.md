@@ -2,7 +2,7 @@
 type: Reference
 title: Admin gRPC API
 description: The AdminService gRPC contract — listing, recovering, force-completing and resetting sagas that need operator intervention.
-resource: https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/rpc/src/main/proto/admin.proto
+resource: https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/rpc/src/main/proto/admin.proto
 tags:
 - scalardb-saga
 - v3.20
@@ -12,19 +12,19 @@ status: stable
 product: scalardb-saga
 product_title: ScalarDB Saga
 version: '3.20'
-patch_version: 3.20.0
+patch_version: 3.20.2
 prerelease: false
 doc_id: reference/grpc-admin-api
 lifecycle_phase: operate
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:43Z'
+  at: '2026-11-30T06:35:43Z'
 sources:
 - id: scalardb-saga
-  resource: https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/rpc/src/main/proto/admin.proto
+  resource: https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/rpc/src/main/proto/admin.proto
   title: ScalarDB Saga source repository — rpc/src/main/proto/admin.proto
   author: process:scalar-labs/scalardb-saga
-  last_modified: '2026-11-11T09:22:04Z'
+  last_modified: '2026-11-30T02:38:50Z'
 ---
 
 # Admin gRPC API
@@ -35,7 +35,7 @@ Reach for it when a saga has been escalated after repeated compensation failure;
 
 ## `rpc/src/main/proto/admin.proto`
 
-[View on GitHub](https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/rpc/src/main/proto/admin.proto)
+[View on GitHub](https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/rpc/src/main/proto/admin.proto)
 
 ```protobuf
 syntax = "proto3";

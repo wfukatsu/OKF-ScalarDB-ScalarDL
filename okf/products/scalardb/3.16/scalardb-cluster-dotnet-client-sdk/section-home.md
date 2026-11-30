@@ -10,11 +10,12 @@ tags:
 - section:develop
 - edition:enterprise-standard
 - edition:enterprise-premium
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: scalardb-cluster-dotnet-client-sdk/index
 lifecycle_phase: implement
 breadcrumb:
@@ -27,13 +28,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-11-30T06:35:38Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/scalardb-cluster-dotnet-client-sdk/index.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/9788cd6df85133c5c695e77fb9463cb784c64192/versioned_docs/version-3.16/scalardb-cluster-dotnet-client-sdk/index.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-11-27T09:15:02Z'
 ---
 
 # ScalarDB Cluster .NET Client SDK Overview
@@ -49,5 +50,12 @@ To use the ScalarDB Cluster .NET Client SDK, see the following getting started g
 * [Getting Started with ASP.NET Core and Dependency Injection](./getting-started-with-aspnet-and-di.md)
 * [Getting Started with LINQ](./getting-started-with-linq.md)
 * [Getting Started with Distributed Transactions with a Two-Phase Commit Interface](./getting-started-with-two-phase-commit-transactions.md)
+
+:::warning Deprecation notice
+
+The two-phase commit (2PC) interface is deprecated as of ScalarDB 3.19 and will be removed in a future release.
+
+:::
+
 * [Getting Started with Authentication and Authorization](./getting-started-with-auth.md)
 * [Exception Handling](./exception-handling.md)

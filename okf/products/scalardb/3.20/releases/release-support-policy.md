@@ -13,7 +13,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 doc_id: releases/release-support-policy
 lifecycle_phase: operate
 editions:
@@ -21,13 +21,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:37Z'
+  at: '2026-11-30T06:35:35Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/9231f95a362b78bc3430cca43e0cb4cc9d286cf4/docs/releases/release-support-policy.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/9788cd6df85133c5c695e77fb9463cb784c64192/docs/releases/release-support-policy.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-11-18T16:06:53Z'
+  last_modified: '2026-11-27T09:15:02Z'
 ---
 
 # Release Support Policy
@@ -91,7 +91,7 @@ This page describes Scalar's support policy for major and minor version releases
 <tr>
 <td>[3.16](https://scalardb.scalar-labs.com/docs/3.16/releases/release-notes#v3160)</td>
 <td>2025-06-23</td>
-<td>2026-11-26</td>
+<td class="version-out-of-maintenance-support">2026-11-26</td>
 <td>2027-05-26</td>
 <td>[Contact us](https://www.scalar-labs.com/contact)</td>
 </tr>

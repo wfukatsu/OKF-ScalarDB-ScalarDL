@@ -2,7 +2,7 @@
 type: Development Guide
 title: Model Your Workflow
 description: 'This page explains how to model a business workflow as a ScalarDB Saga definition: which steps to create, what each one calls, how to order them, and how they behave when something fails. It assumes you have run the getting started guide,...'
-resource: https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/guides/model-your-workflow.md
+resource: https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/guides/model-your-workflow.md
 tags:
 - scalardb-saga
 - v3.20
@@ -12,19 +12,19 @@ status: stable
 product: scalardb-saga
 product_title: ScalarDB Saga
 version: '3.20'
-patch_version: 3.20.0
+patch_version: 3.20.2
 prerelease: false
 doc_id: guides/model-your-workflow
 lifecycle_phase: implement
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:42Z'
+  at: '2026-11-30T06:35:43Z'
 sources:
 - id: scalardb-saga
-  resource: https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/guides/model-your-workflow.md
+  resource: https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/guides/model-your-workflow.md
   title: ScalarDB Saga source repository — guides/model-your-workflow.md
   author: process:scalar-labs/scalardb-saga
-  last_modified: '2026-11-11T09:22:04Z'
+  last_modified: '2026-11-30T02:38:50Z'
 ---
 
 # Model Your Workflow
