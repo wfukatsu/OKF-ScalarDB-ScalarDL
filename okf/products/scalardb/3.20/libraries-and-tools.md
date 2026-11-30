@@ -15,7 +15,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 doc_id: libraries-and-tools
 lifecycle_phase: implement
 editions:
@@ -25,13 +25,13 @@ editions:
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:37Z'
+  at: '2026-11-30T06:35:35Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/9231f95a362b78bc3430cca43e0cb4cc9d286cf4/docs/libraries-and-tools.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/9788cd6df85133c5c695e77fb9463cb784c64192/docs/libraries-and-tools.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-11-18T16:06:53Z'
+  last_modified: '2026-11-27T09:15:02Z'
 ---
 
 # Libraries and Tools for ScalarDB

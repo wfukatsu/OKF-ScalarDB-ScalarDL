@@ -10,11 +10,12 @@ tags:
 - section:deploy
 - edition:enterprise-standard
 - edition:enterprise-premium
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: scalardb-cluster/setup-scalardb-cluster-on-kubernetes-by-using-helm-chart
 lifecycle_phase: operate
 breadcrumb:
@@ -25,13 +26,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-11-30T06:35:38Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/scalardb-cluster/setup-scalardb-cluster-on-kubernetes-by-using-helm-chart.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/9788cd6df85133c5c695e77fb9463cb784c64192/versioned_docs/version-3.16/scalardb-cluster/setup-scalardb-cluster-on-kubernetes-by-using-helm-chart.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-11-27T09:15:02Z'
 ---
 
 # How to Deploy ScalarDB Cluster Locally
@@ -47,7 +48,7 @@ This guide provides instructions on how to deploy ScalarDB Cluster by using a He
 
 :::warning
 
-You need to have a license key (trial license or commercial license) to use ScalarDB Cluster. If you don't have a license key, please [contact us](https://www.scalar-labs.com/contact-us).
+You need to have a license key (trial license or commercial license) to use ScalarDB Cluster. If you don't have a license key, you can use a ready-to-use trial license key by following [How to Configure a Trial License Key](../scalar-licensing/trial.md). To obtain a commercial license, please [contact us](https://www.scalar-labs.com/contact-us).
 
 :::
 
@@ -128,7 +129,7 @@ postgresql-scalardb-cluster-0   1/1     Running   0          17s
 helm repo add scalar-labs https://scalar-labs.github.io/helm-charts
 ```
 
-2. Set your license key and certificate as environment variables. If you don't have a license key, please [contact us](https://www.scalar-labs.com/contact). For details about the value for `<CERT_PEM_FOR_YOUR_LICENSE_KEY>`, see [How to Configure a Product License Key](../scalar-licensing/section-home.md).
+2. Set your license key and certificate as environment variables. For details about the value for `<CERT_PEM_FOR_YOUR_LICENSE_KEY>`, see [How to Configure a Product License Key](../scalar-licensing/section-home.md).
 
 ```console
 SCALAR_DB_CLUSTER_LICENSE_KEY='<YOUR_LICENSE_KEY>'
@@ -198,10 +199,10 @@ kubectl create secret generic scalardb-credentials-secret \
 -n default
 ```
 
-5. Set the chart version of ScalarDB Cluster.
+5. Set the chart version of ScalarDB Cluster, replacing `<X.Y.Z>` with the version of ScalarDB Cluster that you want to use.
 
 ```console
-SCALAR_DB_CLUSTER_VERSION=3.16.6
+SCALAR_DB_CLUSTER_VERSION=<X.Y.Z>
 SCALAR_DB_CLUSTER_CHART_VERSION=$(helm search repo scalar-labs/scalardb-cluster -l | grep -F "${SCALAR_DB_CLUSTER_VERSION}" | awk '{print $2}' | sort --version-sort -r | head -n 1)
 ```
 

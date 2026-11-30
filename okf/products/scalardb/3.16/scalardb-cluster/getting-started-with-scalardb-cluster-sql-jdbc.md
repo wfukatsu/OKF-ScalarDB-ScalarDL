@@ -9,11 +9,12 @@ tags:
 - phase:implement
 - section:quickstart
 - edition:enterprise-premium
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: scalardb-cluster/getting-started-with-scalardb-cluster-sql-jdbc
 lifecycle_phase: implement
 breadcrumb:
@@ -23,13 +24,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-11-30T06:35:38Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/scalardb-cluster/getting-started-with-scalardb-cluster-sql-jdbc.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/9788cd6df85133c5c695e77fb9463cb784c64192/versioned_docs/version-3.16/scalardb-cluster/getting-started-with-scalardb-cluster-sql-jdbc.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-11-27T09:15:02Z'
 ---
 
 # Getting Started with ScalarDB Cluster SQL via JDBC
@@ -112,10 +113,10 @@ For details about the client modes, see [Developer Guide for ScalarDB Cluster wi
 
 ## Step 3. Load a schema
 
-To load a schema, you need to use [the SQL CLI](./developer-guide-for-scalardb-cluster-with-java-api.md#sql-cli). You can download the SQL CLI from [ScalarDB Releases](https://github.com/scalar-labs/scalardb/releases/tag/v3.16.6). After downloading the JAR file, you can use SQL CLI for Cluster by running the following command:
+To load a schema, you need to use [the SQL CLI](./developer-guide-for-scalardb-cluster-with-java-api.md#scalardb-cluster-sql-cli). Download the version of the SQL CLI that matches the version of ScalarDB Cluster that you're using from [ScalarDB Releases](https://github.com/scalar-labs/scalardb/releases). After downloading the JAR file, you can use SQL CLI for Cluster by running the following command, replacing `<X.Y.Z>` with that version:
 
 ```console
-java -jar scalardb-cluster-sql-cli-3.16.6-all.jar --config scalardb-sql.properties --file schema.sql
+java -jar scalardb-cluster-sql-cli-<X.Y.Z>-all.jar --config scalardb-sql.properties --file schema.sql
 ```
 
 ## Step 4. Load the initial data
@@ -190,8 +191,6 @@ Then, let's place another order and get the order history of customer ID `1`:
 {"order": [{"order_id": "454f9c97-f456-44fd-96da-f527187fe39b","timestamp": 1685602722821,"customer_id": 1,"customer_name": "Yamada Taro","statement": [{"item_id": 1, "name": "Apple", "price": 1000, "count": 3},{"item_id": 2, "name": "Orange", "price": 2000, "count": 2}],"total": 7000},{"order_id": "3f40c718-59ec-48aa-a6fe-2fdaf12ad094","timestamp": 1685602811718,"customer_id": 1,"customer_name": "Yamada Taro","statement": [{"item_id": 5, "name": "Melon", "price": 3000, "count": 1}],"total": 3000}]}
 ...
 ```
-
-This order history is shown in descending order by timestamp.
 
 The customer's current `credit_total` is `10000`.
 Since the customer has now reached their `credit_limit`, which was shown when retrieving their information, they cannot place anymore orders.

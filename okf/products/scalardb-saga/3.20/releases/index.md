@@ -2,7 +2,7 @@
 type: Documentation Section
 title: ScalarDB Saga 3.20 — Releases
 description: Directory listing for the `releases` section of the ScalarDB Saga 3.20 documentation.
-resource: https://github.com/scalar-labs/scalardb-saga/tree/0b5c62f55d5e68bc82e9cccdc4443960116ea46a
+resource: https://github.com/scalar-labs/scalardb-saga/tree/bb9b192f36a58e3f397cd117917e4e1ccf61aa81
 tags:
 - scalardb-saga
 - v3.20
@@ -12,7 +12,7 @@ product: scalardb-saga
 version: '3.20'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:43Z'
+  at: '2026-11-30T06:35:43Z'
 ---
 
 # Releases

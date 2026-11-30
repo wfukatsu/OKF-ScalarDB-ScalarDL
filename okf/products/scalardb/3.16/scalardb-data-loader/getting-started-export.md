@@ -10,11 +10,12 @@ tags:
 - edition:community
 - edition:enterprise-standard
 - edition:enterprise-premium
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: scalardb-data-loader/getting-started-export
 lifecycle_phase: implement
 editions:
@@ -23,13 +24,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-11-30T06:35:38Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/scalardb-data-loader/getting-started-export.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/9788cd6df85133c5c695e77fb9463cb784c64192/versioned_docs/version-3.16/scalardb-data-loader/getting-started-export.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-11-27T09:15:02Z'
 ---
 
 # Getting started with Export
@@ -80,7 +81,7 @@ Here is a list of flags (options) that can be used with ScalarDB Data Loader.
 | --output-file     | The name and path of the output file. If omitted, the tool will save the file in the current folder with the following name format:
 `export_namespace.tableName_timestamp.json` or `export_namespace.tableName_timestamp.csv`
 
-The ouput folder needs to exists. The dataloader does not create the output folder for you. | `scalardb-data-loader --output-file ./out/output.json` |
+The output folder needs to exist. The dataloader does not create the output folder for you. | `scalardb-data-loader --output-file ./out/output.json` |
 | --format          | The output format. By default `json` is selected.           | `scalardb-data-loader --format json`                   |
 | --metadata        | When set to true the transaction metadata is included in the export. By default this is set to `false` | `scalardb-data-loader --metadata`                      |
 | --delimiter       | The delimiter used in CSV files. Default value is `;`        | `scalardb-data-loader --delimiter ;`                   |

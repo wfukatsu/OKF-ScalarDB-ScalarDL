@@ -12,7 +12,7 @@ product: scalardb
 version: '3.20'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:37Z'
+  at: '2026-11-30T06:35:35Z'
 ---
 
 # Scalardb Cluster
@@ -28,6 +28,7 @@ Section overview: [ScalarDB Cluster](./section-home.md)
 - [Authentication and Authorization Error Codes](./scalardb-auth-status-codes.md) — This page provides a list of error codes related to authentication and authorization.
 - [Control User Access in a Fine-Grained Manner](./authorize-with-abac.md) — ScalarDB Cluster can authorize users in a fine-grained manner with a mechanism called attributed-based access control (ABAC). This page explains how to use ABAC in ScalarDB Cluster.
 - [Control User Access via OIDC-Based JWT Access Tokens](./control-access-via-oidc-based-jwt-tokens.md) — ScalarDB Cluster can control user access based on JWT access tokens issued by an OpenID Connect (OIDC) provider (for example, Keycloak), as an alternative to password-based authentication, allowing client applications to authenticate...
+- [Deploy ScalarDB Cluster](./deploy-scalardb-cluster.md) — This guide helps you configure and deploy ScalarDB Cluster across different platforms by providing a comprehensive overview of supported deployment options. You can choose from various combinations of platforms and pricing models for the...
 - [Deploy ScalarDB Cluster Through Google Cloud Marketplace](./deploy-scalardb-cluster-google-cloud-marketplace.md) — This document explains how to deploy ScalarDB Cluster in your Google Cloud environment through Google Cloud Marketplace.
 - [Developer Guide for ScalarDB Cluster with the Java API](./developer-guide-for-scalardb-cluster-with-java-api.md) — ScalarDB Cluster provides a Java API for developing applications. This document explains how to use the Java API.
 - [Embedding Store Error Codes](./scalardb-embedding-store-status-codes.md) — This page provides a list of error codes related to embedding stores.

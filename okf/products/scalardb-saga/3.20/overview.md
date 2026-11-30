@@ -2,7 +2,7 @@
 type: Concept
 title: ScalarDB Saga
 description: ScalarDB Saga is a modern saga orchestration engine for microservices. It coordinates eventually consistent distributed transactions across services using the Saga pattern (steps with compensations) and TCC (try/confirm/cancel), keeping...
-resource: https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/README.md
+resource: https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/README.md
 tags:
 - scalardb-saga
 - v3.20
@@ -11,19 +11,19 @@ status: stable
 product: scalardb-saga
 product_title: ScalarDB Saga
 version: '3.20'
-patch_version: 3.20.0
+patch_version: 3.20.2
 prerelease: false
 doc_id: overview
 lifecycle_phase: design
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:42Z'
+  at: '2026-11-30T06:35:43Z'
 sources:
 - id: scalardb-saga
-  resource: https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/README.md
+  resource: https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/README.md
   title: ScalarDB Saga source repository — README.md
   author: process:scalar-labs/scalardb-saga
-  last_modified: '2026-11-11T09:22:04Z'
+  last_modified: '2026-11-30T02:38:50Z'
 ---
 
 # ScalarDB Saga
@@ -216,4 +216,4 @@ enforced by Spotless, and is checked by Error Prone, NullAway, and SpotBugs. See
 
 ## License
 
-Licensed under the Apache License, Version 2.0. See [LICENSE](https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/LICENSE).
+Licensed under the Apache License, Version 2.0. See [LICENSE](https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/LICENSE).

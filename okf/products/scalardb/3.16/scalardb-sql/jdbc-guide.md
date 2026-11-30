@@ -9,11 +9,12 @@ tags:
 - phase:implement
 - section:develop
 - edition:enterprise-premium
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: scalardb-sql/jdbc-guide
 lifecycle_phase: implement
 breadcrumb:
@@ -26,13 +27,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-11-30T06:35:38Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/scalardb-sql/jdbc-guide.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/9788cd6df85133c5c695e77fb9463cb784c64192/versioned_docs/version-3.16/scalardb-sql/jdbc-guide.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-11-27T09:15:02Z'
 ---
 
 # ScalarDB JDBC Guide
@@ -42,28 +43,28 @@ This guide describes several important topics that are specific to ScalarDB JDBC
 
 ## Add ScalarDB JDBC driver to your project
 
-To add the dependencies for the ScalarDB JDBC driver by using Gradle, use the following, replacing `<VERSION>` with the versions of the ScalarDB JDBC driver and the related library, respectively, that you are using:
+To add the dependencies for the ScalarDB JDBC driver by using Gradle, use the following, replacing `<X.Y.Z>` with the versions of the ScalarDB JDBC driver and the related library, respectively, that you are using:
 
 ```gradle
 dependencies {
-    implementation 'com.scalar-labs:scalardb-sql-jdbc:<VERSION>'
-    implementation 'com.scalar-labs:scalardb-cluster-java-client-sdk:<VERSION>'
+    implementation 'com.scalar-labs:scalardb-sql-jdbc:<X.Y.Z>'
+    implementation 'com.scalar-labs:scalardb-cluster-java-client-sdk:<X.Y.Z>'
 }
 ```
 
-To add the dependencies by using Maven, use the following, replacing `...` with the version of the ScalarDB JDBC driver that you are using:
+To add the dependencies by using Maven, use the following, replacing `<X.Y.Z>` with the version of the ScalarDB JDBC driver that you are using:
 
 ```xml
 <dependencies>
     <dependency>
         <groupId>com.scalar-labs</groupId>
         <artifactId>scalardb-sql-jdbc</artifactId>
-        <version>...</version>
+        <version><X.Y.Z></version>
     </dependency>
     <dependency>
         <groupId>com.scalar-labs</groupId>
         <artifactId>scalardb-cluster-java-client-sdk</artifactId>
-        <version>...</version>
+        <version><X.Y.Z></version>
     </dependency>
 </dependencies>
 ```
@@ -116,17 +117,17 @@ The data type mapping between ScalarDB and JDBC is as follows:
 
 | ScalarDB Type | JDBC (Java) Type        |
 |---------------|-------------------------|
-| BOOLEAN       | boolean or Boolean      |
-| INT           | int or Integer          |
-| BIGINT        | long or Long            |
-| FLOAT         | float or Float          |
-| DOUBLE        | double or Double        |
-| TEXT          | String                  |
-| BLOB          | byte[]                  |
-| DATE          | java.time.LocalDate     |
-| TIME          | java.time.LocalTime     |
-| TIMESTAMP     | java.time.LocalDateTime |
-| TIMESTAMPTZ   | java.time.Instant       |
+| `BOOLEAN`     | `boolean` or `Boolean`    |
+| `INT`         | `int` or `Integer`        |
+| `BIGINT`      | `long` or `Long`          |
+| `FLOAT`       | `float` or `Float`        |
+| `DOUBLE`      | `double` or `Double`      |
+| `TEXT`        | `String`                  |
+| `BLOB`        | `byte[]`                  |
+| `DATE`        | `java.time.LocalDate`     |
+| `TIME`        | `java.time.LocalTime`     |
+| `TIMESTAMP`   | `java.time.LocalDateTime` |
+| `TIMESTAMPTZ` | `java.time.Instant`       |
 
 How to get the data from a `java.sql.ResultSet` object for each data type is as follows:
 
@@ -232,7 +233,7 @@ try {
     // if the transaction is committed successfully or not and retry it if it failed. How to
     // identify a transaction status is delegated to users
   } else {
-    // For other cases, you can try retrying the transaction
+    // For other cases, you can retry the transaction
 
     // Rollback the transaction
     connection.rollback();

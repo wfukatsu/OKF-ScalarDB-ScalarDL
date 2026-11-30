@@ -11,11 +11,12 @@ tags:
 - edition:community
 - edition:enterprise-standard
 - edition:enterprise-premium
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: requirements
 lifecycle_phase: design
 breadcrumb:
@@ -26,13 +27,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-11-30T06:35:38Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/requirements.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/9788cd6df85133c5c695e77fb9463cb784c64192/versioned_docs/version-3.16/requirements.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-11-27T09:15:02Z'
 ---
 
 # Requirements
@@ -107,10 +108,10 @@ Only Linux, UNIX, and Windows versions of Db2 are supported. The z/OS version is
 
 **SQL Server**
 
-|      Version      | SQL Server 2022 | SQL Server 2019 | SQL Server 2017 |
-| :---------------- | :-------------- | :-------------- | :-------------- |
-| **ScalarDB 3.16** | ✅               | ✅               | ✅               |
-| **ScalarDB 3.15** | ✅               | ✅               | ✅               |
+|      Version      | SQL Server 2025 | SQL Server 2022 | SQL Server 2019 | SQL Server 2017 |
+| :---------------- | :-------------- | :-------------- | :-------------- | :-------------- |
+| **ScalarDB 3.16** | ✅               | ✅               | ✅               | ❌               |
+| **ScalarDB 3.15** | ❌               | ✅               | ✅               | ✅               |
 
 **SQLite**
 
@@ -137,10 +138,10 @@ Only Linux, UNIX, and Windows versions of Db2 are supported. The z/OS version is
 
 **YugabyteDB**
 
-|      Version      | YugabyteDB 2 |
-| :---------------- | :----------- |
-| **ScalarDB 3.16** | ✅            |
-| **ScalarDB 3.15** | ✅            |
+|      Version      | YugabyteDB 2025.2 |
+| :---------------- | :---------------- |
+| **ScalarDB 3.16** | ✅                 |
+| **ScalarDB 3.15** | ✅                 |
 
 #### NoSQL databases
 
@@ -329,6 +330,11 @@ If you're using PostgreSQL, the following database privilege must be granted.
 
 If you're using SQL Server, the following database permissions must be granted.
 
+**SQL Server 2025**
+
+- `CREATE SCHEMA`
+- `CREATE TABLE`
+
 **SQL Server 2022**
 
 - `CREATE SCHEMA`
@@ -456,13 +462,9 @@ Since ScalarDB Cluster uses gRPC, you can also create your own client in your pr
 
 Since ScalarDB Cluster uses Core to interact with databases, the requirements for databases are the same as those for Core. For more information, see [Databases](#databases).
 
-### Required ports
+### Network
 
-ScalarDB Cluster requires the following ports to be accessible. These default port numbers can be configured as needed:
-
-- 60053 (Administrative API / Transaction API / SQL API / pause operation)
-- 8080 (GraphQL)
-- 9080 (metrics)
+ScalarDB Cluster requires certain ports to be accessible. For a list of the connections and ports to allow, see the [Network Requirements for ScalarDB Cluster](./network-requirements.md#scalardb-clusterrelated-connections).
 
 ### Kubernetes
 
@@ -603,13 +605,9 @@ For databases **not** managed under ScalarDB Core and Cluster, make sure you reg
 
 The ScalarDB Analytics server also requires permissions to manage catalog information in its database. Create a user with permission according to [Database permission requirements](#database-permission-requirements) and set the user to the ScalarDB Analytics server configuration.
 
-### Required ports
+### Network
 
-ScalarDB Analytics requires the following ports to be accessible. These default port numbers can be configured as needed:
-
-- 11051 (catalog service)
-- 11052 (metering service)
-- The port number that Apache Spark uses depends on how you deploy the Spark cluster. For details on which ports you need to make accessible, please refer to your Spark service provider's documentation.
+ScalarDB Analytics requires certain ports to be accessible. For a list of the connections and ports to allow, see the [Network Requirements for ScalarDB Analytics](./network-requirements.md#scalardb-analyticsrelated-connections).
 
 ### Kubernetes
 

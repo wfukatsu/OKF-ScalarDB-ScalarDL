@@ -1,7 +1,7 @@
 ---
 type: Product Version
 title: ScalarDB Saga 3.20
-description: Documentation set for ScalarDB Saga 3.20 (release 3.20.0), generated from the source repository.
+description: Documentation set for ScalarDB Saga 3.20 (release 3.20.2), generated from the source repository.
 resource: https://github.com/scalar-labs/scalardb-saga/tree/3.20
 tags:
 - scalardb-saga
@@ -11,7 +11,7 @@ status: stable
 product: scalardb-saga
 product_title: ScalarDB Saga
 version: '3.20'
-patch_version: 3.20.0
+patch_version: 3.20.2
 prerelease: false
 url_path: '3.20'
 maintenance: supported
@@ -19,13 +19,13 @@ is_latest: true
 concept_count: 15
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:43Z'
+  at: '2026-11-30T06:35:43Z'
 sources:
 - id: scalardb-saga
-  resource: https://github.com/scalar-labs/scalardb-saga/tree/0b5c62f55d5e68bc82e9cccdc4443960116ea46a
+  resource: https://github.com/scalar-labs/scalardb-saga/tree/bb9b192f36a58e3f397cd117917e4e1ccf61aa81
   title: ScalarDB Saga source repository
   author: process:scalar-labs/scalardb-saga
-  last_modified: '2026-11-11T09:22:04Z'
+  last_modified: '2026-11-30T02:38:50Z'
 ---
 
 # ScalarDB Saga 3.20
@@ -36,9 +36,9 @@ Supported release.
 |---|---|
 | Product | ScalarDB Saga |
 | Version line | 3.20 |
-| Release the branch builds | 3.20.0 |
+| Release the branch builds | 3.20.2 |
 | Source branch | `3.20` |
-| Upstream source | https://github.com/scalar-labs/scalardb-saga @ `0b5c62f55d5e` |
+| Upstream source | https://github.com/scalar-labs/scalardb-saga @ `bb9b192f36a5` |
 | Concepts in this version | 15 |
 
 ## By lifecycle phase

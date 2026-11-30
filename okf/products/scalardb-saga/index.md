@@ -17,13 +17,13 @@ supported_versions:
 - '3.19'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:43Z'
+  at: '2026-11-30T06:35:43Z'
 sources:
 - id: scalardb-saga
-  resource: https://github.com/scalar-labs/scalardb-saga/tree/0b5c62f55d5e68bc82e9cccdc4443960116ea46a
+  resource: https://github.com/scalar-labs/scalardb-saga/tree/bb9b192f36a58e3f397cd117917e4e1ccf61aa81
   title: ScalarDB Saga source repository
   author: process:scalar-labs/scalardb-saga
-  last_modified: '2026-11-11T09:22:04Z'
+  last_modified: '2026-11-30T02:38:50Z'
 ---
 
 # ScalarDB Saga
@@ -34,7 +34,7 @@ Saga orchestration engine for microservices. Coordinates eventually consistent d
 
 | Version | Release | Status | Concepts | Source |
 |---|---|---|---|---|
-| [3.20 (latest)](./3.20/index.md) | 3.20.0 | released | 15 | https://github.com/scalar-labs/scalardb-saga/tree/3.20 |
+| [3.20 (latest)](./3.20/index.md) | 3.20.2 | released | 15 | https://github.com/scalar-labs/scalardb-saga/tree/3.20 |
 | [3.19](./3.19/index.md) | 3.19.0-alpha.1 | pre-release | 9 | https://github.com/scalar-labs/scalardb-saga/tree/3.19 |
 
 ## How to pick a version
