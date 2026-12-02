@@ -12,7 +12,7 @@ product: scalardb
 version: '3.15'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:40Z'
+  at: '2026-12-02T02:37:43Z'
 ---
 
 # Scalar Licensing
@@ -23,5 +23,5 @@ Section overview: [License Key Configuration Overview](./section-home.md)
 
 ## Concepts
 
-- [How to Configure a Commercial License Key](./commercial.md) — To run ScalarDB Enterprise Standard/Premium or ScalarDB Analytics, you must create a .properties file and add your commercial license key and a certificate to the file. In your .properties file, copy one of the following configurations,...
+- [How to Configure a Commercial License Key](./commercial.md) — To run ScalarDB Enterprise Standard/Premium or ScalarDB Analytics, you must create a configuration file and add your commercial license key and a certificate to the file. In your configuration file, copy one of the following...
 - [How to Configure a Trial License Key](./trial.md) — You can use the following trial license keys for ScalarDB Enterprise Standard/Premium and ScalarDB Analytics. If you have a commercial license key, please refer to How to Configure a Commercial License Key to configure your license key.

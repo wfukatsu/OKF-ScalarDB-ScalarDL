@@ -13,7 +13,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.18'
-patch_version: 3.18.1
+patch_version: 3.18.5
 doc_id: scalardb-sql/spring-data-guide
 lifecycle_phase: implement
 breadcrumb:
@@ -26,13 +26,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:33Z'
+  at: '2026-12-02T02:37:35Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.18/scalardb-sql/spring-data-guide.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.18/scalardb-sql/spring-data-guide.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # Guide of Spring Data JDBC for ScalarDB
@@ -52,28 +52,28 @@ Spring Data JDBC for ScalarDB extends Spring Data JDBC, but full compatibility i
 
 ## Add Spring Data JDBC for ScalarDB to your project
 
-To add the dependencies on Spring Data JDBC for ScalarDB by using Gradle, use the following, replacing `<VERSION>` with the versions of Spring Data JDBC for ScalarDB and the related library, respectively, that you are using:
+To add the dependencies on Spring Data JDBC for ScalarDB by using Gradle, use the following, replacing `<X.Y.Z>` with the versions of Spring Data JDBC for ScalarDB and the related library, respectively, that you are using:
 
 ```gradle
 dependencies {
-    implementation 'com.scalar-labs:scalardb-sql-spring-data:<VERSION>'
-    implementation 'com.scalar-labs:scalardb-cluster-java-client-sdk:<VERSION>'
+    implementation 'com.scalar-labs:scalardb-sql-spring-data:<X.Y.Z>'
+    implementation 'com.scalar-labs:scalardb-cluster-java-client-sdk:<X.Y.Z>'
 }
 ```
 
-To add the dependencies by using Maven, use the following, replacing `...` with the version of Spring Data JDBC for ScalarDB that you are using:
+To add the dependencies by using Maven, use the following, replacing `<X.Y.Z>` with the version of Spring Data JDBC for ScalarDB that you are using:
 
 ```xml
 <dependencies>
     <dependency>
         <groupId>com.scalar-labs</groupId>
         <artifactId>scalardb-sql-spring-data</artifactId>
-        <version>...</version>
+        <version><X.Y.Z></version>
     </dependency>
     <dependency>
         <groupId>com.scalar-labs</groupId>
         <artifactId>scalardb-cluster-java-client-sdk</artifactId>
-        <version>...</version>
+        <version><X.Y.Z></version>
     </dependency>
 </dependencies>
 ```
@@ -346,7 +346,7 @@ Spring Data JDBC for ScalarDB can throw the following exceptions.
 - com.scalar.db.sql.springdata.exception.ScalarDbUnknownTransactionStateException
   - This is a subclass of `ScalarDbNonTransientException` and the transaction should not be retried as well
   - This is thrown when a transaction commit fails and the final state is unknown
-  - Whether the transaction is actually committed or not needs to be decided by the application side (e.g. check if the target record is expectedly updated)
+  - Whether the transaction is actually committed or not needs to be decided by the application side (e.g. check if the target record is updated as expected)
 
 These exceptions include the transaction ID, which can be useful for troubleshooting purposes.
 
@@ -520,6 +520,12 @@ public class MyJdbcConfiguration extends AbstractJdbcConfiguration {
 This is a standard Spring Data JDBC pattern. For details, see [Custom Conversions](https://docs.spring.io/spring-data/jdbc/docs/3.0.x/reference/html/#jdbc.custom-converters) in the Spring Data JDBC reference.
 
 ### Two-phase commit transaction
+
+:::warning Deprecation notice
+
+The two-phase commit (2PC) interface is deprecated as of ScalarDB 3.19 and will be removed in a future release.
+
+:::
 
 ScalarDB supports [Two-phase commit transaction](../two-phase-commit-transactions.md), and users can use the feature via Spring Data JDBC for ScalarDB. The following configurations are needed.
 

@@ -15,7 +15,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.18'
-patch_version: 3.18.1
+patch_version: 3.18.5
 doc_id: getting-started-with-scalardb
 lifecycle_phase: implement
 breadcrumb:
@@ -27,13 +27,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:33Z'
+  at: '2026-12-02T02:37:35Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.18/getting-started-with-scalardb.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.18/getting-started-with-scalardb.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # Getting Started with ScalarDB
@@ -234,7 +234,7 @@ The **database.properties** file in the `scalardb-samples/scalardb-sample` direc
 ```properties
 # For Sqlite
 scalar.db.storage=jdbc
-scalar.db.contact_points=jdbc:sqlite:scalardb-sample.sqlite3?busy_timeout=10000
+scalar.db.contact_points=jdbc:sqlite:scalardb-sample.sqlite3?busy_timeout=10000&journal_mode=WAL
 scalar.db.username=
 scalar.db.password=
 ```
@@ -415,11 +415,11 @@ scalar.db.dynamo.endpoint_override=http://localhost:8000
 
 ## Load the database schema
 
-You need to define the database schema (the method in which the data will be organized) in the application. For details about the supported data types, see [Database Adapters](./database-adapters.md).
+You need to define the database schema (the method in which the data will be organized) in the application. For details about the supported data types, see [Learn About Database Adapters](./database-adapters.md).
 
 For this tutorial, a file named **schema.json** already exists in the `scalardb-samples/scalardb-sample` directory. To apply the schema, go to the [`scalardb` Releases](https://github.com/scalar-labs/scalardb/releases) page and download the ScalarDB Schema Loader that matches the version of ScalarDB that you are using to the `scalardb-samples/scalardb-sample` directory.
 
-Then, run the following command, replacing `<VERSION>` with the version of the ScalarDB Schema Loader that you downloaded:
+Then, based on your database, run the following command, replacing `<X.Y.Z>` with the version of the ScalarDB Schema Loader that you downloaded:
 
 **Relational databases**
 
@@ -428,7 +428,7 @@ Select your relational database.
 **Db2**
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --schema-file schema.json --coordinator
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config database.properties --schema-file schema.json --coordinator
 ```
 
   The `--coordinator` option is specified because a table with `transaction` set to `true` exists in the schema. For details about configuring and loading a schema, see [ScalarDB Schema Loader](./schema-loader.md).
@@ -436,7 +436,7 @@ java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --sc
 **MariaDB**
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --schema-file schema.json --coordinator
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config database.properties --schema-file schema.json --coordinator
 ```
 
   The `--coordinator` option is specified because a table with `transaction` set to `true` exists in the schema. For details about configuring and loading a schema, see [ScalarDB Schema Loader](./schema-loader.md).
@@ -444,7 +444,7 @@ java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --sc
 **MySQL**
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --schema-file schema.json --coordinator
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config database.properties --schema-file schema.json --coordinator
 ```
 
   The `--coordinator` option is specified because a table with `transaction` set to `true` exists in the schema. For details about configuring and loading a schema, see [ScalarDB Schema Loader](./schema-loader.md).
@@ -452,7 +452,7 @@ java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --sc
 **Oracle Database**
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --schema-file schema.json --coordinator
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config database.properties --schema-file schema.json --coordinator
 ```
 
   The `--coordinator` option is specified because a table with `transaction` set to `true` exists in the schema. For details about configuring and loading a schema, see [ScalarDB Schema Loader](./schema-loader.md).
@@ -460,7 +460,7 @@ java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --sc
 **PostgreSQL**
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --schema-file schema.json --coordinator
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config database.properties --schema-file schema.json --coordinator
 ```
 
   The `--coordinator` option is specified because a table with `transaction` set to `true` exists in the schema. For details about configuring and loading a schema, see [ScalarDB Schema Loader](./schema-loader.md).
@@ -468,7 +468,7 @@ java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --sc
 **SQL Server**
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --schema-file schema.json --coordinator
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config database.properties --schema-file schema.json --coordinator
 ```
 
   The `--coordinator` option is specified because a table with `transaction` set to `true` exists in the schema. For details about configuring and loading a schema, see [ScalarDB Schema Loader](./schema-loader.md).
@@ -476,7 +476,7 @@ java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --sc
 **SQLite**
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --schema-file schema.json --coordinator
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config database.properties --schema-file schema.json --coordinator
 ```
 
   The `--coordinator` option is specified because a table with `transaction` set to `true` exists in the schema. For details about configuring and loading a schema, see [ScalarDB Schema Loader](./schema-loader.md).
@@ -488,7 +488,7 @@ Select your NewSQL database.
 **AlloyDB**
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --schema-file schema.json --coordinator
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config database.properties --schema-file schema.json --coordinator
 ```
 
   The `--coordinator` option is specified because a table with `transaction` set to `true` exists in the schema. For details about configuring and loading a schema, see [ScalarDB Schema Loader](./schema-loader.md).
@@ -496,7 +496,7 @@ java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --sc
 **Spanner**
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --schema-file schema.json --coordinator
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config database.properties --schema-file schema.json --coordinator
 ```
 
   The `--coordinator` option is specified because a table with `transaction` set to `true` exists in the schema. For details about configuring and loading a schema, see [ScalarDB Schema Loader](./schema-loader.md).
@@ -504,7 +504,7 @@ java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --sc
 **TiDB**
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --schema-file schema.json --coordinator
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config database.properties --schema-file schema.json --coordinator
 ```
 
   The `--coordinator` option is specified because a table with `transaction` set to `true` exists in the schema. For details about configuring and loading a schema, see [ScalarDB Schema Loader](./schema-loader.md).
@@ -512,7 +512,7 @@ java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --sc
 **YugabyteDB**
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --schema-file schema.json --coordinator
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config database.properties --schema-file schema.json --coordinator
 ```
 
   The `--coordinator` option is specified because a table with `transaction` set to `true` exists in the schema. For details about configuring and loading a schema, see [ScalarDB Schema Loader](./schema-loader.md).
@@ -524,7 +524,7 @@ Select your NoSQL database.
 **Cassandra**
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --schema-file schema.json --coordinator --replication-factor=1
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config database.properties --schema-file schema.json --coordinator --replication-factor=1
 ```
 
   The `--coordinator` option is specified because a table with `transaction` set to `true` exists in the schema. For details about configuring and loading a schema, see [ScalarDB Schema Loader](./schema-loader.md).
@@ -534,7 +534,7 @@ In addition, the `--replication-factor=1` option has an effect only when using C
 **Cosmos DB for NoSQL**
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --schema-file schema.json --coordinator
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config database.properties --schema-file schema.json --coordinator
 ```
 
   The `--coordinator` option is specified because a table with `transaction` set to `true` exists in the schema. For details about configuring and loading a schema, see [ScalarDB Schema Loader](./schema-loader.md).
@@ -542,7 +542,7 @@ java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --sc
 **DynamoDB**
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config database.properties --schema-file schema.json --coordinator --no-backup --no-scaling
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config database.properties --schema-file schema.json --coordinator --no-backup --no-scaling
 ```
 
   The `--coordinator` option is specified because a table with `transaction` set to `true` exists in the schema. For details about configuring and loading a schema, see [ScalarDB Schema Loader](./schema-loader.md).
@@ -642,7 +642,7 @@ Check details about the order by running the following command, replacing `<ORDE
 ./gradlew run --args="GetOrder <ORDER_ID_UUID>"
 ```
 
-You should see a similar output as below, with different UUIDs for `order_id` and `timestamp`:
+You should see a similar output as below, with a different UUID for `order_id` and a different value for `timestamp`:
 
 ```console
 ...
@@ -674,7 +674,7 @@ Get the history of all orders for customer ID `1` by running the following comma
 ./gradlew run --args="GetOrders 1"
 ```
 
-You should see a similar output as below, with different UUIDs for `order_id` and `timestamp`, which shows the history of all orders for customer ID `1` in descending order by timestamp:
+You should see a similar output as below, with a different UUID for `order_id` and a different value for `timestamp`, which shows the history of all orders for customer ID `1`:
 
 ```console
 ...

@@ -13,7 +13,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.18'
-patch_version: 3.18.1
+patch_version: 3.18.5
 doc_id: scalardb-analytics/quickstart
 lifecycle_phase: implement
 breadcrumb:
@@ -23,13 +23,13 @@ editions:
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:33Z'
+  at: '2026-12-02T02:37:35Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.18/scalardb-analytics/quickstart.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.18/scalardb-analytics/quickstart.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # Getting Started with ScalarDB Analytics
@@ -52,7 +52,7 @@ You'll run analytical queries that join data across all three databases to gain 
 
 :::warning
 
-You need to have a license key (trial license or commercial license) to use ScalarDB Analytics. If you don't have a license key, please [contact us](https://www.scalar-labs.com/contact-us).
+You need to have a license key (trial license or commercial license) to use ScalarDB Analytics. If you don't have a license key, you can use a ready-to-use trial license key by following [How to Configure a Trial License Key](../scalar-licensing/trial.md). To obtain a commercial license, please [contact us](https://www.scalar-labs.com/contact-us).
 
 :::
 
@@ -281,44 +281,44 @@ The following entity relationship diagram illustrates the relationships between 
 erDiagram
     "postgres.sample_ns.customer" ||--|{ "scalardb.mysqlns.orders" : "custkey"
     "postgres.sample_ns.customer" {
-      int c_custkey
-      text c_name
-      text c_address
-      int c_nationkey
-      text c_phone
-      double c_acctbal
-      text c_mktsegment
-      text c_comment
+      INT c_custkey
+      TEXT c_name
+      TEXT c_address
+      INT c_nationkey
+      TEXT c_phone
+      DOUBLE c_acctbal
+      TEXT c_mktsegment
+      TEXT c_comment
     }
     "scalardb.mysqlns.orders"  ||--|{ "scalardb.cassandrans.lineitem" : "orderkey"
     "scalardb.mysqlns.orders" {
-      int o_orderkey
-      int o_custkey
-      text o_orderstatus
-      double o_totalprice
-      text o_orderdate
-      text o_orderpriority
-      text o_clerk
-      int o_shippriority
-      text o_comment
+      INT o_orderkey
+      INT o_custkey
+      TEXT o_orderstatus
+      DOUBLE o_totalprice
+      TEXT o_orderdate
+      TEXT o_orderpriority
+      TEXT o_clerk
+      INT o_shippriority
+      TEXT o_comment
     }
     "scalardb.cassandrans.lineitem" {
-     int l_orderkey
-     int l_partkey
-     int l_suppkey
-     int l_linenumber
-     double l_quantity
-     double l_extendedprice
-     double l_discount
-     double l_tax
-     text l_returnflag
-     text l_linestatus
-     text l_shipdate
-     text l_commitdate
-     text l_receiptdate
-     text l_shipinstruct
-     text l_shipmode
-     text l_comment
+     INT l_orderkey
+     INT l_partkey
+     INT l_suppkey
+     INT l_linenumber
+     DOUBLE l_quantity
+     DOUBLE l_extendedprice
+     DOUBLE l_discount
+     DOUBLE l_tax
+     TEXT l_returnflag
+     TEXT l_linestatus
+     TEXT l_shipdate
+     TEXT l_commitdate
+     TEXT l_receiptdate
+     TEXT l_shipinstruct
+     TEXT l_shipmode
+     TEXT l_comment
     }
 ```
 

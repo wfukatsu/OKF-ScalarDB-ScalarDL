@@ -7,12 +7,12 @@ tags:
 - scalardb
 - v3.16
 - index
-status: stable
+status: deprecated
 product: scalardb
 version: '3.16'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-12-02T02:37:41Z'
 ---
 
 # Microservice Transaction Sample
@@ -21,4 +21,4 @@ ScalarDB 3.16 documentation under `scalardb-samples/microservice-transaction-sam
 
 ## Concepts
 
-- [Create a Sample Application That Supports Microservice Transactions](./README.md) — This tutorial describes how to create a sample application that supports microservice transactions in ScalarDB.
+- [Create a Sample Application That Supports Microservice Transactions](./README.md) — The two-phase commit (2PC) interface is deprecated as of ScalarDB 3.19 and will be removed in a future release.

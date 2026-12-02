@@ -15,7 +15,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.18'
-patch_version: 3.18.1
+patch_version: 3.18.5
 doc_id: design
 lifecycle_phase: design
 breadcrumb:
@@ -26,13 +26,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:33Z'
+  at: '2026-12-02T02:37:35Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.18/design.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.18/design.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB Design
@@ -70,7 +70,7 @@ ScalarDB manages various types of metadata in the underlying databases to provid
 | Core      | `scalardb.metadata`                                                                                    | For database schema information                                                       | In all the databases under ScalarDB                                         |
 | Core      | `coordinator.state`                                                                                    | For transaction statuses                                                              | In one designated database specified to store the Coordinator table         |
 | Core      | Application-managed tables                                                                             | For WAL information                                                                   | In all the tables accessed by Consensus Commit                              |
-| Cluster   | `scalardb.users`, `scalardb.namespace_privileges`, `scalardb.table_privileges`, `scalardb.auth_tokens` | For [authentication and authorization](./scalardb-cluster/scalardb-auth-with-sql.md) | In one designated database specified to store the scalardb system namespace |
+| Cluster   | `scalardb.users`, `scalardb.namespace_privileges`, `scalardb.table_privileges`, `scalardb.roles`, `scalardb.user_roles`, `scalardb.role_hierarchies`, `scalardb.role_namespace_privileges`, `scalardb.role_table_privileges`, `scalardb.auth_tokens` | For [authentication and authorization](./scalardb-cluster/scalardb-auth-with-sql.md) | In one designated database specified to store the scalardb system namespace |
 | Cluster   | `scalardb.encrypted_columns`                                                                           | For [encryption at rest](./scalardb-cluster/encrypt-data-at-rest.md)                 | In one designated database specified to store the scalardb system namespace |
 | Cluster   | `scalardb.abac_*`                                                                                      | For [attribute-based access control](./scalardb-cluster/authorize-with-abac.md)      | In one designated database specified to store the scalardb system namespace |
 | Cluster   | Remote replication-managed tables (`transaction_groups`)                                               | For buffering write operations from the primary site in the [remote replication](./scalardb-cluster/remote-replication.md)                      | In the replication database                                                 |

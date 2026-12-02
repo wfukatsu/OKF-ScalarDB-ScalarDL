@@ -9,11 +9,12 @@ tags:
 - phase:implement
 - section:develop
 - edition:enterprise-premium
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: scalardb-sql/grammar
 lifecycle_phase: implement
 breadcrumb:
@@ -26,13 +27,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-12-02T02:37:41Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/scalardb-sql/grammar.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.16/scalardb-sql/grammar.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB SQL Grammar
@@ -719,6 +720,10 @@ operation_attribute: <operation attribute name>=<operation attribute value>
 
 - You can specify `<limit>` to a bind marker (positional `?` and named `:<name>`).
 
+`WITH` clause:
+
+- You can specify operation attributes by using the `WITH` clause. For details on operation attributes, see [Operation attributes](../api-guide.md#operation-attributes).
+
 For details about retrieving data from a database in ScalarDB, see [Get operation](../api-guide.md#get-operation) and [Scan operation](../api-guide.md#scan-operation).
 
 #### Examples of partition scans and index scans
@@ -770,7 +775,7 @@ SELECT c1, c2, c3, c4 FROM ns.tbl WHERE c4 = 100 LIMIT 10;
 -- With positional bind markers
 SELECT * FROM ns.tbl WHERE c1 = ? AND c2 > ? AND c2 <= ? ORDER BY c2 ASC, c3 DESC LIMIT ?;
 
--- With operations attributes
+-- With operation attributes
 SELECT * FROM ns.tbl WHERE c1 = 10 AND c2 = 'aaa' AND c3 = 1.23 WITH 'attribute1' = 'value1' AND 'attribute2' = 'value2';
 ```
 
@@ -876,7 +881,7 @@ SelectStatement statement7 =
         .limit(BindMarker.positional())
         .build();
 
-// With operations attributes
+// With operation attributes
 SelectStatement statement8 =
     StatementBuilder.select()
         .from("ns", "tbl")
@@ -1165,11 +1170,13 @@ INSERT INTO [<namespace name>.]<table name> [(<column name> [, <column name>] ..
   VALUES (<literal> [, <literal>] ...) [, (<literal> [, <literal>] ...)] ...
   [WITH operation_attributes]
 
-operation_attributes: <operation attribute name>=<operation attribute value> [AND <operation attribute name>=<operation attribute value>] ...
+operation_attributes: operation_attribute [AND operation_attribute] ...
+operation_attribute: <operation attribute name>=<operation attribute value>
 ```
 
 - You must specify a full primary key in `INSERT`.
 - You can specify `<literal>` to a bind marker (positional `?` and named `:<name>`). See the [Literal](#literal) section for the literal syntax.
+- You can specify operation attributes by using the `WITH` clause. For details on operation attributes, see [Operation attributes](../api-guide.md#operation-attributes).
 
 #### Examples
 
@@ -1258,6 +1265,7 @@ operation_attribute: <operation attribute name>=<operation attribute value>
 
 - You must specify a full primary key in `UPSERT`.
 - You can specify `<literal>` to a bind marker (positional `?` and named `:<name>`). See the [Literal](#literal) section for the literal syntax.
+- You can specify operation attributes by using the `WITH` clause. For details on operation attributes, see [Operation attributes](../api-guide.md#operation-attributes).
 
 #### Examples
 
@@ -1273,7 +1281,7 @@ UPSERT INTO tbl (c1, c2, c3, c4, c5) VALUES (?, ?, ?, ?, ?);
 -- Upsert multiple records.
 UPSERT INTO ns.tbl (c1, c2, c3, c4) VALUES (10, 'aaa', 1.23, 100), (20, 'bbb', 4.56, 200);
 
--- With operations attributes
+-- With operation attributes
 UPSERT INTO ns.tbl (c1, c2, c3, c4, c5) VALUES (10, 'aaa', 1.23, 100, true) WITH 'attribute1' = 'value1' AND 'attribute2' = 'value2';
 ```
 
@@ -1322,7 +1330,7 @@ UpsertStatement statement4 =
             Value.of(false))
         .build();
 
-// With operations attributes
+// With operation attributes
 UpsertStatement statement5 =
     StatementBuilder.upsertInto("ns", "tbl")
         .columns("c1", "c2", "c3", "c4", "c5")
@@ -1416,6 +1424,10 @@ operation_attribute: <operation attribute name>=<operation attribute value>
   - You can change the escape character by specifying the `ESCAPE` clause.
   - You can disable the escape character by specifying an empty escape character, `ESCAPE ''`.
 
+`WITH` clause:
+
+- You can specify operation attributes by using the `WITH` clause. For details on operation attributes, see [Operation attributes](../api-guide.md#operation-attributes).
+
 #### Examples with the full primary key specified
 
 If you have the following table, for example:
@@ -1440,7 +1452,7 @@ UPDATE ns.tbl SET c4 = 200, c5 = false WHERE c1 = 10 AND c2 = 'aaa' AND c3 = 1.2
 -- With positional bind markers
 UPDATE ns.tbl SET c4 = ?, c5 = ? WHERE c1 = ? AND c2 = ? AND c3 = ?;
 
--- With operations attributes
+-- With operation attributes
 UPDATE ns.tbl SET c4 = 200, c5 = false WHERE c1 = 10 AND c2 = 'aaa' AND c3 = 1.23 WITH 'attribute1' = 'value1' AND 'attribute2' = 'value2';
 ```
 
@@ -1469,7 +1481,7 @@ UpdateStatement statement2 =
         .and(Predicate.column("c3").isEqualTo(BindMarker.positional()))
         .build();
 
-// With operations attributes
+// With operation attributes
 UpdateStatement statement3 =
     StatementBuilder.update("ns", "tbl")
         .set(
@@ -1662,6 +1674,10 @@ operation_attribute: <operation attribute name>=<operation attribute value>
   - You can change the escape character by specifying the `ESCAPE` clause.
   - You can disable the escape character by specifying an empty escape character, `ESCAPE ''`.
 
+`WITH` clause:
+
+- You can specify operation attributes by using the `WITH` clause. For details on operation attributes, see [Operation attributes](../api-guide.md#operation-attributes).
+
 #### Examples with the full primary key specified
 
 If you have the following table, for example:
@@ -1686,7 +1702,7 @@ DELETE FROM ns.tbl WHERE c1 = 10 AND c2 = 'aaa' AND c3 = 1.23;
 -- With positional bind markers
 DELETE FROM tbl WHERE c1 = ? AND c2 = ? AND c3 = ?;
 
--- With operations attributes
+-- With operation attributes
 DELETE FROM ns.tbl WHERE c1 = 10 AND c2 = 'aaa' AND c3 = 1.23 WITH 'attribute1' = 'value1' AND 'attribute2' = 'value2';
 ```
 
@@ -1709,7 +1725,7 @@ DeleteStatement statement2 =
         .and(Predicate.column("c3").isEqualTo(BindMarker.positional()))
         .build();
 
-// With operations attributes
+// With operation attributes
 DeleteStatement statement3 =
     StatementBuilder.deleteFrom("ns", "tbl")
         .where(Predicate.column("c1").isEqualTo(Value.of(10)))
@@ -2572,7 +2588,7 @@ A text literal is a sequence of characters enclosed in single quotes `'`, such a
 
 ### Numeric
 
-Numeric literals include exact-value (INTEGER and BIGINT) and approximate-value (FLOAT and DOUBLE) literals.
+Numeric literals include exact-value (`INT` and `BIGINT`) and approximate-value (`FLOAT` and `DOUBLE`) literals.
 
 An exact-value literal is a sequence of digits, such as `123` and `-5`.
 
@@ -2580,11 +2596,11 @@ An approximate-value literal is a sequence of digits with a decimal point, such 
 
 ### Date and time
 
-Date and time literals are text literals that follow a specific format to represents DATE, TIME, TIMESTAMP, and TIMESTAMPTZ values.
+Date and time literals are text literals that follow a specific format to represent `DATE`, `TIME`, `TIMESTAMP`, and `TIMESTAMPTZ` values.
 
-| ScalarDB type | Format                             | Note                                                                                                                                                                                                                  | Example                                                                       |
-|---------------|------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
-| DATE          | **'YYYY-MM-DD'**                   |                                                                                                                                                                                                                       | `'2024-05-19'`                                                                |
-| TIME          | **'HH:MM:[SS[.FFFFFF]]'**          | Seconds and fractional seconds are optional. Stores up to microsecond precision (6 digits). Extra fractional digits (up to 9) are silently truncated.                                                                 | `'12:34'`, `'12:34:56'`, `'12:34:56.789123'`                                  |
-| TIMESTAMP     | **'YYYY-MM-DD HH:MM:[SS[.FFF]]'**  | Seconds and fractional seconds are optional. Stores up to millisecond precision (3 digits). Extra fractional digits (up to 9) are silently truncated.                                                                 | `'2024-05-19 12:34'`, `'2024-05-19 12:34:56'`, `'2024-05-19 12:34:56.789'`    |
-| TIMESTAMPTZ   | **'YYYY-MM-DD HH:MM:[SS[.FFF]]Z'** | Seconds and fractional seconds are optional. Stores up to millisecond precision (3 digits). Extra fractional digits (up to 9) are silently truncated. A space before `Z` is also accepted for backward compatibility. | `'2024-05-19 12:34Z'`, `'2024-05-19 12:34:56Z'`, `'2024-05-19 12:34:56.789Z'` |
+| ScalarDB type | Format                             | Note                                                                                                                                                                                                                  | Example                                                                      |
+|---------------|------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| `DATE`          | **'YYYY-MM-DD'**                   |                                                                                                                                                                                                                       | `'2024-05-19'`                                                               |
+| `TIME`          | **'HH:MM:[SS[.FFFFFF]]'**          | Seconds and fractional seconds are optional. Stores up to microsecond precision (6 digits). Extra fractional digits (up to 9) are silently truncated.                                                                 | `'12:34'`, `'12:34:56'`, `'12:34:56.789123'`                                 |
+| `TIMESTAMP`     | **'YYYY-MM-DD HH:MM:[SS[.FFF]]'**  | Seconds and fractional seconds are optional. Stores up to millisecond precision (3 digits). Extra fractional digits (up to 9) are silently truncated.                                                                 | `'2024-05-19 12:34'`, `'2024-05-19 12:34:56'`, `'2024-05-19 12:34:56.789'`   |
+| `TIMESTAMPTZ`   | **'YYYY-MM-DD HH:MM:[SS[.FFF]]Z'** | Seconds and fractional seconds are optional. Stores up to millisecond precision (3 digits). Extra fractional digits (up to 9) are silently truncated. A space before `Z` is also accepted for backward compatibility. | `'2024-05-19 12:34Z'`, `'2024-05-19 12:34:56Z'`, `'2024-05-19 12:34:56.789Z'` |

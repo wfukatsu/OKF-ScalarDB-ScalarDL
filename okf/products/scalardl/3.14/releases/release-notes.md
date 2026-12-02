@@ -13,7 +13,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.14'
-patch_version: 3.14.2
+patch_version: 3.14.3
 doc_id: releases/release-notes
 lifecycle_phase: operate
 editions:
@@ -21,18 +21,33 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:40Z'
+  at: '2026-12-02T02:37:45Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/a626b55c89abbf9750c2be19ad779fbf73db50a5/docs/releases/release-notes.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/docs/releases/release-notes.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-11-19T12:01:08Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL 3.14 Release Notes
 
 This page includes a list of release notes for ScalarDL 3.14.
+
+## v3.14.3
+
+**Release date:** November 25, 2026
+
+### Summary
+
+This release includes several bug fixes and vulnerability fixes.
+
+### Community and Enterprise editions
+
+#### Bug fixes
+
+- Upgraded ScalarDB to 3.19.4 to include its bug fixes. ([#792](https://github.com/scalar-labs/scalardl/pull/792))
+- Updated the Java version in the container images to the OpenJDK release that fixes [CVE-2026-114938](https://github.com/advisories/GHSA-6g7j-4xh3-xq2q "CVE-2026-114938") (commonly known as Java4Shell). ([#787](https://github.com/scalar-labs/scalardl/pull/787))
 
 ## v3.14.2
 

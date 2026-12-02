@@ -16,7 +16,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.18'
-patch_version: 3.18.1
+patch_version: 3.18.5
 doc_id: libraries-and-tools
 lifecycle_phase: implement
 breadcrumb:
@@ -28,13 +28,13 @@ editions:
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:33Z'
+  at: '2026-12-02T02:37:35Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.18/libraries-and-tools.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.18/libraries-and-tools.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # Libraries and Tools for ScalarDB
@@ -64,10 +64,10 @@ The following tools are available for ScalarDB Core and Cluster.
 | Tool                             | Edition                                              | Maven Package                                                                                                 | JAR File                                                            | Container Image                                                                                           | Reference                                                                                                            |
 |----------------------------------|------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
 | ScalarDB Schema Loader           | Community, Enterprise Standard, & Enterprise Premium | [Maven Central Repository](https://central.sonatype.com/artifact/com.scalar-labs/scalardb-schema-loader)      | [GitHub Releases](https://github.com/scalar-labs/scalardb/releases) | [GitHub](https://github.com/orgs/scalar-labs/packages/container/package/scalardb-schema-loader)           | [Documentation](./schema-loader.md)                                                                                 |
-| ScalarDB Cluster Schema Loader   | Enterprise Standard & Enterprise Premium             | N/A                                                                                                           | [GitHub Releases](https://github.com/scalar-labs/scalardb/releases) | [GitHub](https://github.com/orgs/scalar-labs/packages/container/package/scalardb-cluster-schema-loader)   | [Documentation](./scalardb-cluster/developer-guide-for-scalardb-cluster-with-java-api.md#schema-loader-for-cluster) |
+| ScalarDB Cluster Schema Loader   | Enterprise Standard & Enterprise Premium             | N/A                                                                                                           | [GitHub Releases](https://github.com/scalar-labs/scalardb/releases) | [GitHub](https://github.com/orgs/scalar-labs/packages/container/package/scalardb-cluster-schema-loader)   | [Documentation](./scalardb-cluster/developer-guide-for-scalardb-cluster-with-java-api.md#scalardb-cluster-schema-loader) |
 | ScalarDB Data Loader CLI         | Community, Enterprise Standard, & Enterprise Premium | [Maven Central Repository](https://central.sonatype.com/artifact/com.scalar-labs/scalardb-data-loader-cli)    | [GitHub Releases](https://github.com/scalar-labs/scalardb/releases) | [GitHub](https://github.com/orgs/scalar-labs/packages/container/package/scalardb-data-loader-cli)         | [Documentation](./data-loader.md)                                                                                   |
 | ScalarDB Cluster Data Loader CLI | Enterprise Standard, & Enterprise Premium            | N/A                                                                                                           | [GitHub Releases](https://github.com/scalar-labs/scalardb/releases) | [GitHub](https://github.com/orgs/scalar-labs/packages/container/package/scalardb-cluster-data-loader-cli) | [Documentation](./data-loader.md)                                                                                   |
-| ScalarDB Cluster SQL CLI         | Enterprise Premium                                   | N/A                                                                                                           | [GitHub Releases](https://github.com/scalar-labs/scalardb/releases) | [GitHub](https://github.com/orgs/scalar-labs/packages/container/package/scalardb-cluster-sql-cli)         | [Documentation](./scalardb-cluster/developer-guide-for-scalardb-cluster-with-java-api.md#sql-cli)                   |
+| ScalarDB Cluster SQL CLI         | Enterprise Premium                                   | N/A                                                                                                           | [GitHub Releases](https://github.com/scalar-labs/scalardb/releases) | [GitHub](https://github.com/orgs/scalar-labs/packages/container/package/scalardb-cluster-sql-cli)         | [Documentation](./scalardb-cluster/developer-guide-for-scalardb-cluster-with-java-api.md#scalardb-cluster-sql-cli)                   |
 | Replication CLI                  | Enterprise Premium                                   | N/A                                                                                                           | [GitHub Releases](https://github.com/scalar-labs/scalardb/releases) | [GitHub](https://github.com/orgs/scalar-labs/packages/container/package/scalardb-cluster-replication-cli) | [Documentation](./scalardb-cluster/remote-replication.md#replication-cli)                                           |
 | ScalarDB MCP Server              | Community, Enterprise Standard, & Enterprise Premium | N/A                                                                                                           | N/A                                                                 | [GitHub](https://github.com/orgs/scalar-labs/packages/container/package/scalardb-mcp-server)              | [Documentation](./scalardb-mcp-server/getting-started-with-scalardb-mcp-server.md)                                  |
 | Helm Charts                      | Community, Enterprise Standard, & Enterprise Premium | N/A                                                                                                           | N/A                                                                 | N/A                                                                                                       | [Documentation](./helm-charts/getting-started-scalar-helm-charts.md)                                                |

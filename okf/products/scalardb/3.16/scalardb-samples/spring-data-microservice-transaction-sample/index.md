@@ -7,12 +7,12 @@ tags:
 - scalardb
 - v3.16
 - index
-status: stable
+status: deprecated
 product: scalardb
 version: '3.16'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-12-02T02:37:41Z'
 ---
 
 # Spring Data Microservice Transaction Sample

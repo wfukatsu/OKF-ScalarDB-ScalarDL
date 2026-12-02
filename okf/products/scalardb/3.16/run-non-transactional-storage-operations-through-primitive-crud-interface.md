@@ -9,11 +9,12 @@ tags:
 - phase:implement
 - section:develop
 - edition:community
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: run-non-transactional-storage-operations-through-primitive-crud-interface
 lifecycle_phase: implement
 breadcrumb:
@@ -25,20 +26,20 @@ editions:
 - Community
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-12-02T02:37:40Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/run-non-transactional-storage-operations-through-primitive-crud-interface.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.16/run-non-transactional-storage-operations-through-primitive-crud-interface.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # Run Non-Transactional Storage Operations Through the Primitive CRUD Interface
 
 This page explains how to run non-transactional storage operations through the primitive CRUD interface, also known as the Storage API. This guide assumes that you have an advanced understanding of ScalarDB.
 
-One of the keys to achieving storage-agnostic or database-agnostic ACID transactions on top of existing storage and database systems is the storage abstraction capabilities that ScalarDB provides. Storage abstraction defines a [data model](./design.md#data-model) and the APIs (Storage API) that issue operations on the basis of the data model.
+One of the keys to achieving storage-agnostic or database-agnostic ACID transactions on top of existing storage and database systems is the storage abstraction capabilities that ScalarDB provides. Storage abstraction defines a [data model](./data-modeling.md) and the APIs (Storage API) that issue operations on the basis of the data model.
 
 Although you will likely use the [Transaction API](./api-guide.md#transaction-api) in most cases, another option is to use the Storage API.
 
@@ -101,10 +102,10 @@ In the following JSON, the `transaction` field is set to `false`, which indicate
 
 To apply the schema, go to the [ScalarDB Releases](https://github.com/scalar-labs/scalardb/releases) page and download the ScalarDB Schema Loader that matches the version of ScalarDB that you are using to the `getting-started` folder.
 
-Then, run the following command, replacing `<VERSION>` with the version of the ScalarDB Schema Loader that you downloaded:
+Then, run the following command, replacing `<X.Y.Z>` with the version of the ScalarDB Schema Loader that you downloaded:
 
 ```console
-java -jar scalardb-schema-loader-<VERSION>.jar --config scalardb.properties -f emoney-storage.json
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config scalardb.properties -f emoney-storage.json
 ```
 
 ### Example code
@@ -302,7 +303,7 @@ TableMetadata tableMetadata =
         .build();
 ```
 
-For details about the data model of ScalarDB, see [Data Model](./design.md#data-model).
+For details about the data model of ScalarDB, see [Model Your Data](./data-modeling.md).
 
 Then, create a table as follows:
 
@@ -441,7 +442,9 @@ TableMetadata tableMetadata = admin.getTableMetadata("ns", "tbl");
 
 #### Repair a table
 
-You can repair the table metadata of an existing table as follows:
+If a table is in an unknown state, such as the table exists in the underlying storage but not its ScalarDB metadata or vice versa, this method will re-create the table, its secondary indexes, and their metadata if necessary.
+
+You can repair the table as follows:
 
 ```java
 // Repair the table "ns.tbl" with options.

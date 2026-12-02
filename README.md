@@ -12,13 +12,15 @@ AI に設計・実装・運用のコンテキストを与えるために使い�
 
 | 製品 | 最新 | 収録バージョン | 概念数 |
 |---|---|---|---|
-| ScalarDB | 3.20 | 3.20, 3.19, 3.18, 3.17, 3.16, 3.15, 3.14※ | 1,395 |
-| ScalarDL | 3.14 | 3.14, 3.13, 3.12, 3.11, 3.10 | 683 |
-| ScalarDB Saga | 3.20 | 3.20（GA / `3.20.0`）, 3.19（アルファ / `3.19.0-alpha.1`） | 24 |
-| ScalarDB PostgreSQL Frontend | 3.20 | 3.20（`3.20.1`） | 14 |
+| ScalarDB | 3.20 | 3.20, 3.19, 3.18, 3.17, 3.16, 3.15, 3.14※ | 1,388 |
+| ScalarDL | 3.14 | 3.14, 3.13, 3.12, 3.11, 3.10 | 673 |
+| ScalarDB Saga | 3.20 | 3.20（GA / `3.20.2`）, 3.19（アルファ / `3.19.0-alpha.1`） | 24 |
+| ScalarDB PostgreSQL Frontend | 3.20 | 3.20（`3.20.2`） | 14 |
+| ScalarDB Native JDBC | 3.20 | 3.20（`3.20.1`） | 14 |
+| ScalarDB Analytics Labs | 2026.11.24 | 2026.11.24（Labs / `status: draft`） | 21 |
 | ScalarDB Community | 3.13 | 3.13 〜 3.4 | 269 |
 
-合計 **2,385 概念 / 25 バージョン**。
+合計 **2,403 概念 / 27 バージョン**。
 ※ ScalarDB 3.14 は上流がドキュメントサイトから削除したため `archived` 扱いです（下記「バージョンの廃止」）。
 
 これに加えて、上流ドキュメントには公開されていない**価格・ライセンス条件**を
@@ -54,6 +56,9 @@ okf/                                      ← OKF バンドルルート
     │   └── 3.20/ 3.19/                   リリースブランチ = バージョン
     │       ├── overview.md               リポジトリ内 Markdown
     │       └── reference/                proto・設定テンプレート・saga 定義
+    ├── scalardb-postgres-frontend/       同上（3.20/）
+    ├── scalardb-native-jdbc/             同上（3.20/）
+    ├── scalardb-analytics-labs/          同上。ただしリリースタグ = バージョン（2026.11.24/）
     └── scalardb-community/
 
 tools/                                    ジェネレータ（okf/ はここから再生成される）
@@ -164,6 +169,8 @@ Actions タブから手動実行も可能です。詳細は
 | ScalarDB Community | `scalar-labs/docs-scalardb-community` | Docusaurus | https://scalardb-community.scalar-labs.com/docs/ |
 | ScalarDB Saga | `scalar-labs/scalardb-saga` | ソースリポジトリ | （無し） |
 | ScalarDB PostgreSQL Frontend | `scalar-labs/scalardb-postgres-frontend` | ソースリポジトリ | （無し） |
+| ScalarDB Native JDBC | `scalar-labs/scalardb-native-jdbc` | ソースリポジトリ | （無し） |
+| ScalarDB Analytics Labs | `scalar-labs/scalardb-analytics-labs` | ソースリポジトリ（タグ） | （無し） |
 
 developers.scalar-labs.com は前者 3 サイトへのハブで、実体はこの Docusaurus リポジトリ群です。
 HTML をスクレイピングするのではなく、サイトの生成元である MDX を直接取り込んでいます。
@@ -189,8 +196,34 @@ HTML をスクレイピングするのではなく、サイトの生成元であ
 PostgreSQL ワイヤプロトコルで ScalarDB を使う SQL インターフェイスです。Saga と同じ経路
 （`tools/okf_repo.py`）で、リリースブランチ `3.20` の README・`docs/user/`・`LIMITATIONS.md`・
 `CHANGELOG.md` などを概念にしています。`patch_version` は**リリース済みの最新パッチ**
-（ブランチが `3.20.2-SNAPSHOT` でも `3.20.1`）です。PostgreSQL 互換ではなく独自の SQL サブセットなので、
+（そのラインの最新リリースタグ。現在 `3.20.2`）です。PostgreSQL 互換ではなく独自の SQL サブセットなので、
 利用前に `limitations.md` を確認させてください。
+
+### ScalarDB Native JDBC（ソースリポジトリ由来）
+
+データベース自身の JDBC ドライバを包み、アプリケーションが**そのデータベースの SQL とネイティブ
+トランザクションのまま** ScalarDB 管理テーブルを扱えるようにするドライバです。同じ経路で、リリースブランチ
+`3.20` の README・`docs/`（getting-started、concepts、configuration、transactions、sql-support、errors、
+snsql、setting-up-tables、design）・`samples/demo`・`CHANGELOG.md`・`RELEASING.md` を概念にしています。
+`docs/benchmarks/`・`docs/plans/`・`todos/` などの作業メモは取り込んでいません。
+
+`patch_version` は最新リリースタグ（`3.20.1`）です。ブランチ `3.20` は既に `3.20.2` の内容
+（README の検証表・CHANGELOG）を載せていますが、`v3.20.2` のタグと Maven Central の成果物は
+生成時点で存在しないため、公開済みの `3.20.1` を示しています。PostgreSQL Frontend とは向きが逆
+（SQL を ScalarDB に渡さず、データベース側に留まる）で、1 接続 = 1 データベースです。
+
+### ScalarDB Analytics Labs（ソースリポジトリ・タグ由来）
+
+新しい ScalarDB Analytics アーキテクチャを単体 CLI（DuckDB 組み込み）として配布する **Labs** 製品です。
+リリースブランチが無いので、**リリースタグ（CalVer、`v2026.11.24`）をバージョン**として、タグ時点の内容を
+取り込みます。README・`examples/` の runbook 2 本・`application/README.md`（CLI）・`docs/` の
+アーキテクチャ文書（`docs/semantic-catalog/` を含む）・`CHANGELOG.md` に加え、配布物に同梱される
+Query Agent Skill と Claude Code プラグインのコマンドを、コードフェンスに入れた Reference 概念として
+原文のまま収録しています。1 問 1 答の設計記録（`docs/design/`）とモジュール README は対象外です。
+
+実験的な製品なので全概念が `status: draft`・`labs` タグ付き（`maintenance: labs`）です。Spark ベースの
+ScalarDB Analytics（`products/scalardb/<version>/scalardb-analytics/`、`okf/pricing/` の SDBU 課金）とは
+別物で、価格・エディションは上流に宣言が無いため収録していません。
 
 ### ScalarDB Saga（ソースリポジトリ由来）
 
@@ -210,7 +243,9 @@ ScalarDB Saga はドキュメントサイトを持たないため、別経路（
   概念になっているファイルならバンドル内相対パスへ、それ以外は同じコミットの GitHub URL へ
   書き換えます。
 - **GA 前のラインは `status: draft` + `prerelease: true` + `pre-release` タグ。** 3.19 が
-  それに当たります。3.20（`3.20.0`）は最初の GA で `status: stable` です。
+  それに当たります。3.20 は最初の GA ライン（最新 `3.20.2`）で `status: stable` です。
+- **`patch_version` はリリースタグから。** そのラインの最新リリースタグを使います。ブランチの
+  `gradle.properties` は公開前に先へ進むことがあるため、タグが無いラインのフォールバックに留めています。
 
 ## ライセンス
 
@@ -218,7 +253,10 @@ ScalarDB Saga はドキュメントサイトを持たないため、別経路（
 [scalar-labs/docs-scalardb](https://github.com/scalar-labs/docs-scalardb) /
 [scalar-labs/docs-scalardl](https://github.com/scalar-labs/docs-scalardl) /
 [scalar-labs/docs-scalardb-community](https://github.com/scalar-labs/docs-scalardb-community) /
-[scalar-labs/scalardb-saga](https://github.com/scalar-labs/scalardb-saga)
+[scalar-labs/scalardb-saga](https://github.com/scalar-labs/scalardb-saga) /
+[scalar-labs/scalardb-postgres-frontend](https://github.com/scalar-labs/scalardb-postgres-frontend) /
+[scalar-labs/scalardb-native-jdbc](https://github.com/scalar-labs/scalardb-native-jdbc) /
+[scalar-labs/scalardb-analytics-labs](https://github.com/scalar-labs/scalardb-analytics-labs)
 （いずれも Apache-2.0）から機械変換した派生物です。各概念の `sources[]` に
 生成元コミットへのパーマリンクを保持しています。
 
@@ -231,12 +269,15 @@ ScalarDB Saga はドキュメントサイトを持たないため、別経路（
   訳は英語版に遅れる場合があるため、正典である英語版のみを取り込んでいます。
 - **画像は取り込んでいません。** 画像リンクはドキュメントサイトの絶対 URL に書き換えてあります。
 - `<VERSION>` `<NAMESPACE>` のようなプレースホルダは原文どおり残しています。
-- 上流サイドバーに載っていない 54 概念（全体の 3%）は `type: Documentation Page` に
+- 上流サイドバーに載っていない 58 概念（全体の 3%）は `type: Documentation Page` に
   フォールバックしています。内容は完全です。
 - **ScalarDB Saga 3.19 はアルファ。** 3.19 ラインに収録しているのは `3.19.0-alpha.1` の内容で、
   3.20 GA では設定キーの改名があります。新規設計は 3.20 を根拠にしてください。REST API は
   3.20 の `guides/rest-api.md` が網羅しますが OpenAPI 定義は上流に無く、ライセンス/エディション
   区分も上流で宣言されていないため `editions` は付いていません（Apache-2.0）。
+- **ScalarDB Analytics Labs は実験的。** 全概念が `status: draft` で、アーキテクチャ文書の
+  **[Planned]** は未実装の設計です。上流 README には「リポジトリは private」とありますが、
+  生成時点でリポジトリは公開されています（記述は上流のまま収録）。
 - **価格情報は自動更新されない。** `okf/pricing/` は社内価格表を手で書き起こしたもので、
   上流の再生成対象ではありません。価格表が改版されても `make update` では追随しないため、
   `price_list_version` を確認してから使ってください。

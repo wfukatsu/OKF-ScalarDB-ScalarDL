@@ -14,7 +14,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.13'
-patch_version: 3.13.0
+patch_version: 3.13.3
 doc_id: scalardl-benchmarks/README
 lifecycle_phase: implement
 breadcrumb:
@@ -25,13 +25,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:43Z'
+  at: '2026-12-02T02:37:46Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/db1535c35d0f746c5b5d8d9772f54afa0c709a34/versioned_docs/version-3.13/scalardl-benchmarks/README.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.13/scalardl-benchmarks/README.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL Benchmarking Tools
@@ -70,7 +70,7 @@ Set up the above components, and then configure the properties for client, Ledge
 
 :::note
 
-You don't need to download the client SDK and manually register your certificate. As described later in this tutorial, the benchmarking tools will automatically register the required certificate and contracts.
+You don't need to download the client SDK and manually register your certificate. As described later in this tutorial, the benchmarking tools will automatically register the required certificate and Contracts.
 
 :::
 
@@ -94,13 +94,13 @@ cd scalardl-benchmarks
 
 ### Change the client SDK version
 
-Check the `build.gradle` file to see if the ScalarDL Java Client SDK version is a supported version for the target ScalarDL Ledger and Auditor, based on [ScalarDL compatibility with client SDKs](../compatibility.md). If it is not supported, change `<VERSION>` in the following part of the `build.gradle` file to a version like `X.Y.Z` (for example, `3.11.0`).
+Check the `build.gradle` file to see if the ScalarDL Java Client SDK version is a supported version for the target ScalarDL Ledger and Auditor, based on [ScalarDL compatibility with client SDKs](../compatibility.md). If it is not supported, change `<X.Y.Z>` in the following part of the `build.gradle` file to your version.
 
 ```gradle
 dependencies {
     implementation group: 'com.google.inject', name: 'guice', version: '5.0.1'
     implementation group: 'com.scalar-labs', name: 'kelpie', version: '1.2.3'
-    implementation group: 'com.scalar-labs', name: 'scalardl-java-client-sdk', version: '<VERSION>'
+    implementation group: 'com.scalar-labs', name: 'scalardl-java-client-sdk', version: '<X.Y.Z>'
     implementation group: 'io.github.resilience4j', name: 'resilience4j-retry', version: '1.3.1'
 }
 ```
@@ -183,8 +183,8 @@ To run the YCSB benchmark, run the following command, replacing `<PATH_TO_KELPIE
 
 In addition, the following options are available:
 
-- `--only-pre`. Only registers certificates and contracts and loads the data.
-- `--except-pre` Runs a job without registering certificates and contracts and loading the data.
+- `--only-pre`. Only registers certificates and Contracts and loads the data.
+- `--except-pre` Runs a job without registering certificates and Contracts and loading the data.
 
 You can run the benchmark several times by using the `--except-pre` option after the initialization is done by using the `--only-pre` option.
 

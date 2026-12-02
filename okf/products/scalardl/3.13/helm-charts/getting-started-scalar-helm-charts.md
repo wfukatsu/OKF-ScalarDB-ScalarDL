@@ -14,7 +14,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.13'
-patch_version: 3.13.0
+patch_version: 3.13.3
 doc_id: helm-charts/getting-started-scalar-helm-charts
 lifecycle_phase: operate
 breadcrumb:
@@ -26,13 +26,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:43Z'
+  at: '2026-12-02T02:37:46Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/db1535c35d0f746c5b5d8d9772f54afa0c709a34/versioned_docs/version-3.13/helm-charts/getting-started-scalar-helm-charts.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.13/helm-charts/getting-started-scalar-helm-charts.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # Getting Started with Scalar Helm Charts
@@ -107,5 +107,4 @@ After the Kubernetes cluster starts, you can try each Scalar Helm Charts on it. 
 * [ScalarDL Ledger and Auditor (Auditor mode)](./getting-started-scalardl-auditor.md)
 * [Monitoring using Prometheus Operator](./getting-started-monitoring.md)
   * [Logging using Loki Stack](./getting-started-logging.md)
-  * [Scalar Manager](./getting-started-scalar-manager.md)
 * [[Deprecated] ScalarDB Server](./getting-started-scalardb.md)

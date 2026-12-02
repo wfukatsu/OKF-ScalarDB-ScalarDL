@@ -2,7 +2,7 @@
 type: Reference
 title: ScalarDB Saga REST API
 description: This page lists every route of the ScalarDB Saga server's REST API, with its request, its response, and the status codes it answers with. The REST API lets applications in any language start and check sagas without an SDK. Java...
-resource: https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/guides/rest-api.md
+resource: https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/guides/rest-api.md
 tags:
 - scalardb-saga
 - v3.20
@@ -12,19 +12,19 @@ status: stable
 product: scalardb-saga
 product_title: ScalarDB Saga
 version: '3.20'
-patch_version: 3.20.0
+patch_version: 3.20.2
 prerelease: false
 doc_id: guides/rest-api
 lifecycle_phase: implement
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:42Z'
+  at: '2026-12-02T02:37:50Z'
 sources:
 - id: scalardb-saga
-  resource: https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/guides/rest-api.md
+  resource: https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/guides/rest-api.md
   title: ScalarDB Saga source repository — guides/rest-api.md
   author: process:scalar-labs/scalardb-saga
-  last_modified: '2026-11-11T09:22:04Z'
+  last_modified: '2026-11-30T11:38:50Z'
 ---
 
 # ScalarDB Saga REST API
@@ -140,8 +140,8 @@ Any route can answer with the following codes, so the tables for each route leav
 | `500` | `DB-SAGA-30001`, `DB-SAGA-30002`, `DB-SAGA-39999` | The server failed. Retrying does not help. |
 | `503` | `DB-SAGA-20002`, `DB-SAGA-20003`, `DB-SAGA-20005` | The store or the identity provider is unavailable, or the server stopped the operation while shutting down. Retry with backoff. |
 
-A `HEAD` request to a route that serves only `GET` gets `405` with an `Allow: GET` header and no
-body.
+Every `GET` route also answers `HEAD`, with the same status and content type and no body. A `HEAD`
+request needs the same credential and role as the `GET`.
 
 ## Start a saga
 

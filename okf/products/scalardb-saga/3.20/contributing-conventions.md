@@ -2,7 +2,7 @@
 type: Contributor Guide
 title: ScalarDB Saga codebase conventions
 description: 'Conventions for changing the ScalarDB Saga codebase itself: Java and Gradle setup, code style, static analysis, package naming, design principles and testing. Not guidance for applications that use ScalarDB Saga.'
-resource: https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/CLAUDE.md
+resource: https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/CLAUDE.md
 tags:
 - scalardb-saga
 - v3.20
@@ -13,19 +13,19 @@ status: stable
 product: scalardb-saga
 product_title: ScalarDB Saga
 version: '3.20'
-patch_version: 3.20.0
+patch_version: 3.20.2
 prerelease: false
 doc_id: contributing-conventions
 lifecycle_phase: implement
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:42Z'
+  at: '2026-12-02T02:37:50Z'
 sources:
 - id: scalardb-saga
-  resource: https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/CLAUDE.md
+  resource: https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/CLAUDE.md
   title: ScalarDB Saga source repository — CLAUDE.md
   author: process:scalar-labs/scalardb-saga
-  last_modified: '2026-11-11T09:22:04Z'
+  last_modified: '2026-11-30T11:38:50Z'
 ---
 
 > **バンドル注記:** これは **ScalarDB Saga 本体のコードに手を入れる場合** の規約です （上流リポジトリの `CLAUDE.md`）。ScalarDB Saga を利用する アプリケーション側の規約ではありません。アプリの実装指針は `overview.md` / `getting-started.md` / `reference/` を参照してください。本文中の `~/git/scalardb-saga-design/` は上流メンテナのローカルパスで、公開されていません。
@@ -164,6 +164,7 @@ See [server/docker/README.md](./server-deployment.md) for running it.
   - `image-arm64-native-test` — the same boot under QEMU on `linux/arm64`, asserting the `aarch_64` epoll native loads; only `linux-x86_64` arrives transitively, so nothing else catches a dropped classifier
   - Both smoke jobs boot from the shared fixture in `.github/smoke/`
 - **Release** (`release.yml`, on `v<major>.<minor>.<patch>` tags, with or without a pre-release suffix) — asserts the tag matches `gradle.properties` and that the tagged commit is on the release branch its version names, then publishes to Maven Central, pushes the multi-arch image, signs it, and creates the GitHub release
+- **Vulnerability check** (`scheduled-vuln-check.yml`, Tuesdays and Fridays; `vuln-check.yml` by hand) — builds the server image and scans it with Trivy through the shared `scalar-labs/actions` reusable workflow, the same check ScalarDB Core and Cluster run. Findings are reported only to Slack via `SLACK_SECURITY_WEBHOOK_URL`: the shared scanning job sets `continue-on-error`, so a run with findings still ends green, and without the secret nothing reports them. `main` scans its head, each release line its latest release. The shared workflow builds with `./gradlew docker`, which is why `:server` keeps a `docker` alias of `dockerBuild`
 - **Changelog** (`changelog.yml`, on every PR, re-run on title and label edits) — requires a changie entry on `feat:` and `fix:` PRs unless labelled `no-changelog`, and validates every pending entry; changie comes from `.github/actions/setup-changie`, pinned by version and checksum, which Dependabot cannot bump. See [Changelog](#changelog)
 - **GHCR cleanup** (`ghcr-cleanup.yml`, weekly) — deletes untagged `ghcr.io` versions a moving snapshot tag leaves behind, via `snok/container-retention-policy`, which spares the children of every still-tagged multi-arch index. Never swap in a plain "delete untagged" action: a release's platform and attestation manifests are untagged too, and deleting them breaks the release. The snok container is pinned by digest, which Dependabot cannot update (it skips `docker://` references); bump it by hand as the workflow comment describes
 - **Dependabot** (`.github/dependabot.yml`) — gradle (incl. the version catalog), github-actions, and the Dockerfile base-image digest. Gradle and docker target `main` only; release lines receive those bumps as Auto-PR backports. Only github-actions has per-release-branch `target-branch` entries (workflow files drift between lines). Every github-actions entry lists `/.github/actions/*` beside `/`, because `/` covers only `.github/workflows`; the composite `push-server-image` action, shared by `release.yml` and `release-snapshot.yml`, would otherwise never be bumped.

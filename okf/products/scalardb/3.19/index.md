@@ -1,7 +1,7 @@
 ---
 type: Product Version
 title: ScalarDB 3.19
-description: Documentation set for ScalarDB 3.19 (newest patch 3.19.1).
+description: Documentation set for ScalarDB 3.19 (newest patch 3.19.4).
 resource: https://scalardb.scalar-labs.com/docs/3.19/
 tags:
 - scalardb
@@ -11,20 +11,20 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.19'
-patch_version: 3.19.1
+patch_version: 3.19.4
 url_path: '3.19'
 maintenance: supported
 is_latest: false
-concept_count: 206
+concept_count: 207
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:32:46Z'
+  at: '2026-12-02T02:37:31Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/tree/e492bf010d9ca2699301d485735f6b13d0dec7fa
+  resource: https://github.com/scalar-labs/docs-scalardb/tree/07f1d405c35c0f571144367a064e997c61f1bb69
   title: ScalarDB documentation repository
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-10-30T13:58:08Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB 3.19
@@ -35,10 +35,10 @@ Supported release.
 |---|---|
 | Product | ScalarDB |
 | Documentation version | 3.19 |
-| Newest patch release described | 3.19.1 |
+| Newest patch release described | 3.19.4 |
 | Docs site | https://scalardb.scalar-labs.com/docs/3.19/ |
-| Upstream source | https://github.com/scalar-labs/docs-scalardb @ `e492bf010d9c` |
-| Concepts in this version | 206 |
+| Upstream source | https://github.com/scalar-labs/docs-scalardb @ `07f1d405c35c` |
+| Concepts in this version | 207 |
 
 ## By lifecycle phase
 
@@ -153,7 +153,7 @@ Start here when you know which phase of the project you are in.
 - [ScalarDB SQL Grammar](./scalardb-sql/grammar.md)
 - [ScalarDB SQL Overview](./scalardb-sql/section-home.md)
 
-### 運用 / Operate (103)
+### 運用 / Operate (104)
 
 - [Back Up and Restore Databases Overview](./manage-backup-and-restore.md)
 - [Deploy Overview](./deploy-overview.md)
@@ -246,6 +246,7 @@ Start here when you know which phase of the project you are in.
 - [Set Up Usage Metering in ScalarDB Analytics](./scalardb-analytics/set-up-metering.md)
 - [Attribute-Based Access Control Error Codes](./scalardb-cluster/scalardb-abac-status-codes.md)
 - [Authentication and Authorization Error Codes](./scalardb-cluster/scalardb-auth-status-codes.md)
+- [Deploy ScalarDB Cluster](./scalardb-cluster/deploy-scalardb-cluster.md)
 - [Deploy ScalarDB Cluster Through Google Cloud Marketplace](./scalardb-cluster/deploy-scalardb-cluster-google-cloud-marketplace.md)
 - [Embedding Store Error Codes](./scalardb-cluster/scalardb-embedding-store-status-codes.md)
 - [Encryption Error Codes](./scalardb-cluster/scalardb-encryption-status-codes.md)

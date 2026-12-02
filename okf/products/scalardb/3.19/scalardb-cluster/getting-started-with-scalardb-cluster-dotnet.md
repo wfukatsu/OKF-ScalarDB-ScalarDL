@@ -14,7 +14,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.19'
-patch_version: 3.19.1
+patch_version: 3.19.4
 doc_id: scalardb-cluster/getting-started-with-scalardb-cluster-dotnet
 lifecycle_phase: implement
 breadcrumb:
@@ -25,13 +25,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:32:46Z'
+  at: '2026-12-02T02:37:31Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/e492bf010d9ca2699301d485735f6b13d0dec7fa/versioned_docs/version-3.19/scalardb-cluster/getting-started-with-scalardb-cluster-dotnet.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.19/scalardb-cluster/getting-started-with-scalardb-cluster-dotnet.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-10-30T13:58:08Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # Getting Started with ScalarDB Cluster via .NET

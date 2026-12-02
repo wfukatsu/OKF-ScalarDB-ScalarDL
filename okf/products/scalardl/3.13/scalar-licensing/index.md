@@ -12,7 +12,7 @@ product: scalardl
 version: '3.13'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:43Z'
+  at: '2026-12-02T02:37:46Z'
 ---
 
 # Scalar Licensing
@@ -21,5 +21,5 @@ ScalarDL 3.13 documentation under `scalar-licensing/`.
 
 ## Concepts
 
-- [How to Configure a Commercial License Key](./commercial.md) — To run ScalarDL Enterprise, you must create a .properties file and add your commercial license key and a certificate to the file. In your .properties file, copy one of the following configurations, based on the product you're using, and...
+- [How to Configure a Commercial License Key](./commercial.md) — To run ScalarDL Enterprise, you must create a configuration file and add your commercial license key and a certificate to the file. In your configuration file, copy one of the following configurations, based on the product you're using,...
 - [How to Configure a Trial License Key](./trial.md) — You can use the following trial license keys for ScalarDL Enterprise. If you have a commercial license key, please refer to Configure a Commercial License Key to configure your license key.

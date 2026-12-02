@@ -14,7 +14,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.13'
-patch_version: 3.13.0
+patch_version: 3.13.3
 doc_id: sql-grammar
 lifecycle_phase: implement
 breadcrumb:
@@ -25,13 +25,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:43Z'
+  at: '2026-12-02T02:37:46Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/db1535c35d0f746c5b5d8d9772f54afa0c709a34/versioned_docs/version-3.13/sql-grammar.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.13/sql-grammar.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL TableStore SQL Grammar
@@ -239,7 +239,7 @@ UPDATE tbl SET c4 = 200, c5 = false WHERE c1 = 10 AND c5 = true;
 
 ## Others
 
-This section covers additional commands and functions that extend beyond the standard DDL and DML categories.
+This section covers additional commands and Functions that extend beyond the standard DDL and DML categories.
 
 ### Show tables
 
@@ -267,7 +267,7 @@ SELECT * FROM information_schema.tables WHERE table_name = 'tbl';
 
 ### Show record histories
 
-You can show a history of the specified record by using the `history()` function.
+You can show a history of the specified record by using the `history()` Function.
 
 #### Grammar
 

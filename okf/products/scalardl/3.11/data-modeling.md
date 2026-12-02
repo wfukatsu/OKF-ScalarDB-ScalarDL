@@ -15,7 +15,7 @@ status: deprecated
 product: scalardl
 product_title: ScalarDL
 version: '3.11'
-patch_version: 3.11.4
+patch_version: 3.11.5
 doc_id: data-modeling
 lifecycle_phase: implement
 breadcrumb:
@@ -26,13 +26,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:31:22Z'
+  at: '2026-12-02T02:37:49Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/e6bd82bcb84116982f2d3e64c710ea4dfde52427/versioned_docs/version-3.11/data-modeling.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.11/data-modeling.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-10-26T11:41:49Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # Model Your Data
@@ -95,7 +95,7 @@ You can get the latest asset record by specifying an asset ID.
 
 #### Scan asset records of an asset
 
-You can scan multiple records of an asset (in other words, histories of an asset) by specifying an asset ID and age. Specifically, the asset ID and age can be specified in the `AssetFilter` class. For details about the specification, see the [`AssetFilter`](https://javadoc.io/static/com.scalar-labs/scalardl-common/3.11.4/com/scalar/dl/ledger/database/AssetFilter.html) page in the Javadoc.
+You can scan multiple records of an asset (in other words, histories of an asset) by specifying an asset ID and age. Specifically, the asset ID and age can be specified in the `AssetFilter` class. For details about the specification, see the [`AssetFilter`](https://javadoc.io/static/com.scalar-labs/scalardl-common/3.11.5/com/scalar/dl/ledger/database/AssetFilter.html) page in the Javadoc.
 
 ### How to locate mutable records
 

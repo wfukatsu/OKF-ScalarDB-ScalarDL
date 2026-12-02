@@ -9,11 +9,12 @@ tags:
 - phase:implement
 - section:develop
 - edition:enterprise-option
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: scalardb-analytics/create-scalardb-analytics-catalog
 lifecycle_phase: implement
 breadcrumb:
@@ -23,13 +24,13 @@ editions:
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-12-02T02:37:41Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/scalardb-analytics/create-scalardb-analytics-catalog.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.16/scalardb-analytics/create-scalardb-analytics-catalog.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # Create a ScalarDB Analytics Catalog
@@ -38,7 +39,7 @@ This guide explains how to create a ScalarDB Analytics catalog. The ScalarDB Ana
 
 :::warning
 
-You need to have a license key (trial license or commercial license) to use ScalarDB Analytics. If you don't have a license key, please [contact us](https://www.scalar-labs.com/contact-us).
+You need to have a license key (trial license or commercial license) to use ScalarDB Analytics. If you don't have a license key, you can use a ready-to-use trial license key by following [How to Configure a Trial License Key](../scalar-licensing/trial.md). To obtain a commercial license, please [contact us](https://www.scalar-labs.com/contact-us).
 
 :::
 
@@ -93,7 +94,7 @@ For production deployments, configure metering storage to use object storage (fo
 
 ### Start the ScalarDB Analytics server
 
-Start the ScalarDB Analytics server with your configuration:
+Start the ScalarDB Analytics server with your configuration, replacing `<X.Y.Z>` with the ScalarDB Analytics version you want to use. You can find available versions at the [container registry page](https://github.com/scalar-labs/scalardb-analytics/pkgs/container/scalardb-analytics-server-byol).
 
 ```console
 docker run -d \
@@ -101,10 +102,8 @@ docker run -d \
   -p 11051:11051 \
   -p 11052:11052 \
   -v /path/to/scalardb-analytics-server.properties:/scalardb-analytics-server/server.properties \
-  ghcr.io/scalar-labs/scalardb-analytics-server:<VERSION>
+  ghcr.io/scalar-labs/scalardb-analytics-server:<X.Y.Z>
 ```
-
-Replace `<VERSION>` with the ScalarDB Analytics version you want to use. You can find available versions at the [container registry page](https://github.com/scalar-labs/scalardb-analytics/pkgs/container/scalardb-analytics-server-byol).
 
 The container uses the configuration file at `/scalardb-analytics-server/server.properties` by default.
 
@@ -144,14 +143,12 @@ For details, see the [ScalarDB Analytics CLI Command Reference](./reference-cli-
 
 ### Install the CLI
 
-The `scalardb-analytics-cli` tool is available as a container image:
+The `scalardb-analytics-cli` tool is available as a container image. Replace `<X.Y.Z>` with the ScalarDB Analytics version you want to use. Available versions can be found at the [container registry page](https://github.com/scalar-labs/scalardb-analytics/pkgs/container/scalardb-analytics-cli).
 
 ```console
 # Pull the CLI image
-docker pull ghcr.io/scalar-labs/scalardb-analytics-cli:<VERSION>
+docker pull ghcr.io/scalar-labs/scalardb-analytics-cli:<X.Y.Z>
 ```
-
-Replace `<VERSION>` with the ScalarDB Analytics version you want to use. Available versions can be found at the [container registry page](https://github.com/scalar-labs/scalardb-analytics/pkgs/container/scalardb-analytics-cli).
 
 To run CLI commands, you'll need to mount your configuration file into the container:
 
@@ -159,7 +156,7 @@ To run CLI commands, you'll need to mount your configuration file into the conta
 # Example: List catalogs
 docker run --rm \
   -v $(pwd)/client.properties:/config/client.properties:ro \
-  ghcr.io/scalar-labs/scalardb-analytics-cli:<VERSION> \
+  ghcr.io/scalar-labs/scalardb-analytics-cli:<X.Y.Z> \
   -c /config/client.properties \
   catalog list
 ```
@@ -187,7 +184,7 @@ For detailed configuration options, see [ScalarDB Analytics Configurations](./co
 For convenience, you can create an alias to avoid typing the long Docker command each time:
 
 ```console
-alias scalardb-analytics-cli='docker run --rm -v $(pwd)/client.properties:/config/client.properties:ro ghcr.io/scalar-labs/scalardb-analytics-cli:<VERSION> -c /config/client.properties'
+alias scalardb-analytics-cli='docker run --rm -v $(pwd)/client.properties:/config/client.properties:ro ghcr.io/scalar-labs/scalardb-analytics-cli:<X.Y.Z> -c /config/client.properties'
 ```
 
 With this alias, you can run commands more simply:

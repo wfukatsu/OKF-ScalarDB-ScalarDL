@@ -15,7 +15,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.17'
-patch_version: 3.17.4
+patch_version: 3.17.8
 doc_id: configurations
 lifecycle_phase: implement
 breadcrumb:
@@ -29,13 +29,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:36Z'
+  at: '2026-12-02T02:37:38Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.17/configurations.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.17/configurations.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB Core Configurations
@@ -290,13 +290,13 @@ The following configurations are available for JDBC databases.
 #### `jdbc.mysql.variable_key_column_size`
 
 - **Field:** `scalar.db.jdbc.mysql.variable_key_column_size`
-- **Description:** Column size for TEXT and BLOB columns in MySQL when they are used as a primary key or secondary key. Minimum 64 bytes.
+- **Description:** Column size for `TEXT` and `BLOB` columns in MySQL when they are used as a primary key or secondary key. Minimum 64 bytes.
 - **Default value:** `128`
 
 #### `jdbc.oracle.variable_key_column_size`
 
 - **Field:** `scalar.db.jdbc.oracle.variable_key_column_size`
-- **Description:** Column size for TEXT and BLOB columns in Oracle when they are used as a primary key or secondary key. Minimum 64 bytes.
+- **Description:** Column size for `TEXT` and `BLOB` columns in Oracle when they are used as a primary key or secondary key. Minimum 64 bytes.
 - **Default value:** `128`
 
 #### `jdbc.oracle.time_column.default_date_component`
@@ -308,13 +308,13 @@ The following configurations are available for JDBC databases.
 #### `jdbc.db2.variable_key_column_size`
 
 - **Field:** `scalar.db.jdbc.db2.variable_key_column_size`
-- **Description:** Column size for TEXT and BLOB columns in IBM Db2 when they are used as a primary key or secondary key. Minimum 64 bytes.
+- **Description:** Column size for `TEXT` and `BLOB` columns in IBM Db2 when they are used as a primary key or secondary key. Minimum 64 bytes.
 - **Default value:** `128`
 
 #### `jdbc.db2.time_column.default_date_component`
 
 - **Field:** `scalar.db.jdbc.db2.time_column.default_date_component`
-- **Description:** Value of the date component used for storing `TIME` data in IBM Db2. Since the IBM Db2 TIMESTAMP type is used to store ScalarDB `TIME` type data because it provides fractional-second precision, ScalarDB stores `TIME` data with the same date component value for ease of comparison and sorting.
+- **Description:** Value of the date component used for storing `TIME` data in IBM Db2. Since the IBM Db2 `TIMESTAMP` type is used to store ScalarDB `TIME` type data because it provides fractional-second precision, ScalarDB stores `TIME` data with the same date component value for ease of comparison and sorting.
 - **Default value:** `1970-01-01`
 
 :::note
@@ -324,10 +324,10 @@ The following configurations are available for JDBC databases.
 If you're using SQLite3 as a JDBC database, you must set `scalar.db.contact_points` as follows:
 
 ```properties
-scalar.db.contact_points=jdbc:sqlite:<SQLITE_DB_FILE_PATH>?busy_timeout=10000
+scalar.db.contact_points=jdbc:sqlite:<SQLITE_DB_FILE_PATH>?busy_timeout=10000&journal_mode=WAL
 ```
 
-Unlike other JDBC databases, [SQLite3 doesn't fully support concurrent access](https://www.sqlite.org/lang_transaction.html). To avoid frequent errors caused internally by [`SQLITE_BUSY`](https://www.sqlite.org/rescode.html#busy), setting a [`busy_timeout`](https://www.sqlite.org/c3ref/busy_timeout.html) parameter is recommended.
+Unlike other JDBC databases, [SQLite3 doesn't fully support concurrent access](https://www.sqlite.org/lang_transaction.html). To avoid frequent errors caused internally by [`SQLITE_BUSY`](https://www.sqlite.org/rescode.html#busy), set a [`busy_timeout`](https://www.sqlite.org/c3ref/busy_timeout.html) parameter. Also set [`journal_mode=WAL`](https://www.sqlite.org/wal.html) to enable write-ahead logging (WAL), which lets a reader and a writer run at the same time and reduces lock contention. Keep the `busy_timeout` parameter set as well because SQLite3 still serializes writers in WAL mode.
 
 **YugabyteDB**
 

@@ -14,7 +14,7 @@ status: deprecated
 product: scalardl
 product_title: ScalarDL
 version: '3.11'
-patch_version: 3.11.4
+patch_version: 3.11.5
 doc_id: scalardl-auditor-status-codes
 lifecycle_phase: operate
 breadcrumb:
@@ -23,13 +23,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:31:22Z'
+  at: '2026-12-02T02:37:49Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/e6bd82bcb84116982f2d3e64c710ea4dfde52427/versioned_docs/version-3.11/scalardl-auditor-status-codes.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.11/scalardl-auditor-status-codes.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-10-26T11:41:49Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL Auditor Error Codes
@@ -54,6 +54,20 @@ The following are status codes and messages for the validation error category.
 
 ```markdown
 The nonce has already been used.
+```
+
+**Solution**
+
+```markdown
+Data or program tampering, or a software bug, may have occurred. Contact your system administrator to check for any signs of malicious activity.
+```
+
+### `DL-AUDITOR-304002`
+
+**Message**
+
+```markdown
+The specified nonce cannot be stored as a lock owner because it is missing, empty, or contains a comma. Such a nonce should have been rejected by the validation performed when the request was received.
 ```
 
 **Solution**
@@ -245,7 +259,7 @@ The specified asset is not found.
 **Solution**
 
 ```markdown
-Verify the asset ID and namespace are correct and the asset has been created.
+Verify the asset ID is correct and the asset has been created.
 ```
 
 ### `DL-AUDITOR-414001`
@@ -362,6 +376,20 @@ Getting the asset lock for %s failed. Details: %s
 
 ```markdown
 Check the error details in the logs and verify your database configuration and connection.
+```
+
+### `DL-AUDITOR-503001`
+
+**Message**
+
+```markdown
+Calling Ledger failed. Status code: %s; Details: %s
+```
+
+**Solution**
+
+```markdown
+Ledger may be temporarily unavailable. Check the error details in the logs, the availability of Ledger, and the connection and authentication settings between Ledger and Auditor.
 ```
 
 ### `DL-AUDITOR-504001`

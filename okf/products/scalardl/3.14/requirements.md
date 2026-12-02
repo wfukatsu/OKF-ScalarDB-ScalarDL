@@ -13,7 +13,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.14'
-patch_version: 3.14.2
+patch_version: 3.14.3
 doc_id: requirements
 lifecycle_phase: design
 editions:
@@ -21,13 +21,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:40Z'
+  at: '2026-12-02T02:37:45Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/a626b55c89abbf9750c2be19ad779fbf73db50a5/docs/requirements.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/docs/requirements.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-11-19T12:01:08Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # Requirements
@@ -147,13 +147,13 @@ ScalarDL is middleware that runs on top of the following databases and their ver
 
 **SQL Server**
 
-| Version           | SQL Server 2022  | SQL Server 2019  | SQL Server 2017  |
-|:------------------|:-----------------|:-----------------|:-----------------|
-| **ScalarDL 3.14** | ✅               | ✅               | ✅               |
-| **ScalarDL 3.13** | ✅               | ✅               | ✅               |
-| **ScalarDL 3.12** | ✅               | ✅               | ✅               |
-| **ScalarDL 3.11** | ✅               | ✅               | ✅               |
-| **ScalarDL 3.10** | ✅               | ✅               | ✅               |
+| Version           | SQL Server 2025 | SQL Server 2022  | SQL Server 2019  | SQL Server 2017  |
+|:------------------|:----------------|:-----------------|:-----------------|:-----------------|
+| **ScalarDL 3.14** | ✅               | ✅               | ✅               | ❌               |
+| **ScalarDL 3.13** | ✅               | ✅               | ✅               | ❌               |
+| **ScalarDL 3.12** | ✅               | ✅               | ✅               | ❌               |
+| **ScalarDL 3.11** | ❌               | ✅               | ✅               | ✅               |
+| **ScalarDL 3.10** | ❌               | ✅               | ✅               | ✅               |
 
 **SQLite**
 

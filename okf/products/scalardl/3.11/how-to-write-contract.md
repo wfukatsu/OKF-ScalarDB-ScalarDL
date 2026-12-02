@@ -15,7 +15,7 @@ status: deprecated
 product: scalardl
 product_title: ScalarDL
 version: '3.11'
-patch_version: 3.11.4
+patch_version: 3.11.5
 doc_id: how-to-write-contract
 lifecycle_phase: implement
 breadcrumb:
@@ -26,13 +26,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:31:22Z'
+  at: '2026-12-02T02:37:49Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/e6bd82bcb84116982f2d3e64c710ea4dfde52427/versioned_docs/version-3.11/how-to-write-contract.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.11/how-to-write-contract.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-10-26T11:41:49Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # A Guide on How to Write a Good Contract for ScalarDL
@@ -85,16 +85,16 @@ As of writing this, we provide four base Contracts as shown below; however, usin
 
 | Base Contract Class                                                                                                                                        | Type of Contract Argument, Contract Properties, Contract Output, and Ledger Data                                   | Library                                         |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| [`JacksonBasedContract`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.11.4/com/scalar/dl/ledger/contract/JacksonBasedContract.html) (recommended) | [JsonNode](https://fasterxml.github.io/jackson-databind/javadoc/2.13/com/fasterxml/jackson/databind/JsonNode.html) | [Jackson](https://github.com/FasterXML/jackson) |
-| [`JsonpBasedContract`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.11.4/com/scalar/dl/ledger/contract/JsonpBasedContract.html)                   | [JsonObject](https://javadoc.io/static/javax.json/javax.json-api/1.1.4/javax/json/JsonObject.html)                 | [JSONP](https://javaee.github.io/jsonp/)        |
-| [`StringBasedContract`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.11.4/com/scalar/dl/ledger/contract/StringBasedContract.html)                 | [String](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html)                                          | Java Standard Libraries                         |
-| [`Contract`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.11.4/com/scalar/dl/ledger/contract/Contract.html) (deprecated)                          | [JsonObject](https://javadoc.io/static/javax.json/javax.json-api/1.1.4/javax/json/JsonObject.html)                 | [JSONP](https://javaee.github.io/jsonp/)        |
+| [`JacksonBasedContract`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.11.5/com/scalar/dl/ledger/contract/JacksonBasedContract.html) (recommended) | [JsonNode](https://fasterxml.github.io/jackson-databind/javadoc/2.13/com/fasterxml/jackson/databind/JsonNode.html) | [Jackson](https://github.com/FasterXML/jackson) |
+| [`JsonpBasedContract`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.11.5/com/scalar/dl/ledger/contract/JsonpBasedContract.html)                   | [JsonObject](https://javadoc.io/static/javax.json/javax.json-api/1.1.4/javax/json/JsonObject.html)                 | [JSONP](https://javaee.github.io/jsonp/)        |
+| [`StringBasedContract`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.11.5/com/scalar/dl/ledger/contract/StringBasedContract.html)                 | [String](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html)                                          | Java Standard Libraries                         |
+| [`Contract`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.11.5/com/scalar/dl/ledger/contract/Contract.html) (deprecated)                          | [JsonObject](https://javadoc.io/static/javax.json/javax.json-api/1.1.4/javax/json/JsonObject.html)                 | [JSONP](https://javaee.github.io/jsonp/)        |
 
-The old [`Contract`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.11.4/com/scalar/dl/ledger/contract/Contract.html) is still available, but it is now deprecated and will be removed in a later major version. So, it is highly recommended to use the above new (non-deprecated) Contracts as a base Contract.
+The old [`Contract`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.11.5/com/scalar/dl/ledger/contract/Contract.html) is still available, but it is now deprecated and will be removed in a later major version. So, it is highly recommended to use the above new (non-deprecated) Contracts as a base Contract.
 
 ### About the `invoke` arguments
 
-As shown above, the overridden `invoke` method accepts [`Ledger`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.11.4/com/scalar/dl/ledger/statemachine/Ledger.html) for interacting with the underlying database, a [JsonNode](https://fasterxml.github.io/jackson-databind/javadoc/2.13/com/fasterxml/jackson/databind/JsonNode.html) for the Contract argument, and an optional [JsonNode](https://fasterxml.github.io/jackson-databind/javadoc/2.13/com/fasterxml/jackson/databind/JsonNode.html) for Contract properties.
+As shown above, the overridden `invoke` method accepts [`Ledger`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.11.5/com/scalar/dl/ledger/statemachine/Ledger.html) for interacting with the underlying database, a [JsonNode](https://fasterxml.github.io/jackson-databind/javadoc/2.13/com/fasterxml/jackson/databind/JsonNode.html) for the Contract argument, and an optional [JsonNode](https://fasterxml.github.io/jackson-databind/javadoc/2.13/com/fasterxml/jackson/databind/JsonNode.html) for Contract properties.
 
 The `Ledger` is a database abstraction that manages a set of assets, where each asset is composed of the history of a record identified by a key called `asset_id` and a historical version number called `age`.  You can interact with the `Ledger` with `get`, `put`, and `scan` APIs. The `get` API is used to retrieve the latest asset record of a specified asset. The `put` API is used to append a new asset record to a specified asset. The `scan` API is used to traverse a specified asset. Note that you can only append an asset record to the ledger with this abstraction. Thus, it is always a good practice to design your data with the abstraction before writing a Contract for ScalarDL.
 
@@ -193,7 +193,7 @@ It's to be noted that all the Contracts in the nested invocation are executed tr
 
 You can get identity information, which indicates who is executing the Contract, by calling `getClientIdentityKey()` in a Contract. This functionality helps to control who can access a certain asset. The following example shows `StateUpdater`, which has been modified so that it can only update a restricted asset with the name `state-xxx`, where `xxx` is an entity ID of the certificate or secret holder.
 
-For details, see the [Base Contracts](#base-contracts) section and the [`ClientIdentityKey`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.11.4/com/scalar/dl/ledger/crypto/ClientIdentityKey.html) page in the Javadoc.
+For details, see the [Base Contracts](#base-contracts) section and the [`ClientIdentityKey`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.11.5/com/scalar/dl/ledger/crypto/ClientIdentityKey.html) page in the Javadoc.
 
 ```java
 public class StateUpdater extends JacksonBasedContract {

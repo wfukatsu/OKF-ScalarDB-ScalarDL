@@ -15,7 +15,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.19'
-patch_version: 3.19.1
+patch_version: 3.19.4
 doc_id: requirements
 lifecycle_phase: design
 breadcrumb:
@@ -26,13 +26,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:32:46Z'
+  at: '2026-12-02T02:37:31Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/e492bf010d9ca2699301d485735f6b13d0dec7fa/versioned_docs/version-3.19/requirements.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.19/requirements.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-10-30T13:58:08Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # Requirements
@@ -122,13 +122,13 @@ Only Linux, UNIX, and Windows versions of Db2 are supported. The z/OS version is
 
 **SQL Server**
 
-|      Version      | SQL Server 2022 | SQL Server 2019 | SQL Server 2017 |
-| :---------------- | :-------------- | :-------------- | :-------------- |
-| **ScalarDB 3.19** | ✅               | ✅               | ✅               |
-| **ScalarDB 3.18** | ✅               | ✅               | ✅               |
-| **ScalarDB 3.17** | ✅               | ✅               | ✅               |
-| **ScalarDB 3.16** | ✅               | ✅               | ✅               |
-| **ScalarDB 3.15** | ✅               | ✅               | ✅               |
+|      Version      | SQL Server 2025 | SQL Server 2022 | SQL Server 2019 | SQL Server 2017 |
+| :---------------- | :-------------- | :-------------- | :-------------- | :-------------- |
+| **ScalarDB 3.19** | ✅               | ✅               | ✅               | ❌               |
+| **ScalarDB 3.18** | ✅               | ✅               | ✅               | ❌               |
+| **ScalarDB 3.17** | ✅               | ✅               | ✅               | ❌               |
+| **ScalarDB 3.16** | ✅               | ✅               | ✅               | ❌               |
+| **ScalarDB 3.15** | ❌               | ✅               | ✅               | ✅               |
 
 **SQLite**
 
@@ -454,6 +454,12 @@ If you're using PostgreSQL, the following database privilege must be granted.
 **SQL Server**
 
 If you're using SQL Server, the following database permissions must be granted.
+
+**SQL Server 2025**
+
+- `CREATE SCHEMA`
+- `CREATE TABLE`
+- `CREATE VIEW`
 
 **SQL Server 2022**
 

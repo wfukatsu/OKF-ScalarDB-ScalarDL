@@ -25,6 +25,8 @@ status: stable
 | ScalarDB Community | `scalar-labs/docs-scalardb-community` | Docusaurus | https://scalardb-community.scalar-labs.com/docs/ |
 | ScalarDB Saga | `scalar-labs/scalardb-saga` | ソースリポジトリ | （ドキュメントサイト無し） |
 | ScalarDB PostgreSQL Frontend | `scalar-labs/scalardb-postgres-frontend` | ソースリポジトリ | （ドキュメントサイト無し） |
+| ScalarDB Native JDBC | `scalar-labs/scalardb-native-jdbc` | ソースリポジトリ | （ドキュメントサイト無し） |
+| ScalarDB Analytics Labs | `scalar-labs/scalardb-analytics-labs` | ソースリポジトリ（タグ） | （ドキュメントサイト無し） |
 
 前者 3 つは developers.scalar-labs.com から辿れる公式ドキュメントサイトの生成元です。
 上流は Docusaurus の MDX なので、生成時に以下を平文 Markdown へ展開しています。
@@ -35,17 +37,25 @@ status: stable
 - `<CodeBlock>` → コードフェンス
 - 相対リンク `foo.mdx` → バンドル内の `./foo.md`、バンドル外はドキュメントサイトの絶対 URL
 
-## ソースリポジトリ由来の製品（ScalarDB Saga / ScalarDB PostgreSQL Frontend）
+## ソースリポジトリ由来の製品（ScalarDB Saga / PostgreSQL Frontend / Native JDBC / Analytics Labs）
 
-ScalarDB Saga と ScalarDB PostgreSQL Frontend はドキュメントサイトを持たないため、別経路（`tools/okf_repo.py`）で
+これらの製品はドキュメントサイトを持たないため、別経路（`tools/okf_repo.py`）で
 生成しています。Docusaurus 側と違うのは次の点です。
 
 - **バージョン = リリースブランチ。** `^\d+\.\d+$` に一致するブランチ（`3.20`、`3.19`）だけを
   バージョンとして取り込みます。`main` や次期マイナーブランチは `-SNAPSHOT` を積む
-  開発ラインなので除外します。`patch_version` はそのブランチの
-  `gradle.properties` の `version` です。ただし `X.Y.Z-SNAPSHOT`（Z ≥ 1）は、そのラインが
-  `X.Y.(Z-1)` として既にリリース済みで次のパッチを開発中という意味なので、
-  リリース済みの `X.Y.(Z-1)` を `patch_version` にします（`X.Y.0-SNAPSHOT` は未 GA のまま）。
+  開発ラインなので除外します。`patch_version` は**そのラインの最新リリースタグ**
+  （`v3.20.2` → `3.20.2`。GA タグがあればプレリリースタグより優先）です。ブランチの
+  `gradle.properties` は「ブランチがビルドする版」で、タグと成果物が出る前に先へ進むことがあるため
+  （例: Native JDBC のブランチ `3.20` は `3.20.2` を名乗るが、公開済みは `3.20.1`）、タグを正とします。
+  タグが 1 つも無いラインだけ `gradle.properties` の `version` にフォールバックします
+  （`X.Y.Z-SNAPSHOT`（Z ≥ 1）は `X.Y.(Z-1)`、`X.Y.0-SNAPSHOT` は未 GA のまま）。
+- **リリースブランチを持たない製品はタグがバージョン。** `Product(versioning="tag")` を指定した製品
+  （ScalarDB Analytics Labs）は、`v<数字.数字...>` 形式の GA タグそれぞれを 1 バージョンとして、
+  **タグ時点の内容**を取り込みます（`v2026.11.24` → `products/scalardb-analytics-labs/2026.11.24/`）。
+  `main` の未リリース分は入りません。リリースのたびにディレクトリが 1 つ増えます。
+- **Labs 製品は `status: draft`。** `Product(experimental=True)` を指定すると、GA タグであっても全概念が
+  `status: draft`、`maintenance: labs` になり、`extra_tags`（`labs`）が付きます。
 - **概念の対象は宣言されている。** サイドバーが無いので、どのファイルが概念になるかは
   `tools/okf_repo.py` の `REPO_DOCS` に列挙してあります。上流にドキュメントが増えても、
   ここに追記するまで概念は増えません（設計ノートの追加でバンドルの形が勝手に変わるのを
@@ -60,8 +70,17 @@ ScalarDB Saga と ScalarDB PostgreSQL Frontend はドキュメントサイトを
   リリースは `prerelease: true` と `pre-release` タグが付きます。
 
 `--only-new` は、Docusaurus 側が「バンドルに無いバージョン」を基準にするのに対し、
-こちらは **ブランチ HEAD の SHA が `.okf-state.json` の記録と変わったか** で判断します
+こちらは **ブランチ HEAD（タグ製品ではタグ）の SHA が `.okf-state.json` の記録と変わったか** で判断します
 （GA 前のブランチは中身が動き続けるため）。
+
+### ソースリポジトリ由来の製品を追加するとき
+
+1. `tools/okf_sources.py` の `PRODUCTS` に `Product(kind="repo", ...)` を追加する。リリースブランチが
+   無ければ `versioning="tag"`、実験的な製品なら `experimental=True` を付ける。
+2. `tools/okf_repo.py` の `REPO_DOCS` に概念にするファイルを、`REPO_PRODUCT_NOTES` に
+   バージョンの選び方と ScalarDB との関係を書く。
+3. リポジトリが**公開**で、ライセンスが再配布を許すことを確認する（このバンドルは公開リポジトリ）。
+4. `tools/guides/` の 2 つのガイドと README の表に製品を追記し、`make update && make validate`。
 
 ## 新しいバージョンが出たとき
 

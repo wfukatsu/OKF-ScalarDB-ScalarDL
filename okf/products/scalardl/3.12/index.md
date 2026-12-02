@@ -1,7 +1,7 @@
 ---
 type: Product Version
 title: ScalarDL 3.12
-description: Documentation set for ScalarDL 3.12 (newest patch 3.12.3).
+description: Documentation set for ScalarDL 3.12 (newest patch 3.12.6).
 resource: https://scalardl.scalar-labs.com/docs/3.12/
 tags:
 - scalardl
@@ -11,20 +11,20 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.12'
-patch_version: 3.12.3
+patch_version: 3.12.6
 url_path: '3.12'
 maintenance: supported
 is_latest: false
-concept_count: 141
+concept_count: 137
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:44Z'
+  at: '2026-12-02T02:37:48Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/tree/db1535c35d0f746c5b5d8d9772f54afa0c709a34
+  resource: https://github.com/scalar-labs/docs-scalardl/tree/13285c8a5ff48c89c31ac9142b0fafaf0fb10578
   title: ScalarDL documentation repository
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL 3.12
@@ -35,10 +35,10 @@ Supported release.
 |---|---|
 | Product | ScalarDL |
 | Documentation version | 3.12 |
-| Newest patch release described | 3.12.3 |
+| Newest patch release described | 3.12.6 |
 | Docs site | https://scalardl.scalar-labs.com/docs/3.12/ |
-| Upstream source | https://github.com/scalar-labs/docs-scalardl @ `db1535c35d0f` |
-| Concepts in this version | 141 |
+| Upstream source | https://github.com/scalar-labs/docs-scalardl @ `13285c8a5ff4` |
+| Concepts in this version | 137 |
 
 ## By lifecycle phase
 
@@ -59,7 +59,7 @@ Start here when you know which phase of the project you are in.
 ### 実装 / Implement (39)
 
 - [A Guide on How to Write a Good Contract for ScalarDL](./how-to-write-contract.md)
-- [A Guide on How to Write Function for ScalarDL](./how-to-write-function.md)
+- [A Guide on How to Write Functions for ScalarDL](./how-to-write-function.md)
 - [Advanced Configurations and Operations Overview](./develop-advanced-configurations-overview.md)
 - [Develop Overview](./develop-overview.md)
 - [Generic Contracts and Functions Reference Guide](./generic-contracts-reference.md)
@@ -98,7 +98,7 @@ Start here when you know which phase of the project you are in.
 - [How to Configure a Trial License Key](./scalar-licensing/trial.md)
 - [ScalarDL Benchmarking Tools](./scalardl-benchmarks/README.md)
 
-### 運用 / Operate (93)
+### 運用 / Operate (89)
 
 - [A Guide on How to Backup and Restore Data in ScalarDL](./backup-restore.md)
 - [Back Up and Restore Databases Overview](./manage-backup-and-restore-overview.md)
@@ -108,6 +108,7 @@ Start here when you know which phase of the project you are in.
 - [How to Install ScalarDL in Your Local Environment with Docker](./installation-with-docker.md)
 - [Manage Overview](./manage-overview.md)
 - [Monitor Overview](./manage-monitor-overview.md)
+- [Network Requirements](./network-requirements.md)
 - [ScalarDL Auditor Error Codes](./scalardl-auditor-status-codes.md)
 - [ScalarDL Client Error Codes](./scalardl-client-status-codes.md)
 - [ScalarDL Common Error Codes](./scalardl-common-status-codes.md)
@@ -123,13 +124,11 @@ Start here when you know which phase of the project you are in.
 - [Configure a custom values file for Scalar Admin for Kubernetes](./helm-charts/configure-custom-values-scalar-admin-for-kubernetes.md)
 - [Configure a custom values file for Scalar Envoy](./helm-charts/configure-custom-values-envoy.md)
 - [Configure a custom values file for Scalar Helm Charts](./helm-charts/configure-custom-values-file.md)
-- [Configure a Custom Values File for Scalar Manager](./helm-charts/configure-custom-values-scalar-manager.md)
 - [Configure a custom values file for ScalarDB Analytics server](./helm-charts/configure-custom-values-scalardb-analytics-server.md)
 - [Configure a custom values file for ScalarDB Cluster](./helm-charts/configure-custom-values-scalardb-cluster.md)
 - [Configure a custom values file for ScalarDL Auditor](./helm-charts/configure-custom-values-scalardl-auditor.md)
 - [Configure a custom values file for ScalarDL Ledger](./helm-charts/configure-custom-values-scalardl-ledger.md)
 - [Configure a custom values file for ScalarDL Schema Loader](./helm-charts/configure-custom-values-scalardl-schema-loader.md)
-- [Deploy Scalar Manager](./helm-charts/getting-started-scalar-manager.md)
 - [Deploy Scalar products using Scalar Helm Charts](./helm-charts/how-to-deploy-scalar-products.md)
 - [Getting Started with Helm Charts (Logging using Loki Stack)](./helm-charts/getting-started-logging.md)
 - [Getting Started with Helm Charts (Monitoring using Prometheus Operator)](./helm-charts/getting-started-monitoring.md)
@@ -190,9 +189,6 @@ Start here when you know which phase of the project you are in.
 - [Envoy Alerts](./scalar-kubernetes/alerts/Envoy.md)
 - [Ledger Alerts](./scalar-kubernetes/alerts/Ledger.md)
 - [Scalar Alerts](./scalar-kubernetes/alerts/README.md)
-- [How to Use Scalar Manager](./scalar-manager/how-to-use-scalar-manager.md)
-- [Scalar Manager Metrics Reference](./scalar-manager/metrics-reference.md)
-- [Scalar Manager Overview](./scalar-manager/overview.md)
 
 ## Sections
 
@@ -203,21 +199,20 @@ Start here when you know which phase of the project you are in.
 - [releases](./releases/index.md)
 - [scalar-kubernetes](./scalar-kubernetes/index.md)
 - [scalar-licensing](./scalar-licensing/index.md)
-- [scalar-manager](./scalar-manager/index.md)
 - [scalardl-benchmarks](./scalardl-benchmarks/index.md)
 
 ## Top-level concepts
 
 - [A Guide on How to Backup and Restore Data in ScalarDL](./backup-restore.md) — Since ScalarDL uses ScalarDB that provides transaction capability on top of non-transactional (possibly transactional) databases non-invasively, you need to take special care of backing up and restoring the databases in a...
-- [A Guide on How to Write a Good Contract for ScalarDL](./how-to-write-contract.md) — This document sets out some guidelines for writing contracts for ScalarDL.
-- [A Guide on How to Write Function for ScalarDL](./how-to-write-function.md) — This document sets out some guidelines for writing functions for ScalarDL.
+- [A Guide on How to Write a Good Contract for ScalarDL](./how-to-write-contract.md) — This document sets out some guidelines for writing Contracts for ScalarDL.
+- [A Guide on How to Write Functions for ScalarDL](./how-to-write-function.md) — This document sets out some guidelines for writing Functions for ScalarDL.
 - [Advanced Configurations and Operations Overview](./develop-advanced-configurations-overview.md) — In this category, you can learn how to set advanced configurations and perform advanced operations for ScalarDL.
 - [Back Up and Restore Databases Overview](./manage-backup-and-restore-overview.md) — In this category, you can follow guides to help you back up and restore databases that are used by ScalarDL through ScalarDB.
 - [Deploy Overview](./deploy-overview.md) — In this category, you can follow guides to help you become more familiar with deploying ScalarDL in local and cloud-based Kubernetes environments.
 - [Deploy ScalarDL in a Cloud-Based Kubernetes Environment Overview](./deploy-managed-kubernetes-environment-overview.md) — In this category, you can follow guides to help you become more familiar with deploying ScalarDL in managed, cloud-based Kubernetes environments by using Helm Charts.
 - [Deploy ScalarDL in Your Local Kubernetes Environment Overview](./deploy-local-environment-overview.md) — In this category, you can follow guides to help you become more familiar with deploying ScalarDL in your local Kubernetes environment by using Helm Charts.
 - [Develop Overview](./develop-overview.md) — In this category, you can follow guides to help you become more familiar with ScalarDL, specifically with how to write and run ScalarDL applications.
-- [Generic Contracts and Functions Reference Guide](./generic-contracts-reference.md) — Although generic contracts were introduced in ScalarDL 3.10, HashStore, released in ScalarDL 3.12, provides a higher-level abstraction that wraps generic contracts. For most use cases, using HashStore is simpler and more efficient than...
+- [Generic Contracts and Functions Reference Guide](./generic-contracts-reference.md) — Although Generic Contracts were introduced in ScalarDL 3.10, HashStore, released in ScalarDL 3.12, provides a higher-level abstraction that wraps Generic Contracts. For most use cases, using HashStore is simpler and more efficient than...
 - [Get Started with ScalarDL HashStore](./getting-started-hashstore.md) — ScalarDL HashStore is a high-level abstraction on top of a low-level ledger abstraction. It is specially designed for digital evidence preservation and offers two functionalities: object authenticity management and collection authenticity...
 - [Get Started with ScalarDL Ledger](./getting-started.md) — This getting started tutorial explains how to configure ScalarDL on your preferred database and illustrates the process of creating a simple application where the historical states of data are traced.
 - [Get Started with ScalarDL TableStore](./getting-started-tablestore.md) — ScalarDL TableStore is a high-level abstraction on top of the low-level ledger abstraction. It offers an SQL interface instead of primitive CRUD interfaces like get and put, enabling you to build versatile, tamper-evident applications with...
@@ -225,9 +220,10 @@ Start here when you know which phase of the project you are in.
 - [How to Install ScalarDL in Your Local Environment with Docker](./installation-with-docker.md) — This document shows how to set up a local environment that runs ScalarDL along with the back-end Cassandra server using Docker Compose.
 - [Libraries and Tools for ScalarDL](./libraries-and-tools.md) — ScalarDL provides various libraries and tools to help you build and operate scalable and reliable applications. Below are some key libraries and tools available.
 - [Manage Overview](./manage-overview.md) — In this category, you can follow guides to help you manage ScalarDL.
-- [Manage the Contract and Function Lifecycle](./manage-contract-and-function-lifecycle.md) — This document explains the lifecycle of contracts and functions in ScalarDL—from creating and registering them to updating them when bug fixes or feature additions are needed.
+- [Manage the Contract and Function Lifecycle](./manage-contract-and-function-lifecycle.md) — This document explains the lifecycle of Contracts and Functions in ScalarDL—from creating and registering them to updating them when bug fixes or feature additions are needed.
 - [Model Your Data](./data-modeling.md) — Data modeling (or in other words, organizing your data) is the process of conceptualizing and visualizing how data will be stored and used by identifying the patterns used to access data and the types of queries to be performed within...
-- [Monitor Overview](./manage-monitor-overview.md) — Scalar Manager is a centralized management and monitoring solution for ScalarDL within Kubernetes cluster environments that allows you to:
+- [Monitor Overview](./manage-monitor-overview.md) — Monitoring is essential for maintaining the health and performance of your ScalarDL deployment. This section provides guidance on monitoring ScalarDL in Kubernetes cluster environments, including checking system availability, collecting...
+- [Network Requirements](./network-requirements.md) — Before you deploy ScalarDL, you typically need to configure firewall rules so that the required network traffic between clients, ScalarDL components, and related Scalar products is allowed. This page lists the connections that you need to...
 - [Quickstart Overview](./quickstart-overview.md) — In this category, you can follow quickstart tutorials for how to get started with ScalarDL.
 - [Requirements](./requirements.md) — This page describes the required tools and their versions to use ScalarDL correctly.
 - [Run a ScalarDL Application Through ScalarDL Ledger](./how-to-run-applications.md) — This guide explains how to run a ScalarDL application through ScalarDL Ledger. This document assumes that you have already tried one of the Quickstart tutorials and created your application that integrates ScalarDL by using client SDKs by...
@@ -253,9 +249,9 @@ Start here when you know which phase of the project you are in.
 - [ScalarDL TableStore Command Reference](./scalardl-tablestore-command-reference.md) — This page introduces scalardl-tablestore, which is a client command for interacting with ScalarDL TableStore.
 - [ScalarDL TableStore Error Codes](./scalardl-tablestore-status-codes.md) — This page provides a list of error codes in ScalarDL TableStore.
 - [ScalarDL TableStore SQL Grammar](./sql-grammar.md) — This page provides a list of commands supported in ScalarDL TableStore SQL.
-- [Use Generic Contracts and Functions](./use-generic-contracts.md) — Although generic contracts were introduced in ScalarDL 3.10, HashStore, released in ScalarDL 3.12, provides a higher-level abstraction that wraps generic contracts. For most use cases, using HashStore is simpler and more efficient than...
-- [Use Table-Oriented Generic Contracts](./use-table-oriented-generic-contracts.md) — Although table-oriented generic contracts were introduced in ScalarDL 3.11, TableStore, released in ScalarDL 3.12, provides a higher-level abstraction that wraps table-oriented generic contracts. For most use cases, using TableStore is...
-- [Write a ScalarDL Application with Generic Contracts](./how-to-write-applications-with-generic-contracts.md) — Although generic contracts were introduced in ScalarDL 3.10, HashStore, released in ScalarDL 3.12, provides a higher-level abstraction that wraps generic contracts. For most use cases, using HashStore is simpler and more efficient than...
+- [Use Generic Contracts and Functions](./use-generic-contracts.md) — Although Generic Contracts were introduced in ScalarDL 3.10, HashStore, released in ScalarDL 3.12, provides a higher-level abstraction that wraps Generic Contracts. For most use cases, using HashStore is simpler and more efficient than...
+- [Use Table-Oriented Generic Contracts](./use-table-oriented-generic-contracts.md) — Although table-oriented Generic Contracts were introduced in ScalarDL 3.11, TableStore, released in ScalarDL 3.12, provides a higher-level abstraction that wraps table-oriented Generic Contracts. For most use cases, using TableStore is...
+- [Write a ScalarDL Application with Generic Contracts](./how-to-write-applications-with-generic-contracts.md) — Although Generic Contracts were introduced in ScalarDL 3.10, HashStore, released in ScalarDL 3.12, provides a higher-level abstraction that wraps Generic Contracts. For most use cases, using HashStore is simpler and more efficient than...
 - [Write a ScalarDL Application with the HashStore Abstraction](./how-to-write-applications-with-hashstore.md) — This document explains how to write ScalarDL applications with the HashStore abstraction. You will learn how to use ScalarDL HashStore in your applications, handle errors, and validate your data.
 - [Write a ScalarDL Application with the Ledger Abstraction](./how-to-write-applications.md) — This document explains how to write ScalarDL applications with the Ledger abstraction. You will learn how to integrate ScalarDL into your applications, handle errors, and validate your data.
 - [Write a ScalarDL Application with the TableStore Abstraction](./how-to-write-applications-with-tablestore.md) — This document explains how to write ScalarDL applications with the TableStore abstraction. You will learn how to use ScalarDL TableStore in your applications, handle errors, and validate your data.

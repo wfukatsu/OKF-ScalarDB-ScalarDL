@@ -25,13 +25,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:46Z'
+  at: '2026-12-02T02:37:50Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/db1535c35d0f746c5b5d8d9772f54afa0c709a34/versioned_docs/version-3.10/scalardl-common-status-codes.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.10/scalardl-common-status-codes.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL Common Error Codes
@@ -493,7 +493,7 @@ Provide both the private key and certificate in your configuration.
 **Message**
 
 ```markdown
-The certificate version must be greater than or equal to zero.
+The certificate version must be greater than zero.
 ```
 
 **Solution**
@@ -521,7 +521,7 @@ Provide a secret key in your configuration for HMAC authentication.
 **Message**
 
 ```markdown
-The secret version for HMAC authentication must be greater than or equal to zero.
+The secret version for HMAC authentication must be greater than zero.
 ```
 
 **Solution**
@@ -535,7 +535,7 @@ Set the secret version to a value greater than zero.
 **Message**
 
 ```markdown
-The grpc deadline duration must be greater than or equal to zero.
+The gRPC deadline duration must be greater than or equal to zero.
 ```
 
 **Solution**
@@ -549,7 +549,7 @@ Set the gRPC deadline duration to a value greater than or equal to zero in your 
 **Message**
 
 ```markdown
-The grpc max inbound message size must be greater than or equal to zero.
+The gRPC max inbound message size must be greater than or equal to zero.
 ```
 
 **Solution**
@@ -563,7 +563,7 @@ Set the gRPC max inbound message size to a value greater than or equal to zero i
 **Message**
 
 ```markdown
-The grpc max inbound metadata size must be greater than or equal to zero.
+The gRPC max inbound metadata size must be greater than or equal to zero.
 ```
 
 **Solution**

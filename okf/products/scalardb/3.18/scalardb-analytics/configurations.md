@@ -13,7 +13,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.18'
-patch_version: 3.18.1
+patch_version: 3.18.5
 doc_id: scalardb-analytics/configurations
 lifecycle_phase: implement
 breadcrumb:
@@ -24,13 +24,13 @@ editions:
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:33Z'
+  at: '2026-12-02T02:37:35Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.18/scalardb-analytics/configurations.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.18/scalardb-analytics/configurations.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB Analytics Configurations
@@ -214,12 +214,12 @@ Configure storage for metering data.
 #### `metering.storage.accessKeyId`
 
 - **Field:** `scalar.db.analytics.server.metering.storage.accessKeyId`
-- **Description:** Access key ID for cloud storage providers. Required for `aws-s3`, `azureblob`, and `google-cloud-storage`.
+- **Description:** Access key ID for cloud storage. Required for `azureblob`, where it is the storage account name. Optional for `aws-s3`: provide it together with `secretAccessKey` to use static credentials, or omit both to use the default AWS credential provider chain. Not used for `google-cloud-storage`, which uses Application Default Credentials.
 
 #### `metering.storage.secretAccessKey`
 
 - **Field:** `scalar.db.analytics.server.metering.storage.secretAccessKey`
-- **Description:** Secret access key for cloud storage providers. Required for `aws-s3`, `azureblob`, and `google-cloud-storage`.
+- **Description:** Secret access key for cloud storage. Required for `azureblob`, where it is the storage account key. Optional for `aws-s3`: provide it together with `accessKeyId` to use static credentials, or omit both to use the default AWS credential provider chain. Not used for `google-cloud-storage`, which uses Application Default Credentials.
 
 #### `metering.storage.prefix`
 
@@ -423,8 +423,10 @@ scalar.db.analytics.client.server.host=localhost
 
 #### Spark configuration (`spark-defaults.conf`)
 
+Replace `<X.Y.Z>` with the ScalarDB Analytics version you want to use.
+
 ```properties
-spark.jars.packages                         com.scalar-labs:scalardb-analytics-spark-all-3.5_2.12:3.18.0
+spark.jars.packages                         com.scalar-labs:scalardb-analytics-spark-all-3.5_2.12:<X.Y.Z>
 spark.extraListeners                        com.scalar.db.analytics.spark.metering.ScalarDbAnalyticsListener
 spark.sql.catalog.analytics                 com.scalar.db.analytics.spark.ScalarDbAnalyticsCatalog
 spark.sql.catalog.analytics.server.host     localhost
@@ -548,8 +550,10 @@ scalar.db.analytics.client.server.tls.ca_root_cert_path=/path/to/cert.pem
 
 #### Spark configuration (`spark-defaults.conf`)
 
+Replace `<X.Y.Z>` with the ScalarDB Analytics version you want to use.
+
 ```properties
-spark.jars.packages                                     com.scalar-labs:scalardb-analytics-spark-all-3.5_2.12:3.18.0
+spark.jars.packages                                     com.scalar-labs:scalardb-analytics-spark-all-3.5_2.12:<X.Y.Z>
 spark.extraListeners                                    com.scalar.db.analytics.spark.metering.ScalarDbAnalyticsListener
 spark.sql.catalog.analytics                             com.scalar.db.analytics.spark.ScalarDbAnalyticsCatalog
 spark.sql.catalog.analytics.server.host                 analytics.example.com

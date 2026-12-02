@@ -16,16 +16,16 @@ patch_version: 3.15.9
 url_path: '3.15'
 maintenance: unmaintained
 is_latest: false
-concept_count: 193
+concept_count: 191
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:40Z'
+  at: '2026-12-02T02:37:43Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/tree/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1
+  resource: https://github.com/scalar-labs/docs-scalardb/tree/07f1d405c35c0f571144367a064e997c61f1bb69
   title: ScalarDB documentation repository
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB 3.15
@@ -38,8 +38,8 @@ sources:
 | Documentation version | 3.15 |
 | Newest patch release described | 3.15.9 |
 | Docs site | https://scalardb.scalar-labs.com/docs/3.15/ |
-| Upstream source | https://github.com/scalar-labs/docs-scalardb @ `4fa644f40396` |
-| Concepts in this version | 193 |
+| Upstream source | https://github.com/scalar-labs/docs-scalardb @ `07f1d405c35c` |
+| Concepts in this version | 191 |
 
 ## By lifecycle phase
 
@@ -146,7 +146,7 @@ Start here when you know which phase of the project you are in.
 - [ScalarDB SQL Grammar](./scalardb-sql/grammar.md)
 - [ScalarDB SQL Overview](./scalardb-sql/section-home.md)
 
-### 運用 / Operate (98)
+### 運用 / Operate (96)
 
 - [Back Up and Restore Databases Overview](./manage-backup-and-restore.md)
 - [Deploy Overview](./deploy-overview.md)
@@ -231,8 +231,6 @@ Start here when you know which phase of the project you are in.
 - [Envoy Alerts](./scalar-kubernetes/alerts/Envoy.md)
 - [Ledger Alerts](./scalar-kubernetes/alerts/Ledger.md)
 - [Scalar Alerts](./scalar-kubernetes/alerts/README.md)
-- [How to Use Scalar Manager](./scalar-manager/how-to-use-scalar-manager.md)
-- [Scalar Manager Metrics Reference](./scalar-manager/metrics-reference.md)
 - [Scalar Manager Overview](./scalar-manager/overview.md)
 - [Deploy ScalarDB Analytics in Public Cloud Environments](./scalardb-analytics/deployment.md)
 - [How to Install ScalarDB Analytics with PostgreSQL in Your Local Environment by Using Docker](./scalardb-analytics-postgresql/installation.md)
@@ -282,7 +280,7 @@ Start here when you know which phase of the project you are in.
 - [Manage Overview](./manage-overview.md) — In this category, you can follow guides to help you manage ScalarDB.
 - [Migrate Overview](./migrate-overview.md) — For details on importing your tables or migrating your applications and databases to a ScalarDB-based environment, see the following guides.
 - [Model Your Data](./data-modeling.md) — Data modeling (or in other words, designing your database schemas) is the process of conceptualizing and visualizing how data will be stored and used by identifying the patterns used to access data and the types of queries to be performed...
-- [Monitor Overview](./manage-monitor-overview.md) — Scalar Manager is a centralized management and monitoring solution for ScalarDB within Kubernetes cluster environments that allows you to:
+- [Monitor Overview](./manage-monitor-overview.md) — Monitoring is essential for maintaining the health and performance of your ScalarDB deployment. This section provides guidance on monitoring ScalarDB in Kubernetes cluster environments, including checking system availability, collecting...
 - [Multi-Storage Transactions](./multi-storage-transactions.md) — ScalarDB transactions can span multiple storages or databases while maintaining ACID compliance by using a feature called multi-storage transactions.
 - [Quickstart Overview](./quickstart-overview.md) — In this category, you can follow quickstart tutorials for how to get started with running transactions and queries through ScalarDB.
 - [Requirements](./requirements.md) — This page outlines the requirements for using each ScalarDB component, including the programming languages and their versions, supported databases and their versions, and the necessary configurations.

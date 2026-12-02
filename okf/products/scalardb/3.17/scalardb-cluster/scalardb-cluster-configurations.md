@@ -14,7 +14,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.17'
-patch_version: 3.17.4
+patch_version: 3.17.8
 doc_id: scalardb-cluster/scalardb-cluster-configurations
 lifecycle_phase: implement
 breadcrumb:
@@ -27,13 +27,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:36Z'
+  at: '2026-12-02T02:37:38Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.17/scalardb-cluster/scalardb-cluster-configurations.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.17/scalardb-cluster/scalardb-cluster-configurations.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB Cluster Configurations
@@ -378,24 +378,46 @@ The following configurations are available for JDBC databases.
 #### `jdbc.db2.variable_key_column_size`
 
 - **Field:** `scalar.db.jdbc.db2.variable_key_column_size`
-- **Description:** Column size for TEXT and BLOB columns in IBM Db2 when they are used as a primary key or secondary key. Minimum 64 bytes.
+- **Description:** Column size for `TEXT` and `BLOB` columns in IBM Db2 when they are used as a primary key or secondary key. Minimum 64 bytes.
 - **Default value:** `128`
 
 #### `jdbc.db2.time_column.default_date_component`
 
 - **Field:** `scalar.db.jdbc.db2.time_column.default_date_component`
-- **Description:** Value of the date component used for storing `TIME` data in IBM Db2. Since the IBM Db2 TIMESTAMP type is used to store ScalarDB `TIME` type data because it provides fractional-second precision, ScalarDB stores `TIME` data with the same date component value for ease of comparison and sorting.
+- **Description:** Value of the date component used for storing `TIME` data in IBM Db2. Since the IBM Db2 `TIMESTAMP` type is used to store ScalarDB `TIME` type data because it provides fractional-second precision, ScalarDB stores `TIME` data with the same date component value for ease of comparison and sorting.
 - **Default value:** `1970-01-01`
+
 :::note
+
+**SQLite3**
 
 If you're using SQLite3 as a JDBC database, you must set `scalar.db.contact_points` as follows:
 
 ```properties
-scalar.db.contact_points=jdbc:sqlite:<SQLITE_DB_FILE_PATH>?busy_timeout=10000
+scalar.db.contact_points=jdbc:sqlite:<SQLITE_DB_FILE_PATH>?busy_timeout=10000&journal_mode=WAL
 ```
 
-Unlike other JDBC databases, [SQLite3 doesn't fully support concurrent access](https://www.sqlite.org/lang_transaction.html).
-To avoid frequent errors caused internally by [`SQLITE_BUSY`](https://www.sqlite.org/rescode.html#busy), we recommend setting a [`busy_timeout`](https://www.sqlite.org/c3ref/busy_timeout.html) parameter.
+Unlike other JDBC databases, [SQLite3 doesn't fully support concurrent access](https://www.sqlite.org/lang_transaction.html). To avoid frequent errors caused internally by [`SQLITE_BUSY`](https://www.sqlite.org/rescode.html#busy), set a [`busy_timeout`](https://www.sqlite.org/c3ref/busy_timeout.html) parameter. Also set [`journal_mode=WAL`](https://www.sqlite.org/wal.html) to enable write-ahead logging (WAL), which lets a reader and a writer run at the same time and reduces lock contention. Keep the `busy_timeout` parameter set as well because SQLite3 still serializes writers in WAL mode.
+
+**YugabyteDB**
+
+If you're using YugabyteDB as a JDBC database, you can specify multiple endpoints in `scalar.db.contact_points` as follows:
+
+```properties
+scalar.db.contact_points=jdbc:yugabytedb://127.0.0.1:5433\\,127.0.0.2:5433\\,127.0.0.3:5433/?load-balance=true
+```
+
+Multiple endpoints should be separated by escaped commas.
+
+For information on YugabyteDB's smart driver and load balancing, see [YugabyteDB smart drivers for YSQL](https://docs.yugabyte.com/preview/drivers-orms/smart-drivers/).
+
+**AlloyDB**
+
+If you are using AlloyDB on Google Cloud as a JDBC database and want to connect with the [Java connector](https://docs.cloud.google.com/alloydb/docs/connect-language-connectors#configure-connectors), you need to add additional properties in `scalar.db.contact_points` as follows:
+
+```properties
+scalar.db.contact_points=jdbc:postgresql:///<DATABASE_NAME>?socketFactory=com.google.cloud.alloydb.SocketFactory&alloydbInstanceName=<INSTANCE_NAME>&alloydbIpType=PUBLIC
+```
 
 :::
 
@@ -830,7 +852,7 @@ If you enable authentication and authorization, you will also need to set [`scal
 #### `auth.cache_expiration_time_millis`
 
 - **Field:** `scalar.db.cluster.auth.cache_expiration_time_millis`
-- **Description:** Cache expiration time for authentication and authorization information in milliseconds.
+- **Description:** Cache expiration time for authentication and authorization information in milliseconds. Each cluster node caches this information separately, so if you update authentication and authorization information, for example, by revoking a privilege or dropping a user, you might need to wait until this expiration time is reached for the change to be applied on all cluster nodes.
 - **Default value:** `60000` (1 minute)
 
 #### `auth.auth_token_expiration_time_minutes`
@@ -848,7 +870,7 @@ If you enable authentication and authorization, you will also need to set [`scal
 #### `auth.pepper`
 
 - **Field:** `scalar.db.cluster.auth.pepper`
-- **Description:** A secret value added to a password before hashing. If not specified, the password is hashed without pepper.
+- **Description:** A secret value added to a password before hashing. If not specified, the password is hashed without pepper. The pepper must be 32 bytes or less when encoded in UTF-8. For details, see [Passwords and pepper](./scalardb-auth-with-sql.md#passwords-and-pepper).
 - **Default value:** empty
 
 ### Data-at-rest encryption configurations
@@ -1684,7 +1706,7 @@ scalar.db.contact_points=direct-kubernetes:ns/scalardb-cluster
 
 The following shows the authentication and authorization configurations for the Java Client SDK when using the primitive interface.
 
-When you run applications or tools that use the Java Client SDK and the primitive interface (such as the [Schema Loader for Cluster](./developer-guide-for-scalardb-cluster-with-java-api.md#schema-loader-for-cluster) or [ScalarDB Benchmarking Tools](../scalardb-benchmarks/README.md)), you need to set the following configurations in your client-side `database.properties` file, especially if authentication and authorization are enabled on the cluster.
+When you run applications or tools that use the Java Client SDK and the primitive interface (such as the [Schema Loader for Cluster](./developer-guide-for-scalardb-cluster-with-java-api.md#scalardb-cluster-schema-loader) or [ScalarDB Benchmarking Tools](../scalardb-benchmarks/README.md)), you need to set the following configurations in your client-side `database.properties` file, especially if authentication and authorization are enabled on the cluster.
 
 ##### `auth.enabled`
 

@@ -15,7 +15,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.19'
-patch_version: 3.19.1
+patch_version: 3.19.4
 doc_id: schema-loader
 lifecycle_phase: implement
 breadcrumb:
@@ -28,13 +28,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:32:46Z'
+  at: '2026-12-02T02:37:31Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/e492bf010d9ca2699301d485735f6b13d0dec7fa/versioned_docs/version-3.19/schema-loader.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.19/schema-loader.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-10-30T13:58:08Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB Schema Loader
@@ -370,7 +370,7 @@ java -jar scalardb-schema-loader-<X.Y.Z>.jar --cassandra -h <CASSANDRA_IP> [-P <
 
 ### Repair tables
 
-You can repair the table metadata of existing tables by using the properties file. To repair table metadata of existing tables, run the following command, replacing the contents in the angle brackets as described:
+You can repair tables by using the properties file. The reason for repairing tables is because they can be in an unknown state, such as a table exists in the underlying storage but not its ScalarDB metadata or vice versa. Repairing the tables, the secondary indexes, and their metadata requires re-creating them if necessary. To repair them, run the following command, replacing the contents in the angle brackets as described:
 
 ```console
 java -jar scalardb-schema-loader-<X.Y.Z>.jar --config <PATH_TO_SCALARDB_PROPERTIES_FILE> -f <PATH_TO_SCHEMA_FILE> [--coordinator] --repair-all
@@ -382,7 +382,7 @@ Before executing this command, you should confirm the schema configuration is th
 
 :::
 
-If `--coordinator` is specified, the Coordinator table will be repaired as well. In addition, if you're using Cosmos DB for NoSQL, running this command will also repair stored procedures attached to each table.
+If `--coordinator` is specified, the Coordinator table will be repaired as well. If the Coordinator namespace or table doesn't exist, it will be re-created. In addition, if you're using Cosmos DB for NoSQL, running this command will also repair stored procedures attached to each table.
 
 If you enable [group commit](./consensus-commit.md#group-commit) or [Coordinator write set logging](./consensus-commit.md#coordinator-write-set-logging) after creating the Coordinator table, running this command with `--coordinator` also adds the additional column that each enabled feature requires.
 
@@ -677,7 +677,7 @@ public class SchemaLoaderSample {
     indexCreationOptions.put(DynamoAdmin.NO_SCALING, "true");
 
     Map<String, String> tableReparationOptions = new HashMap<>();
-    indexCreationOptions.put(DynamoAdmin.NO_BACKUP, "true");
+    tableReparationOptions.put(DynamoAdmin.NO_BACKUP, "true");
 
     // Create tables.
     SchemaLoader.load(configFilePath, schemaFilePath, tableCreationOptions, createCoordinatorTables);

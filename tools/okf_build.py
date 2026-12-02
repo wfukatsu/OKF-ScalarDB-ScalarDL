@@ -550,8 +550,9 @@ def write_bundle_index(bundle: Path, summary: dict) -> None:
         "# ScalarDB / ScalarDL Knowledge Bundle",
         "",
         "An OKF bundle containing the ScalarDB and ScalarDL product documentation "
-        "published at developers.scalar-labs.com, plus the documentation ScalarDB Saga "
-        "and the ScalarDB PostgreSQL Frontend keep in their source repositories, split by product and by version so that an AI "
+        "published at developers.scalar-labs.com, plus the documentation that ScalarDB Saga, "
+        "the ScalarDB PostgreSQL Frontend, ScalarDB Native JDBC and ScalarDB Analytics Labs "
+        "keep in their source repositories, split by product and by version so that an AI "
         "agent can be pointed at exactly the release a project runs.",
         "",
         "## Start here",
@@ -594,12 +595,15 @@ def write_bundle_index(bundle: Path, summary: dict) -> None:
         "`sources[]` pointing at the exact upstream commit it was generated from. "
         "`lifecycle_phase` is one of `design`, `implement`, `operate`.",
         "",
-        "ScalarDB Saga and the ScalarDB PostgreSQL Frontend have no documentation site, so "
-        "their concepts are generated from the Markdown and contract files in "
-        "`scalar-labs/scalardb-saga` and `scalar-labs/scalardb-postgres-frontend`, one release "
-        "branch per version; their `resource` points at the file on GitHub, pinned to the "
+        "ScalarDB Saga, the ScalarDB PostgreSQL Frontend, ScalarDB Native JDBC and ScalarDB "
+        "Analytics Labs have no documentation site, so their concepts are generated from the "
+        "Markdown and contract files in their source repositories (`scalar-labs/scalardb-saga`, "
+        "`scalardb-postgres-frontend`, `scalardb-native-jdbc`, `scalardb-analytics-labs`): one "
+        "release branch per version, or one release tag per version for Analytics Labs, which "
+        "has no release branches. Their `resource` points at the file on GitHub, pinned to the "
         "commit they were built from. A version with no GA release is marked "
-        "`status: draft` and tagged `pre-release`.",
+        "`status: draft` and tagged `pre-release`; ScalarDB Analytics Labs is experimental, so "
+        "all of it is `status: draft` and tagged `labs`.",
         "",
         "`pricing/` is the one section that does not come from an upstream repository. It is "
         "authored by hand from the internal Scalar price list and is not refreshed by the "
@@ -615,11 +619,13 @@ def write_bundle_index(bundle: Path, summary: dict) -> None:
         "title": "ScalarDB / ScalarDL Knowledge Bundle",
         "okf_version": OKF_VERSION,
         "description": (
-            "ScalarDB, ScalarDL, ScalarDB Saga and ScalarDB PostgreSQL Frontend documentation organised per product "
+            "ScalarDB, ScalarDL, ScalarDB Saga, ScalarDB PostgreSQL Frontend, ScalarDB Native JDBC and "
+            "ScalarDB Analytics Labs documentation organised per product "
             "and per version for AI-assisted design, implementation and operations."
         ),
         "resource": "https://developers.scalar-labs.com/",
-        "tags": ["scalardb", "scalardl", "scalardb-saga", "scalardb-postgres-frontend", "bundle-root"],
+        "tags": ["scalardb", "scalardl", "scalardb-saga", "scalardb-postgres-frontend",
+                 "scalardb-native-jdbc", "scalardb-analytics-labs", "bundle-root"],
         "status": "stable",
         "concept_count": summary["total_concepts"],
         "generated": {"by": GENERATOR, "at": now()},
@@ -719,7 +725,7 @@ def build_repo_product(product: Product, cache: Path, bundle: Path, state: dict,
             f"{product.title} {version.name} ({tag}, {len(builder.built)} concepts)"
         )
         missing = f"  missing {len(builder.missing)} source" if builder.missing else ""
-        print(f"  {version.name:<6} {len(builder.built):>4} concepts  [{tag}]{missing}",
+        print(f"  {version.name:<10} {len(builder.built):>4} concepts  [{tag}]{missing}",
               flush=True)
 
     write_repo_product_index(
@@ -741,7 +747,8 @@ def build_repo_product(product: Product, cache: Path, bundle: Path, state: dict,
                 "patch": v.release,
                 "sha": v.sha,
                 "url_path": v.name,
-                "maintenance": "pre-release" if v.prerelease else "supported",
+                "maintenance": ("pre-release" if v.prerelease
+                                else "labs" if v.experimental else "supported"),
                 "concepts": counts.get(v.name, 0),
             }
             for v in versions if v.name in counts

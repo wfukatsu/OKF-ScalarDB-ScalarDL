@@ -15,7 +15,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.19'
-patch_version: 3.19.1
+patch_version: 3.19.4
 doc_id: releases/release-notes
 lifecycle_phase: design
 breadcrumb:
@@ -26,18 +26,178 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:32:46Z'
+  at: '2026-12-02T02:37:31Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/e492bf010d9ca2699301d485735f6b13d0dec7fa/versioned_docs/version-3.19/releases/release-notes.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.19/releases/release-notes.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-10-30T13:58:08Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB 3.19 Release Notes
 
 This page includes a list of release notes for ScalarDB 3.19.
+
+## v3.19.4
+
+**Release date:** November 26, 2026
+
+### Summary
+
+This release fixes an issue in the Cosmos DB adapter where puts and deletes could fail or be applied incorrectly, and an issue in JDBC databases where creating or dropping a secondary index or renaming a column reset the collation of a TEXT column. It also rejects importing tables that have generated or auto-increment columns in JDBC databases, because transactions could fail to roll back or recover the records in such tables, and reduces the time required to close a transaction manager when group commit is enabled. Additionally, this release fixes an issue in ScalarDB Cluster where a long authentication pepper weakened or disabled password verification.
+
+:::warning Backward-incompatible changes
+
+- **ScalarDB Cluster with authentication enabled fails to start if `scalar.db.cluster.auth.pepper` is longer than 32 bytes in UTF-8.** If your pepper is longer than 32 bytes, change it and set the passwords of all users again before you upgrade. For the steps, see the ScalarDB Cluster bug fix below.
+- **Importing a table that has a generated column or an auto-increment column in JDBC databases now fails.** To import such a table, remove the attribute from the column beforehand.
+
+:::
+
+### Community edition
+
+#### Improvements
+
+- Reduced the time required to close a transaction manager when group commit for the Coordinator table is enabled. ([#4274](https://github.com/scalar-labs/scalardb/pull/4274))
+
+#### Bug fixes
+
+- Importing a table that has a generated column or an auto-increment column (for example, `AUTO_INCREMENT`, `IDENTITY`, or `AUTO_RANDOM`) in JDBC databases now fails. Previously, such a table could be imported, but transactions could fail to roll back or recover the records in it. To import such a table, remove the attribute from the column beforehand, for example, by running `ALTER TABLE tbl MODIFY id INT NOT NULL` in MySQL or `ALTER TABLE tbl ALTER COLUMN id DROP IDENTITY` in PostgreSQL. ([#4246](https://github.com/scalar-labs/scalardb/pull/4246))
+- Fixed an issue where creating or dropping a secondary index on a TEXT column reset the column's collation to the default on MySQL, MariaDB, TiDB, PostgreSQL and YugabyteDB, and where renaming a column did the same on MySQL, MariaDB and TiDB. On MySQL 8.0.3 and later, MariaDB and TiDB, renaming a column also keeps attributes such as `NOT NULL` and `DEFAULT`. ([#4241](https://github.com/scalar-labs/scalardb/pull/4241))
+- Fixed an issue in the Cosmos DB adapter where the stored procedure for mutations read only the first page of a query result. When Cosmos DB returned an empty page with a continuation, a put with `PutIf` or `PutIfExists` or a delete with a condition could fail with `NoMutationException` even though the condition was satisfied, a put with `PutIfNotExists` could overwrite an existing record, and a put without a condition could lose the columns that were not specified. To apply this fix to existing tables, including the Coordinator tables, repair them after upgrading, for example, with the `--repair-all` option of Schema Loader (add the `--coordinator` option to repair the Coordinator tables). ([#4256](https://github.com/scalar-labs/scalardb/pull/4256))
+
+### Enterprise edition
+
+#### Bug fixes
+
+##### ScalarDB Cluster
+
+- Fixed a bug where a long value of `scalar.db.cluster.auth.pepper` weakened or disabled password verification. ScalarDB Cluster hashes the pepper followed by the password with bcrypt, and bcrypt uses only the first 72 bytes of its input, so with an N-byte pepper, only the first 72 minus N bytes of a password were verified, and with a pepper of 72 bytes or more, a login with any password succeeded. With this fix, when authentication is enabled, ScalarDB Cluster fails to start if the pepper is longer than 32 bytes in UTF-8, and creating a user or changing a password fails if the password is longer than 72 bytes minus the length of the pepper in UTF-8 (72 bytes if no pepper is set). Logging in with an existing password is not changed: for an existing password longer than this limit, only the bytes within the limit are verified until the password is set again. If your pepper is longer than 32 bytes, change it and set the passwords of all users again before you upgrade, because changing the pepper invalidates all existing passwords. First, log in as a superuser with a client and keep that client running; it keeps using its auth token until the token expires (one day by default). Second, set a new pepper of 32 bytes or less on all nodes and restart them. Third, use that client to set the passwords of all users again with `ALTER USER`, starting with the superuser so that you can log in again if that client stops. For example, to set the password of the initial user, run `ALTER USER "admin" WITH PASSWORD '<NEW_PASSWORD>';`. After that, upgrade. If you skip the first step, no user with a password can log in after the pepper is changed; to recover, restart the nodes with the old pepper.
+
+## v3.19.3
+
+**Release date:** November 11, 2026
+
+### Summary
+
+This release improves transaction metadata decoupling by supporting READ COMMITTED isolation on more databases and fixing issues with imported tables. It also addresses several data correctness issues, particularly those involving BLOB values in ScalarDB Cluster and ScalarDB SQL, and improves SQL parsing and validation. Additionally, this release enhances schema management, fixes various storage adapter issues, and strengthens security through dependency upgrades and vulnerability fixes.
+
+### Community edition
+
+#### Improvements
+
+- Lowered the isolation level that ScalarDB requires for consistent virtual table reads to READ COMMITTED for Oracle, PostgreSQL, AlloyDB, YugabyteDB, MySQL, MariaDB, and TiDB. With this change, you can use transaction metadata decoupling on these databases at READ COMMITTED, which is the default isolation level in Oracle and PostgreSQL, and you no longer need SERIALIZABLE on Oracle. ([#4148](https://github.com/scalar-labs/scalardb/pull/4148))
+- Made the schema file optional for `--repair-all` in Schema Loader when `--coordinator` or `--replication-tables` is specified, so that you can repair the coordinator tables and replication tables without re-applying table schemas. In addition, running `--repair-all` without a schema file, `--coordinator`, or `--replication-tables` now does nothing and exits successfully instead of failing with an error. ([#4183](https://github.com/scalar-labs/scalardb/pull/4183))
+
+#### Bug fixes
+
+- Fixed an issue where a conditional put (`PutIfExists` or `PutIf`) that specifies only primary key values failed with an SQL error in JDBC databases. In Spanner, such a put still fails for tables that have only primary key columns. ([#4129](https://github.com/scalar-labs/scalardb/pull/4129))
+- Fixed issues with tables imported with transaction metadata decoupling in JDBC databases. A record that no transaction had written since the import could no longer be updated or deleted after a transaction that wrote it was rolled back. Also, a transaction could recreate a record that another transaction deleted after the first transaction read it. In Spanner, the latter still occurs for tables that have only primary key columns. Records that already can't be updated or deleted because of this issue stay that way after you upgrade. To recover them, after upgrading all your applications, delete the records whose `tx_id` column is `NULL` from the `<table_name>_tx_metadata` table of the imported table. For example: `DELETE FROM <namespace>.<table_name>_tx_metadata WHERE tx_id IS NULL`. ([#4131](https://github.com/scalar-labs/scalardb/pull/4131))
+- Fixed an issue where deleting a record that no transaction had written since the import failed with an `IllegalArgumentException` when one-phase commit was enabled, in tables imported with transaction metadata decoupling in JDBC databases. ([#4133](https://github.com/scalar-labs/scalardb/pull/4133))
+- Fixed [CVE-2026-91403](https://github.com/advisories/GHSA-9h75-rf66-wh3r "CVE-2026-91403") and [CVE-2026-114820](https://github.com/advisories/GHSA-255q-pwv4-fjj7 "CVE-2026-114820") (eMudhra CA compromise) in the ScalarDB Schema Loader and ScalarDB Data Loader CLI container images by updating the base image to Eclipse Temurin 21.0.13_9, which no longer trusts the compromised emSign root CAs. ([#4143](https://github.com/scalar-labs/scalardb/pull/4143))
+- Upgraded the Guava library to fix a security issue: [CVE-2026-102554](https://github.com/advisories/GHSA-xxph-c9ww-hj94 "CVE-2026-102554") ([#4144](https://github.com/scalar-labs/scalardb/pull/4144))
+- Upgraded Bouncy Castle (`bcprov-jdk18on`) to 1.86 to fix [CVE-2026-8763](https://github.com/advisories/GHSA-9pwp-9qqc-pr26 "CVE-2026-8763") and [CVE-2025-14813](https://github.com/advisories/GHSA-574f-3g2m-x479 "CVE-2025-14813"). ScalarDB now declares it directly and excludes it from the libraries that bring it in, so applications that use ScalarDB as a library also get the fixed version, unless they manage the Bouncy Castle version themselves. ([#4145](https://github.com/scalar-labs/scalardb/pull/4145))
+- Applications that use ScalarDB as a library now get the fixed Netty and Jackson versions, unless they manage those versions themselves. Previously, fixes for vulnerabilities in these libraries (for example, [CVE-2026-75595](https://github.com/advisories/GHSA-c4c3-7fpv-j4q5 "CVE-2026-75595") in Netty and [CVE-2026-89407](https://github.com/advisories/GHSA-p6pp-m3f8-5c89 "CVE-2026-89407"), [CVE-2026-89425](https://github.com/advisories/GHSA-7hhh-6rmp-j9qf "CVE-2026-89425"), [CVE-2026-68497](https://github.com/advisories/GHSA-q4xh-88c3-wmh7 "CVE-2026-68497"), [CVE-2026-91776](https://github.com/advisories/GHSA-wv8q-qhhj-9h54 "CVE-2026-91776"), and [CVE-2026-91777](https://github.com/advisories/GHSA-cxp5-3px4-pw24 "CVE-2026-91777") in Jackson) applied only to ScalarDB's own builds and container images. As a result, Jackson in those applications is upgraded to 2.22. Depending on the ScalarDB version, applications built with Maven previously got much older versions, such as `jackson-databind` 2.7 and Netty 4.1.94. This release also fixes [CVE-2026-73508](https://github.com/advisories/GHSA-mfg7-5gfp-c4w3 "CVE-2026-73508") in Netty, which affected the Schema Loader and Data Loader CLI images as well as those applications. ([#4146](https://github.com/scalar-labs/scalardb/pull/4146))
+- Fixed an issue in the Object Storage adapter with Amazon S3 where truncating or dropping multiple tables concurrently could hang indefinitely. ([#4149](https://github.com/scalar-labs/scalardb/pull/4149))
+- Fixed an issue where importing a table from Oracle, MySQL, MariaDB, or TiDB registered the primary key columns in the alphabetical order of the column names instead of the order of the table's primary key. For tables imported after this fix, specify keys, including `--partition-key` for Data Loader exports, in the order of the table's primary key. Tables imported before this fix keep their existing order. ([#4175](https://github.com/scalar-labs/scalardb/pull/4175))
+- Upgraded Micrometer (`micrometer-core`, `micrometer-observation`, and `micrometer-commons`) to 1.15.12 to fix [CVE-2026-40983](https://github.com/advisories/GHSA-w737-wx49-qj23 "CVE-2026-40983") and [CVE-2026-40984](https://github.com/advisories/GHSA-g3pr-3p32-fp23 "CVE-2026-40984"). ScalarDB now declares them directly and excludes them from the libraries that bring them in, so applications that use ScalarDB as a library also get the fixed version, unless they manage the Micrometer version themselves. ([#4192](https://github.com/scalar-labs/scalardb/pull/4192))
+
+### Enterprise edition
+
+#### Bug fixes
+
+##### ScalarDB Cluster
+
+- Fixed an issue where the embedding client threw `AssertionError` instead of `UnsupportedOperationException` for an unsupported filter type, such as `ContainsString`.
+- Fixed [CVE-2026-91403](https://github.com/advisories/GHSA-9h75-rf66-wh3r "CVE-2026-91403") and [CVE-2026-114820](https://github.com/advisories/GHSA-255q-pwv4-fjj7 "CVE-2026-114820") (eMudhra CA compromise) in all ScalarDB Cluster container images by updating the base images to Eclipse Temurin 21.0.13_9 and, for the UBI-based node image, `java-21-openjdk` 21.0.13.0.9, which no longer trust the compromised emSign root CAs.
+- Upgraded the grpc_health_probe binary to fix a security issue: [CVE-2026-116587](https://github.com/advisories/GHSA-mgcc-cww5-fp2q "CVE-2026-116587")
+- Upgraded the Guava library to fix a security issue: [CVE-2026-102554](https://github.com/advisories/GHSA-xxph-c9ww-hj94 "CVE-2026-102554")
+- Fixed a bug where the ScalarDB Cluster client read a BLOB value bound as a `ByteBuffer` to the end of the buffer each time it sent the value, so the value was sent as an empty BLOB from the second time on, such as when a statement was executed again or retried, when the same buffer was bound to more than one bind marker, or when statements in a batch shared the same value. As a result, an empty BLOB could be written, or BLOB columns could be compared with an empty BLOB, without any error. The client now copies the bytes without changing the buffer's position. This fix does not repair data that was already affected.
+- Fixed a bug where, with write buffering enabled, the ScalarDB Cluster client sent buffered `INSERT` and `UPSERT` statements with the values they had when the buffered statements were sent, instead of the values they had when they were executed. If an application reused a `BoundStatement`, or a byte array or `ByteBuffer` for a BLOB value, after executing a statement, every buffered statement that used it was sent with the last values, so rows could be written with wrong values without any error. The client now copies the values of a statement when it buffers the statement. This fix does not repair data that was already affected.
+- Upgraded Bouncy Castle (`bcprov-jdk18on`, `bcpkix-jdk18on`, and `bcutil-jdk18on`) to 1.86 in the Java client SDK and the embedding Java client SDK to fix [CVE-2025-14813](https://github.com/advisories/GHSA-574f-3g2m-x479 "CVE-2025-14813"), [CVE-2026-0636](https://github.com/advisories/GHSA-c3fc-8qff-9hwx "CVE-2026-0636"), [CVE-2026-5588](https://github.com/advisories/GHSA-wg6q-6289-32hp "CVE-2026-5588"), [CVE-2026-5598](https://github.com/advisories/GHSA-p93r-85wp-75v3 "CVE-2026-5598"), [CVE-2026-8763](https://github.com/advisories/GHSA-9pwp-9qqc-pr26 "CVE-2026-8763"), and [CVE-2026-13506](https://github.com/advisories/GHSA-qp49-qgx5-5m26 "CVE-2026-13506"). Applications that use these SDKs now get the fixed version, unless they manage the Bouncy Castle version themselves. Previously, the fixed version applied only to ScalarDB Cluster's own builds and container images other than the BYOL ones, which loaded Bouncy Castle 1.70 classes that a dependency brought in. The BYOL container images now use the fixed version, too.
+- Applications that use the Java client SDK or the embedding Java client SDK and build with Maven now get the same version for all Jackson artifacts. Previously, some of them, such as `jackson-dataformat-cbor`, could be at older versions that other dependencies of the SDKs request. The embedding Java client SDK no longer exposes Jackson as a compile-time dependency. If your application uses Jackson directly and relied on the SDK to provide it, declare Jackson in your application's build.
+- With write buffering enabled in the ScalarDB Cluster client, an `INSERT` or `UPSERT` statement that ends inside an unterminated string literal is now rejected when it is executed, instead of when it is sent later together with another statement or at commit.
+
+##### ScalarDB GraphQL
+
+- Upgraded the Guava library to fix a security issue: [CVE-2026-102554](https://github.com/advisories/GHSA-xxph-c9ww-hj94 "CVE-2026-102554")
+
+##### ScalarDB SQL
+
+- Upgraded the Guava library to fix a security issue: [CVE-2026-102554](https://github.com/advisories/GHSA-xxph-c9ww-hj94 "CVE-2026-102554")
+- Fixed `Value.hashCode()` for BLOB values created from `byte[]` so that it is consistent with `equals()`. This inconsistency could cause a `SELECT`, `UPDATE`, or `DELETE` statement that repeats the same BLOB equality condition on a primary-key or indexed column in every `OR` group to be planned with a less efficient scan, or as a cross-partition scan that fails unless cross-partition scan filtering is enabled.
+- Fixed two bugs that could silently write or compare wrong BLOB values. In direct mode, a BLOB value bound as a `ByteBuffer` through `BoundStatement.setBlob()`, `Value.ofBlob()`, `Value.of()`, or the JDBC `setObject()` method was read to the end of the buffer each time it was used, so an `UPDATE` statement that updated multiple rows, or a statement executed again, wrote an empty BLOB or compared BLOB columns with an empty BLOB. In the JDBC driver, `setBytes()` and `setObject()` kept a reference to the application's array or buffer, so reusing one array or buffer for each row of a batch wrote the last contents to every row. ScalarDB SQL now copies these values instead of reading the application's buffer or array when it uses them. This fix does not repair data that was already affected.
+- Fixed a bug where SQL that started with a semicolon, ended with two or more semicolons, or had no space between a keyword and the next symbol or string literal, such as `SELECT*FROM tbl` or `WITH'key'='value'`, was not read correctly. In ScalarDB Cluster, the authentication attributes in the `WITH` clause of such a DML statement were ignored, so the statement was executed with the credentials in the client configuration instead. In manual-commit mode, the JDBC driver committed such a DML statement immediately, so it could not be rolled back. Command statements with semicolons before or after them, such as `COMMIT;;`, are now accepted, and SQL that ends inside an unterminated string literal, such as `BEGIN WITH 'key'='value''`, which was accepted with a different value, is now rejected. An object name without quotes in a command statement, such as the namespace name in `USE`, is now accepted only if it starts with an ASCII letter and contains only ASCII letters, digits, underscores, and dollar signs, as in the SQL grammar, so quote any other name.
+- Fixed a bug where the SQL parser misread some SQL. It dropped characters that it could not read, so `INSERT INTO ns.té` was executed on the table `ns.t`, and names quoted with backticks or square brackets were accepted. It also read a number followed by a word without a space, such as `5AND`, as a number and a word, and ignored a block comment that was not terminated together with the rest of the statement. In ScalarDB Cluster, such SQL could make a statement outside a transaction run with the credentials in the client configuration instead of those in its `WITH` clause. Such SQL is now rejected with a syntax error, and `--` now starts a line comment whatever follows it, as in the SQL standard. The comment `/*!*/` no longer makes the parser skip the SQL up to the next `*/`, which could make a `DELETE` statement delete all the rows.
+- Fixed an issue where a `HAVING` clause in a `SELECT` statement with neither a `GROUP BY` clause nor an aggregate function was silently ignored, so the statement returned every row that matched the `WHERE` clause. As in the SQL standard, a `HAVING` clause alone makes all the rows one group, so such a statement is now rejected with the same error as other statements that select a column that is neither in the `GROUP BY` clause nor in an aggregate function. A statement that returned rows before can therefore fail now; to filter rows, move the condition to the `WHERE` clause. Statements with a `GROUP BY` clause or an aggregate function are not affected. The error message for such a column now shows the column as written instead of internal details.
+
+## v3.19.2
+
+**Release date:** October 30, 2026
+
+### Summary
+
+This release adds support for SQL Server 2025 and drops support for SQL Server 2017. It also improves transaction reliability and error handling in Consensus Commit, enhances the Global Transaction API, optimizes table metadata operations, and improves the correctness and reliability of storage adapter operations. Additionally, this release strengthens security through authentication and authorization fixes, dependency upgrades, and vulnerability mitigations, while addressing resource management issues and data comparison and aggregation issues in ScalarDB SQL.
+
+### Community edition
+
+#### Improvements
+
+- Fixed an issue where a conflict error, such as a lock wait timeout or a serialization failure, in a single put or delete operation on JDBC databases was not classified as retriable. As a result, Consensus Commit can now report such a conflict during commit as `CommitConflictException` instead of `CommitException` or `UnknownTransactionStatusException`. ([#3852](https://github.com/scalar-labs/scalardb/pull/3852))
+- Fixed the Consensus Commit record recovery to retry conflict errors reported by the underlying storage, and to report a conflict that persists as a conflict so that the transaction can be retried. ([#3853](https://github.com/scalar-labs/scalardb/pull/3853))
+- Improved the performance of checking whether a table exists. `tableExists()` now reads only the metadata of the specified table instead of listing the tables in the namespace, so its cost no longer grows with the number of tables. As a result, on DynamoDB, a table that has no ScalarDB metadata is no longer reported as existing. Also fixed an issue in which `getTableMetadata()` for DynamoDB and Cosmos DB threw an exception instead of returning `null` when the ScalarDB metadata table or container did not exist. On these storages, a "table not found" error can therefore now also mean that the metadata table or container itself does not exist. If such a table is visible in the AWS console or the Azure portal, verify that `scalar.db.system_namespace_name` (and, on DynamoDB, the namespace prefix) match across all configurations before running `repairTable()`. ([#3947](https://github.com/scalar-labs/scalardb/pull/3947))
+- Added support for SQL Server 2025 and dropped support for SQL Server 2017. ([#3998](https://github.com/scalar-labs/scalardb/pull/3998))
+- Changed table import to reject column types that can't follow the TEXT collation order: SQL Server `nchar`, `nvarchar`, `text`, and `ntext`; Oracle `NCHAR` and `NVARCHAR2`; and Db2 `GRAPHIC`, `VARGRAPHIC`, and `DBCLOB`. ([#4051](https://github.com/scalar-labs/scalardb/pull/4051))
+- Added `BranchTransaction.getGlobalTransactionId()`, which returns the ID of the global transaction that a branch belongs to. `BranchTransaction.getId()` now represents the ID of the branch itself, so use `getGlobalTransactionId()` when you need the ID of the global transaction. `getId()` may return the same ID as `getGlobalTransactionId()`, so do not use it to tell the branches of a global transaction apart. ([#4059](https://github.com/scalar-labs/scalardb/pull/4059))
+- Upgraded the SQL Server JDBC driver to 13.6.0 and fixed TIMESTAMPTZ values dated before October 15, 1582, being stored up to 10 days off in SQL Server. TIMESTAMPTZ values dated before October 15, 1582, that were stored in SQL Server by a previous ScalarDB version are read back up to 10 days earlier than the value that was written. If you have such data, consider migrating it to remove the offset. ([#3971](https://github.com/scalar-labs/scalardb/pull/3971))
+- Improved the S3 and Cloud Storage adapters to retry deleting objects that failed on transient errors when truncating or dropping tables. ([#4077](https://github.com/scalar-labs/scalardb/pull/4077))
+- Mitigate [CVE-2026-91403](https://github.com/advisories/GHSA-9h75-rf66-wh3r "CVE-2026-91403") and [CVE-2026-114820](https://github.com/advisories/GHSA-255q-pwv4-fjj7 "CVE-2026-114820") (eMudhra CA compromise) by removing the affected emSign root CAs from the cacerts of all container images, and update the base image of the ScalarDB Schema Loader and ScalarDB Data Loader CLI container images from Java 8 (Eclipse Temurin 8) to Java 21 (Eclipse Temurin 21). The images set no JVM options by default, so this affects only users who pass Java 8-specific JVM options (for example, `-XX:+PrintGCDateStamps` through `JAVA_TOOL_OPTIONS`), which now make the JVM fail to start. ([#4112](https://github.com/scalar-labs/scalardb/pull/4112))
+
+#### Bug fixes
+
+- Fixed the get operation in the Cloud Storage adapter to handle concurrent writes. ([#3851](https://github.com/scalar-labs/scalardb/pull/3851))
+- Fixed an issue where rolling back a Consensus Commit transaction with an open scanner, including the automatic rollback of an expired or evicted transaction, could fail with an IllegalArgumentException and leave the remaining scanners open and the group commit slot unreleased. ([#3867](https://github.com/scalar-labs/scalardb/pull/3867))
+- Fixed the Cassandra adapter so that an update applied by a conditional write is no longer silently discarded when it runs in the same millisecond as a preceding non-conditional write to the same record. The adapter now takes write timestamps from the server and sends every request for a partition to the same replica. ([#3890](https://github.com/scalar-labs/scalardb/pull/3890))
+- Fixed an issue where Consensus Commit accepted invalid conditions on conditional mutations instead of rejecting them. ([#3871](https://github.com/scalar-labs/scalardb/pull/3871))
+- Fixed an issue in DynamoDB where a single conditional write that the AWS SDK retried could be reported as not applied, even though the write had been applied. Such a write is now reported as having an unknown outcome. Also fixed an issue where some failures in DynamoDB operations were thrown as unchecked AWS SDK exceptions instead of `ExecutionException`. ([#3922](https://github.com/scalar-labs/scalardb/pull/3922))
+- Fixed an issue where committing a transaction could report a conflict and roll back its already-committed records when its Coordinator state write was retried and `finishTransaction` was called for the transaction concurrently. The commit now reports an unknown transaction status instead. ([#3923](https://github.com/scalar-labs/scalardb/pull/3923))
+- Fixed an issue where a scan condition with the `!=`, `<`, or `<=` operator was satisfied by a NULL column value in Cassandra, Cosmos DB, DynamoDB, and Object Storage. Also fixed an issue where a `!=` condition was satisfied by a NULL column value in `PutIf` or `DeleteIf` in Cassandra, DynamoDB, and Consensus Commit, and in `UpdateIf` in Consensus Commit. ([#3930](https://github.com/scalar-labs/scalardb/pull/3930))
+- Fixed an issue where `repairTable()` on DynamoDB did not enable auto-scaling for existing global secondary indexes, for example after `createTable()` or `createIndex()` failed before enabling auto-scaling (such as when Application Auto Scaling permissions were missing). `repairTable()` now also keeps the existing auto-scaling range of a table instead of resetting it to the given or default request unit, so running repair without `--ru` no longer lowers the capacity of existing tables, including the Coordinator table. To change the auto-scaling range of an existing table, use the AWS console or CLI. If `createTable()` or `createIndex()` with auto-scaling enabled failed before, run `repairTable()` again after upgrading, with the schema that includes the index and the same request unit as at creation. If `repairTable()` (or Schema Loader with `--repair-all`) was run before without `--ru` or with a smaller request unit, check the auto-scaling range of existing tables, including the Coordinator table, and restore it with the AWS console or CLI, because `repairTable()` no longer changes the range of existing tables. ([#3949](https://github.com/scalar-labs/scalardb/pull/3949))
+- Fixed an issue in the Object Storage adapter with Amazon S3 where a conditional write that the AWS SDK retried could be reported as a conflict, even though the write had been applied. Such a write is now reported as having an unknown outcome. ([#3958](https://github.com/scalar-labs/scalardb/pull/3958))
+- Fixed an issue in the Object Storage adapter with Azure Blob Storage where a conditional write that the Azure SDK retried could be reported as a conflict, even though the write had been applied. Such a write is now reported as having an unknown outcome. ([#3964](https://github.com/scalar-labs/scalardb/pull/3964))
+- Fixed an issue in the Object Storage adapter with Google Cloud Storage where a deletion that the Cloud Storage client retried could be reported as a conflict, even though the deletion had been applied. Such a deletion is now sent only once, and a failure of it other than an unsatisfied condition is reported as having an unknown outcome. ([#3965](https://github.com/scalar-labs/scalardb/pull/3965))
+- Fixed an issue where a scanner opened outside a transaction was never closed if a client abandoned it while active transaction management kept it across requests. Such a scanner kept its transaction and storage resources, for example, a database connection and an open database transaction. Now, such a scanner is closed when it has not been used for the active transaction expiration time, or when more such scanners than the maximum number of active transactions are open. ([#3992](https://github.com/scalar-labs/scalardb/pull/3992))
+- Upgraded the Netty and Jackson libraries to fix security issues: [CVE-2026-75595](https://github.com/advisories/GHSA-c4c3-7fpv-j4q5 "CVE-2026-75595"), [CVE-2026-89407](https://github.com/advisories/GHSA-p6pp-m3f8-5c89 "CVE-2026-89407"), [CVE-2026-89425](https://github.com/advisories/GHSA-7hhh-6rmp-j9qf "CVE-2026-89425"), [CVE-2026-68497](https://github.com/advisories/GHSA-q4xh-88c3-wmh7 "CVE-2026-68497"), [CVE-2026-91776](https://github.com/advisories/GHSA-wv8q-qhhj-9h54 "CVE-2026-91776"), and [CVE-2026-91777](https://github.com/advisories/GHSA-cxp5-3px4-pw24 "CVE-2026-91777") ([#3996](https://github.com/scalar-labs/scalardb/pull/3996))
+- Fixed an issue in the Object Storage adapter with Amazon S3 and Google Cloud Storage where truncating or dropping a table could succeed while leaving some of the table's objects undeleted. Such a failure is now reported as an error. ([#4043](https://github.com/scalar-labs/scalardb/pull/4043))
+- Fixed an issue where a Put operation on a Spanner table named `excluded` failed. ([#4044](https://github.com/scalar-labs/scalardb/pull/4044))
+- Fixed an issue where the `scalar.db.s3.multipart_upload_max_concurrency` option limited the number of concurrent requests of all S3 operations, not only multipart uploads, in the S3 adapter. ([#4061](https://github.com/scalar-labs/scalardb/pull/4061))
+
+### Enterprise edition
+
+#### Improvements
+
+##### ScalarDB Cluster
+
+- Fixed OIDC JWT validation so that an exhausted JWKS retrieval rate limit is reported as an authentication failure instead of an internal error.
+- Fixed the Global Transaction API so that the auth attributes passed to `GlobalTransactionManager.begin` choose the credential for the begin and the initiator's commit and rollback, and are no longer forwarded to the cluster as transaction attributes.
+- Fixed the Transaction Coordinator backing of the Global Transaction API so that branches of the same transaction that are open at the same time in one `GlobalTransactionManager` each run as their own credential. Previously, such a branch could run as another branch's credential or as the default credential.
+
+#### Bug fixes
+
+##### ScalarDB Cluster
+
+- Fixed an issue where a user whose authentication methods did not include `USERPASS` could log in with username/password authentication. If such a user needs username/password authentication, add `USERPASS` to the user's authentication methods and, unless passwordless login is intended, set a password. The fix takes full effect after all nodes in the cluster have been upgraded.
+- Fixed an issue where, with authentication enabled, a client could keep reading from an open scanner after its auth token had expired or been revoked, or after its READ privilege had been revoked. Fetching from a scanner now re-checks the READ privilege. For OIDC clients, a JWT that expires during a scan now causes an authentication error at the next fetch, as with get and scan; a client that supplies the JWT through `OidcJwtAccessTokenHolder` can set a fresh JWT and continue the scan.
+- Fixed an issue where batch `Get` and `Scan` operations on tables with encrypted columns failed with `IllegalStateException` when `associated_data_required` was enabled and their projections did not include all primary key columns.
+- Upgraded the Jackson, Netty, and Bouncy Castle libraries to fix security issues: [CVE-2026-8763](https://github.com/advisories/GHSA-9pwp-9qqc-pr26 "CVE-2026-8763"), [CVE-2026-13506](https://github.com/advisories/GHSA-qp49-qgx5-5m26 "CVE-2026-13506"), [CVE-2026-68497](https://github.com/advisories/GHSA-q4xh-88c3-wmh7 "CVE-2026-68497"), [CVE-2026-75595](https://github.com/advisories/GHSA-c4c3-7fpv-j4q5 "CVE-2026-75595"), [CVE-2026-89407](https://github.com/advisories/GHSA-p6pp-m3f8-5c89 "CVE-2026-89407"), [CVE-2026-89425](https://github.com/advisories/GHSA-7hhh-6rmp-j9qf "CVE-2026-89425"), [CVE-2026-91776](https://github.com/advisories/GHSA-wv8q-qhhj-9h54 "CVE-2026-91776"), and [CVE-2026-91777](https://github.com/advisories/GHSA-cxp5-3px4-pw24 "CVE-2026-91777")
+- Upgraded the grpc_health_probe binary to fix security issues: [CVE-2026-56851](https://github.com/advisories/GHSA-gx9w-9qq8-m485 "CVE-2026-56851"), [CVE-2026-78667](https://github.com/advisories/GHSA-f4xw-m386-m277 "CVE-2026-78667"), CVE-2026-78669, [CVE-2026-84304](https://github.com/advisories/GHSA-vp52-pcj8-j9qc "CVE-2026-84304"), [CVE-2026-84445](https://github.com/advisories/GHSA-2v4p-qf9q-27wj "CVE-2026-84445"), and [CVE-2026-97031](https://github.com/advisories/GHSA-hq7w-2xrq-wp2j "CVE-2026-97031")
+- Fixed an issue where closing a ScalarDB Cluster client in the `direct-kubernetes` client mode left behind a thread and a connection to the Kubernetes API server. An application that repeatedly created and closed clients, including through the ScalarDB SQL JDBC driver, could eventually fail to create new threads.
+- Mitigate [CVE-2026-91403](https://github.com/advisories/GHSA-9h75-rf66-wh3r "CVE-2026-91403") and [CVE-2026-114820](https://github.com/advisories/GHSA-255q-pwv4-fjj7 "CVE-2026-114820") (eMudhra CA compromise) by removing the affected emSign root CAs from the cacerts of all container images
+
+##### ScalarDB SQL
+
+- Fixed BLOB comparisons that ScalarDB SQL evaluates itself, in `ORDER BY` and in range conditions in `HAVING` and in `WHERE` after a join, treating bytes from `0x80` up as smaller than `0x00` to `0x7F`.
+- Fixed `MIN` and `MAX` on `FLOAT` and `DOUBLE` columns returning a result that depended on row order when the values included `NaN`, or both `0.0` and `-0.0`.
 
 ## v3.19.1
 

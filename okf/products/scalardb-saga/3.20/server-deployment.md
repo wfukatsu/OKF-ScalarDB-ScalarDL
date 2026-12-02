@@ -2,7 +2,7 @@
 type: Deployment Guide
 title: ScalarDB Saga server image
 description: ghcr.io/scalar-labs/scalardb-saga-server runs the saga engine as a service, exposing it over REST (12080) and gRPC (12051). Built for linux/amd64 and linux/arm64.
-resource: https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/server/docker/README.md
+resource: https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/server/docker/README.md
 tags:
 - scalardb-saga
 - v3.20
@@ -11,19 +11,19 @@ status: stable
 product: scalardb-saga
 product_title: ScalarDB Saga
 version: '3.20'
-patch_version: 3.20.0
+patch_version: 3.20.2
 prerelease: false
 doc_id: server-deployment
 lifecycle_phase: operate
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:42Z'
+  at: '2026-12-02T02:37:50Z'
 sources:
 - id: scalardb-saga
-  resource: https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/server/docker/README.md
+  resource: https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/server/docker/README.md
   title: ScalarDB Saga source repository — server/docker/README.md
   author: process:scalar-labs/scalardb-saga
-  last_modified: '2026-11-11T09:22:04Z'
+  last_modified: '2026-11-30T11:38:50Z'
 ---
 
 # ScalarDB Saga server image

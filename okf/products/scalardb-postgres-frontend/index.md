@@ -15,13 +15,13 @@ supported_versions:
 - '3.20'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:44Z'
+  at: '2026-12-02T02:37:51Z'
 sources:
 - id: scalardb-postgres-frontend
-  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/tree/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8
+  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/tree/1efb637582802786b61ac1d70f6f48ec345b61a9
   title: ScalarDB PostgreSQL Frontend source repository
   author: process:scalar-labs/scalardb-postgres-frontend
-  last_modified: '2026-11-20T09:17:04Z'
+  last_modified: '2026-11-25T20:08:46Z'
 ---
 
 # ScalarDB PostgreSQL Frontend
@@ -32,7 +32,7 @@ PostgreSQL-compatible SQL interface for ScalarDB. psql, the PostgreSQL JDBC driv
 
 | Version | Release | Status | Concepts | Source |
 |---|---|---|---|---|
-| [3.20 (latest)](./3.20/index.md) | 3.20.1 | released | 14 | https://github.com/scalar-labs/scalardb-postgres-frontend/tree/3.20 |
+| [3.20 (latest)](./3.20/index.md) | 3.20.2 | released | 14 | https://github.com/scalar-labs/scalardb-postgres-frontend/tree/3.20 |
 
 ## How to pick a version
 

@@ -14,7 +14,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.12'
-patch_version: 3.12.3
+patch_version: 3.12.6
 doc_id: scalardl-hashstore-command-reference
 lifecycle_phase: implement
 breadcrumb:
@@ -25,13 +25,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:44Z'
+  at: '2026-12-02T02:37:48Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/db1535c35d0f746c5b5d8d9772f54afa0c709a34/versioned_docs/version-3.12/scalardl-hashstore-command-reference.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.12/scalardl-hashstore-command-reference.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL HashStore Command Reference
@@ -41,7 +41,7 @@ This page introduces `scalardl-hashstore`, which is a client command for interac
 ## Overview of commands
 
 - **Bootstrap HashStore**
-  - [`bootstrap`](#bootstrap): Bootstrap by registering identity and predefined contracts required to use HashStore.
+  - [`bootstrap`](#bootstrap): Bootstrap by registering identity and predefined Contracts required to use HashStore.
 - **Manage objects**
   - [`get-object`](#get-object): Get an object from HashStore.
   - [`put-object`](#put-object): Put an object to HashStore.
@@ -57,7 +57,7 @@ This page introduces `scalardl-hashstore`, which is a client command for interac
 
 ## `bootstrap`
 
-Bootstrap by registering identity and predefined contracts required to use HashStore.
+Bootstrap by registering identity and predefined Contracts required to use HashStore.
 
 ### Options
 

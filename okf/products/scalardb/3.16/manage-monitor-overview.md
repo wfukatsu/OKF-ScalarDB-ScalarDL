@@ -1,7 +1,7 @@
 ---
 type: Operations Guide
 title: Monitor Overview
-description: 'Scalar Manager is a centralized management and monitoring solution for ScalarDB within Kubernetes cluster environments that allows you to:'
+description: Monitoring is essential for maintaining the health and performance of your ScalarDB deployment. This section provides guidance on monitoring ScalarDB in Kubernetes cluster environments, including checking system availability, collecting...
 resource: https://scalardb.scalar-labs.com/docs/3.16/manage-monitor-overview/
 tags:
 - scalardb
@@ -9,11 +9,12 @@ tags:
 - phase:operate
 - section:manage
 - edition:enterprise-option
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: manage-monitor-overview
 lifecycle_phase: operate
 breadcrumb:
@@ -23,25 +24,15 @@ editions:
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-12-02T02:37:40Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/manage-monitor-overview.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.16/manage-monitor-overview.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # Monitor Overview
 
-Scalar Manager is a centralized management and monitoring solution for ScalarDB within Kubernetes cluster environments that allows you to:
-
-- Check the availability of ScalarDB.
-- Schedule or execute pausing jobs that create transactionally consistent periods in the databases used by ScalarDB.
-- Check the time-series metrics and logs of ScalarDB through Grafana dashboards.
-
-:::note
-
-If you haven't already deployed Scalar Manager, you can do so with a Helm Chart. For details, see [Deploy Scalar Manager](./helm-charts/getting-started-scalar-manager.md).
-
-:::
+Monitoring is essential for maintaining the health and performance of your ScalarDB deployment. This section provides guidance on monitoring ScalarDB in Kubernetes cluster environments, including checking system availability, collecting time-series metrics, and viewing logs through monitoring dashboards.

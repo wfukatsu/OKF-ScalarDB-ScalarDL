@@ -13,7 +13,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.14'
-patch_version: 3.14.2
+patch_version: 3.14.3
 doc_id: how-to-write-applications-with-tablestore
 lifecycle_phase: implement
 editions:
@@ -21,13 +21,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:40Z'
+  at: '2026-12-02T02:37:45Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/a626b55c89abbf9750c2be19ad779fbf73db50a5/docs/how-to-write-applications-with-tablestore.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/docs/how-to-write-applications-with-tablestore.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-11-19T12:01:08Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # Write a ScalarDL Application with the TableStore Abstraction
@@ -51,7 +51,7 @@ dependencies {
 }
 ```
 
-The Client SDK APIs for TableStore are provided by a service class called [`TableStoreClientService`](https://javadoc.io/static/com.scalar-labs/scalardl-tablestore-java-client-sdk/3.14.2/com/scalar/dl/tablestore/client/service/TableStoreClientService.html). The following is a code snippet that shows how to use `TableStoreClientService` to manage table authenticity. `TableStoreClientService` provides the same functionalities as the TableStore client commands shown in [Get Started with ScalarDL TableStore](./getting-started-tablestore.md).
+The Client SDK APIs for TableStore are provided by a service class called [`TableStoreClientService`](https://javadoc.io/static/com.scalar-labs/scalardl-tablestore-java-client-sdk/3.14.3/com/scalar/dl/tablestore/client/service/TableStoreClientService.html). The following is a code snippet that shows how to use `TableStoreClientService` to manage table authenticity. `TableStoreClientService` provides the same functionalities as the TableStore client commands shown in [Get Started with ScalarDL TableStore](./getting-started-tablestore.md).
 
 ```java
   // TableStoreClientServiceFactory should always be reused.
@@ -88,7 +88,7 @@ If an error occurs in your application, the Client SDK will return an exception 
 
 ### Implement error handling
 
-The SDK throws [`ClientException`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.14.2/com/scalar/dl/client/exception/ClientException.html) when an error occurs. You can handle errors by catching the exception as follows:
+The SDK throws [`ClientException`](https://javadoc.io/static/com.scalar-labs/scalardl-java-client-sdk/3.14.3/com/scalar/dl/client/exception/ClientException.html) when an error occurs. You can handle errors by catching the exception as follows:
 
 ```java
 TableStoreClientService service = ...;

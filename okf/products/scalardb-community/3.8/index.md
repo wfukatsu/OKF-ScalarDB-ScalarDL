@@ -17,7 +17,7 @@ is_latest: false
 concept_count: 24
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:47Z'
+  at: '2026-12-02T02:37:54Z'
 sources:
 - id: docs-scalardb-community
   resource: https://github.com/scalar-labs/docs-scalardb-community/tree/71d199cb0df1c638bd7e305b64fa09fc7236e5c4

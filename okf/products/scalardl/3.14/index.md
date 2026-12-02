@@ -1,7 +1,7 @@
 ---
 type: Product Version
 title: ScalarDL 3.14
-description: Documentation set for ScalarDL 3.14 (newest patch 3.14.2).
+description: Documentation set for ScalarDL 3.14 (newest patch 3.14.3).
 resource: https://scalardl.scalar-labs.com/docs/latest/
 tags:
 - scalardl
@@ -11,20 +11,20 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.14'
-patch_version: 3.14.2
+patch_version: 3.14.3
 url_path: latest
 maintenance: supported
 is_latest: true
 concept_count: 140
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:40Z'
+  at: '2026-12-02T02:37:45Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/tree/a626b55c89abbf9750c2be19ad779fbf73db50a5
+  resource: https://github.com/scalar-labs/docs-scalardl/tree/13285c8a5ff48c89c31ac9142b0fafaf0fb10578
   title: ScalarDL documentation repository
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-11-19T12:01:08Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL 3.14
@@ -35,9 +35,9 @@ Supported release.
 |---|---|
 | Product | ScalarDL |
 | Documentation version | 3.14 |
-| Newest patch release described | 3.14.2 |
+| Newest patch release described | 3.14.3 |
 | Docs site | https://scalardl.scalar-labs.com/docs/latest/ |
-| Upstream source | https://github.com/scalar-labs/docs-scalardl @ `a626b55c89ab` |
+| Upstream source | https://github.com/scalar-labs/docs-scalardl @ `13285c8a5ff4` |
 | Concepts in this version | 140 |
 
 ## By lifecycle phase

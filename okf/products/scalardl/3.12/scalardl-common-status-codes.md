@@ -14,7 +14,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.12'
-patch_version: 3.12.3
+patch_version: 3.12.6
 doc_id: scalardl-common-status-codes
 lifecycle_phase: operate
 breadcrumb:
@@ -24,13 +24,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:44Z'
+  at: '2026-12-02T02:37:48Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/db1535c35d0f746c5b5d8d9772f54afa0c709a34/versioned_docs/version-3.12/scalardl-common-status-codes.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.12/scalardl-common-status-codes.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL Common Error Codes
@@ -54,7 +54,7 @@ The following are status codes and messages for the validation error category.
 **Message**
 
 ```markdown
-The format of the contract ID is invalid.
+The format of the Contract ID is invalid.
 ```
 
 **Solution**
@@ -268,13 +268,13 @@ Verify that the key store configuration is correct and that all required files a
 **Message**
 
 ```markdown
-Loading the contract failed. Details: %s
+Loading the Contract failed. Details: %s
 ```
 
 **Solution**
 
 ```markdown
-Verify that the contract class is valid and all dependencies are available. Check the error details for specific issues.
+Verify that the Contract class is valid and all dependencies are available. Check the error details for specific issues.
 ```
 
 ### `DL-COMMON-403001`
@@ -296,13 +296,13 @@ Before using the certificate, register it by using the register-cert command.
 **Message**
 
 ```markdown
-The specified contract is not found.
+The specified Contract is not found.
 ```
 
 **Solution**
 
 ```markdown
-Before executing the contract, register it by using the register-contract command.
+Before executing the Contract, register it by using the register-contract command.
 ```
 
 ### `DL-COMMON-405001`
@@ -324,13 +324,13 @@ Use the existing certificate or register it with a new version number.
 **Message**
 
 ```markdown
-The specified contract is already registered.
+The specified Contract is already registered.
 ```
 
 **Solution**
 
 ```markdown
-Use the existing contract or register it with a different contract ID.
+Use the existing Contract or register it with a different Contract ID.
 ```
 
 ### `DL-COMMON-406002`
@@ -338,13 +338,13 @@ Use the existing contract or register it with a different contract ID.
 **Message**
 
 ```markdown
-The specified contract binary name has been already registered with a different byte code.
+The specified Contract binary name has been already registered with a different byte code.
 ```
 
 **Solution**
 
 ```markdown
-Use a different contract ID or class name to register this version of the contract.
+Use a different Contract ID or class name to register this version of the Contract.
 ```
 
 ### `DL-COMMON-413001`
@@ -534,7 +534,7 @@ Set the secret version to a value greater than zero.
 **Message**
 
 ```markdown
-The grpc deadline duration must be greater than or equal to zero.
+The gRPC deadline duration must be greater than or equal to zero.
 ```
 
 **Solution**
@@ -548,7 +548,7 @@ Set the gRPC deadline duration to a value greater than or equal to zero in your 
 **Message**
 
 ```markdown
-The grpc max inbound message size must be greater than or equal to zero.
+The gRPC max inbound message size must be greater than or equal to zero.
 ```
 
 **Solution**
@@ -562,7 +562,7 @@ Set the gRPC max inbound message size to a value greater than or equal to zero i
 **Message**
 
 ```markdown
-The grpc max inbound metadata size must be greater than or equal to zero.
+The gRPC max inbound metadata size must be greater than or equal to zero.
 ```
 
 **Solution**
@@ -611,6 +611,20 @@ The deserialization type is not supported. Type: %s
 
 ```markdown
 Use a supported deserialization type. Check the documentation for valid types.
+```
+
+### `DL-COMMON-414022`
+
+**Message**
+
+```markdown
+The format of the nonce is invalid. Nonce: %s
+```
+
+**Solution**
+
+```markdown
+Specify the nonce in the canonical UUID format.
 ```
 
 ### `DL-COMMON-415001`
@@ -720,7 +734,7 @@ Check the database connection and ensure the database is accessible. Review the 
 **Message**
 
 ```markdown
-Binding the contract failed. Details: %s
+Binding the Contract failed. Details: %s
 ```
 
 **Solution**
@@ -734,7 +748,7 @@ Check the database connection and ensure the database is accessible. Review the 
 **Message**
 
 ```markdown
-Getting the contract failed. Details: %s
+Getting the Contract failed. Details: %s
 ```
 
 **Solution**
@@ -748,7 +762,7 @@ Check the database connection and ensure the database is accessible. Review the 
 **Message**
 
 ```markdown
-Scanning the contracts failed. Details: %s
+Scanning the Contracts failed. Details: %s
 ```
 
 **Solution**
@@ -832,11 +846,11 @@ Check the error details in the logs and verify the transaction state.
 **Message**
 
 ```markdown
-The contract type or instance is not supported.
+The Contract type or instance is not supported.
 ```
 
 **Solution**
 
 ```markdown
-Check the error details in the logs and verify that the contract type is supported.
+Check the error details in the logs and verify that the Contract type is supported.
 ```

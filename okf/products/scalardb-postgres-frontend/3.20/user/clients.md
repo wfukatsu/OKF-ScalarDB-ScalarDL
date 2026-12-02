@@ -2,7 +2,7 @@
 type: Development Guide
 title: Clients and tools
 description: The frontend speaks the PostgreSQL wire protocol, version 3, so PostgreSQL's drivers and tools connect to it as they connect to PostgreSQL. This page lists the clients that have been tested and what to know about each.
-resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8/docs/user/clients.md
+resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/docs/user/clients.md
 tags:
 - scalardb-postgres-frontend
 - v3.20
@@ -12,19 +12,19 @@ status: stable
 product: scalardb-postgres-frontend
 product_title: ScalarDB PostgreSQL Frontend
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 prerelease: false
 doc_id: user/clients
 lifecycle_phase: implement
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:44Z'
+  at: '2026-12-02T02:37:51Z'
 sources:
 - id: scalardb-postgres-frontend
-  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8/docs/user/clients.md
+  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/docs/user/clients.md
   title: ScalarDB PostgreSQL Frontend source repository — docs/user/clients.md
   author: process:scalar-labs/scalardb-postgres-frontend
-  last_modified: '2026-11-20T09:17:04Z'
+  last_modified: '2026-11-25T20:08:46Z'
 ---
 
 # Clients and tools
