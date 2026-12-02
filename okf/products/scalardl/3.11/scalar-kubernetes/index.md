@@ -12,7 +12,7 @@ product: scalardl
 version: '3.11'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:31:22Z'
+  at: '2026-12-02T02:37:49Z'
 ---
 
 # Scalar Kubernetes

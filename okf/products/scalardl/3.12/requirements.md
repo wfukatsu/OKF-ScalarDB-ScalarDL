@@ -14,7 +14,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.12'
-patch_version: 3.12.3
+patch_version: 3.12.6
 doc_id: requirements
 lifecycle_phase: design
 breadcrumb:
@@ -24,13 +24,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:44Z'
+  at: '2026-12-02T02:37:48Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/db1535c35d0f746c5b5d8d9772f54afa0c709a34/versioned_docs/version-3.12/requirements.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.12/requirements.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # Requirements
@@ -50,7 +50,7 @@ The following Java Development Kits (JDKs) are verified and supported:
 
 :::warning
 
-Since ScalarDL is built with JDK 8, contracts must be a JDK 8–compatible binary. If you use a version other than JDK 8, you must configure your build tool to build the JDK 8–compatible binary. There are several ways to specify binary compatibility, including using the `--release 8` option for javac or setting Gradle or Maven configurations to use the JDK 8 toolchain. The following shows the configuration for Gradle:
+Since ScalarDL is built with JDK 8, Contracts must be a JDK 8–compatible binary. If you use a version other than JDK 8, you must configure your build tool to build the JDK 8–compatible binary. There are several ways to specify binary compatibility, including using the `--release 8` option for javac or setting Gradle or Maven configurations to use the JDK 8 toolchain. The following shows the configuration for Gradle:
 
 ```gradle
 java {
@@ -133,11 +133,11 @@ ScalarDL is middleware that runs on top of the following databases and their ver
 
 **SQL Server**
 
-| Version           | SQL Server 2022  | SQL Server 2019  | SQL Server 2017  |
-|:------------------|:-----------------|:-----------------|:-----------------|
-| **ScalarDL 3.12** | ✅               | ✅               | ✅               |
-| **ScalarDL 3.11** | ✅               | ✅               | ✅               |
-| **ScalarDL 3.10** | ✅               | ✅               | ✅               |
+| Version           | SQL Server 2025 | SQL Server 2022  | SQL Server 2019  | SQL Server 2017  |
+|:------------------|:----------------|:-----------------|:-----------------|:-----------------|
+| **ScalarDL 3.12** | ✅               | ✅               | ✅               | ❌               |
+| **ScalarDL 3.11** | ❌               | ✅               | ✅               | ✅               |
+| **ScalarDL 3.10** | ❌               | ✅               | ✅               | ✅               |
 
 **SQLite**
 
@@ -198,25 +198,9 @@ The following list shows the versions of ScalarDB used in ScalarDL internally. T
 
 :::
 
-## Required ports
+## Network
 
-ScalarDL requires the following ports to be accessible. These default port numbers can be configured as needed:
-
-- **ScalarDL Ledger**
-  - 50051 (normal request)
-  - 50052 (privileged request)
-  - 50053 (pause request)
-  - 8080 (metrics)
-- **ScalarDL Auditor**
-  - 40051 (normal request)
-  - 40052 (privileged request)
-  - 40053 (pause request)
-  - 8080 (metrics)
-- **ScalarDL Gateway**
-  - 30051 (normal request)
-  - 30052 (privileged request)
-  - 30053 (pause request)
-  - 8080 (metrics)
+ScalarDL requires certain ports to be accessible. For a list of the connections and ports to allow, see [Network Requirements](./network-requirements.md).
 
 ## Kubernetes
 

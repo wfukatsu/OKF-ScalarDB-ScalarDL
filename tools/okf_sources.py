@@ -5,9 +5,11 @@ Docusaurus sites in three public repositories.  This module knows how to fetch
 them and how to read the metadata that the Docusaurus configuration carries
 (version list, patch version, maintenance banner, sidebar hierarchy).
 
-One product — ScalarDB Saga — has no documentation site yet: its documentation
-lives inside the source repository, and its versions are release branches
-rather than `versioned_docs/` directories.  Products carry a ``kind`` so the
+Some products — ScalarDB Saga, the PostgreSQL frontend, Native JDBC, Analytics
+Labs — have no documentation site yet: their documentation lives inside the
+source repository, and their versions are release branches (or, for a product
+without release branches, release tags) rather than `versioned_docs/`
+directories.  Products carry a ``kind`` so the
 build can pick the right reader; the repository side of that is at the bottom
 of this module and in okf_repo.py.
 """
@@ -34,6 +36,14 @@ class Product:
     site: str           # public docs site the pages are served from
     summary: str
     kind: str = "docusaurus"   # "docusaurus" | "repo"
+    # Repository-sourced products only.  "branch": one release branch per minor
+    # line ("3.20") is a version.  "tag": the product has no release branches
+    # and every release tag ("v2026.11.24") is a version.
+    versioning: str = "branch"
+    # A Labs product: released, but explicitly experimental.  Its concepts are
+    # `status: draft` so that nothing filtering on `stable` picks them up.
+    experimental: bool = False
+    extra_tags: tuple[str, ...] = ()
 
     @property
     def clone_url(self) -> str:
@@ -94,6 +104,40 @@ PRODUCTS: list[Product] = [
             "their SQL runs as ScalarDB transactions on the databases ScalarDB "
             "manages. Runs inside ScalarDB Cluster nodes (recommended) or as a "
             "standalone server."
+        ),
+    ),
+    Product(
+        key="scalardb-native-jdbc",
+        title="ScalarDB Native JDBC",
+        repo="scalardb-native-jdbc",
+        site="https://github.com/scalar-labs/scalardb-native-jdbc",
+        kind="repo",
+        summary=(
+            "JDBC driver that wraps a database's own JDBC driver so an application "
+            "keeps using that database's native SQL and native transactions on "
+            "tables ScalarDB also manages, while ScalarDB transactions on the same "
+            "tables keep their guarantees. One database per connection; it makes "
+            "no call into ScalarDB and is not a cross-database transaction manager. "
+            "Ships with the snsql shell and scalardb-native-tools for table setup."
+        ),
+    ),
+    Product(
+        key="scalardb-analytics-labs",
+        title="ScalarDB Analytics Labs",
+        repo="scalardb-analytics-labs",
+        site="https://github.com/scalar-labs/scalardb-analytics-labs",
+        kind="repo",
+        versioning="tag",
+        experimental=True,
+        extra_tags=("labs",),
+        summary=(
+            "Labs distribution of the new ScalarDB Analytics architecture as one "
+            "command-line application. The scalardb-analytics CLI runs read-only SQL "
+            "across registered sources with an embedded DuckDB query engine and "
+            "returns versioned JSON, and maintains a Physical Catalog and a reviewed "
+            "Semantic Catalog that an external AI query agent uses to answer business "
+            "questions with cited SQL. Separate from the Spark-based ScalarDB "
+            "Analytics documented under the ScalarDB product."
         ),
     ),
     Product(
@@ -408,8 +452,11 @@ class RepoVersion:
     ref: str                # git ref the content is read from
     sha: str
     committed_at: str       # ISO-8601 UTC
-    release: str | None     # "3.19.0-alpha.1" — the version the branch builds
+    release: str | None     # "3.19.0-alpha.1" — the newest release of the line
     is_current: bool = False
+    source: str = "branch"  # "branch" | "tag" — what kind of ref the version is
+    ref_name: str = ""      # the ref as GitHub names it: "3.19" or "v2026.11.24"
+    experimental: bool = False
 
     @property
     def prerelease(self) -> bool:
@@ -422,7 +469,7 @@ class RepoVersion:
     @property
     def status(self) -> str:
         """OKF lifecycle status for concepts belonging to this version."""
-        return "draft" if self.prerelease else "stable"
+        return "draft" if (self.prerelease or self.experimental) else "stable"
 
 
 def read_repo_file(repo_dir: Path, ref: str, path: str) -> str | None:
@@ -466,9 +513,59 @@ def _release_version(repo_dir: Path, ref: str) -> str | None:
     return version
 
 
+# Release tags: "v3.20.1", "v3.19.0-alpha.1", "v2026.11.24".
+_RELEASE_TAG = re.compile(r"^v(\d+(?:\.\d+)+)(-[0-9A-Za-z.]+)?$")
+
+
+def _numeric(version: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in re.findall(r"\d+", version.split("-", 1)[0]))
+
+
+def _release_tags(dest: Path, *, offline: bool) -> list[str]:
+    """Names of the release tags, fetched so an offline run sees them too."""
+    if offline:
+        names = _run(["git", "tag", "-l", "v*"], cwd=dest).splitlines()
+        return sorted(n for n in names if _RELEASE_TAG.match(n))
+    lines = _run(["git", "ls-remote", "--tags", "origin"], cwd=dest).splitlines()
+    names = sorted({
+        line.split("refs/tags/", 1)[1].removesuffix("^{}")
+        for line in lines if "refs/tags/" in line
+    })
+    names = [n for n in names if _RELEASE_TAG.match(n)]
+    have = set(_run(["git", "tag", "-l"], cwd=dest).splitlines())
+    for name in names:
+        if name not in have:
+            _run(["git", "fetch", "--depth", "1", "origin",
+                  f"+refs/tags/{name}:refs/tags/{name}"], cwd=dest)
+    return names
+
+
+def _latest_release(tags: list[str], line: str) -> str | None:
+    """The newest released version of a minor line, from its tags.
+
+    A branch's gradle.properties says what the branch *builds*, which runs ahead
+    of what was published: a line can carry `3.20.2` for days before the tag and
+    the artifacts exist.  The tags are what anyone can actually depend on.  A GA
+    release wins over any pre-release; a line with only pre-releases reports the
+    newest of those.
+    """
+    stable: list[str] = []
+    pre: list[str] = []
+    for tag in tags:
+        m = _RELEASE_TAG.match(tag)
+        if not m or not (m.group(1) + ".").startswith(line + "."):
+            continue
+        (pre if m.group(2) else stable).append(tag[1:])
+    if stable:
+        return max(stable, key=_numeric)
+    if pre:
+        return max(pre, key=lambda v: (_numeric(v), v))
+    return None
+
+
 def sync_repo_versions(product: Product, cache_dir: Path, *,
                        offline: bool = False) -> list[RepoVersion]:
-    """Clone the product repository and fetch every release branch it has."""
+    """Clone the product repository and fetch every release line it has."""
     dest = cache_dir / product.repo
     if not dest.exists():
         if offline:
@@ -496,18 +593,38 @@ def sync_repo_versions(product: Product, cache_dir: Path, *,
             _run(["git", "fetch", "--depth", "1", "origin",
                   f"+refs/heads/{name}:refs/remotes/origin/{name}"], cwd=dest)
 
-    versions: list[RepoVersion] = []
-    for name in names:
-        ref = f"origin/{name}"
-        sha = _run(["git", "rev-parse", ref], cwd=dest)
+    tags = _release_tags(dest, offline=offline)
+
+    def stamp(ref: str) -> tuple[str, str]:
+        sha = _run(["git", "rev-parse", f"{ref}^{{commit}}"], cwd=dest)
         committed_at = _run(
             ["git", "show", "-s",
-             "--format=%cd", "--date=format-local:%Y-%m-%dT%H:%M:%SZ", ref],
+             "--format=%cd", "--date=format-local:%Y-%m-%dT%H:%M:%SZ", sha],
             cwd=dest,
         )
+        return sha, committed_at
+
+    versions: list[RepoVersion] = []
+    if product.versioning == "tag":
+        # No release branches: every GA release tag is a version, read at the tag.
+        for tag in tags:
+            if _RELEASE_TAG.match(tag).group(2):
+                continue
+            ref = f"refs/tags/{tag}"
+            sha, committed_at = stamp(ref)
+            versions.append(RepoVersion(
+                name=tag[1:], ref=ref, sha=sha, committed_at=committed_at,
+                release=tag[1:], source="tag", ref_name=tag,
+                experimental=product.experimental,
+            ))
+        names = []
+    for name in names:
+        ref = f"origin/{name}"
+        sha, committed_at = stamp(ref)
         versions.append(RepoVersion(
             name=name, ref=ref, sha=sha, committed_at=committed_at,
-            release=_release_version(dest, ref),
+            release=_latest_release(tags, name) or _release_version(dest, ref),
+            ref_name=name, experimental=product.experimental,
         ))
 
     versions.sort(key=lambda v: tuple(int(x) for x in re.findall(r"\d+", v.name)),

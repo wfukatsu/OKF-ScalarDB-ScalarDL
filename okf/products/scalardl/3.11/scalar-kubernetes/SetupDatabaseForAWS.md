@@ -15,7 +15,7 @@ status: deprecated
 product: scalardl
 product_title: ScalarDL
 version: '3.11'
-patch_version: 3.11.4
+patch_version: 3.11.5
 doc_id: scalar-kubernetes/SetupDatabaseForAWS
 lifecycle_phase: operate
 breadcrumb:
@@ -27,13 +27,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:31:22Z'
+  at: '2026-12-02T02:37:49Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/e6bd82bcb84116982f2d3e64c710ea4dfde52427/versioned_docs/version-3.11/scalar-kubernetes/SetupDatabaseForAWS.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.11/scalar-kubernetes/SetupDatabaseForAWS.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-10-26T11:41:49Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # Set up a database for ScalarDB/ScalarDL deployment on AWS

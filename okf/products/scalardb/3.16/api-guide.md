@@ -11,11 +11,12 @@ tags:
 - edition:community
 - edition:enterprise-standard
 - edition:enterprise-premium
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: api-guide
 lifecycle_phase: implement
 breadcrumb:
@@ -29,13 +30,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-12-02T02:37:40Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/api-guide.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.16/api-guide.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB Java API Guide
@@ -149,7 +150,7 @@ TableMetadata tableMetadata =
         .build();
 ```
 
-For details about the data model of ScalarDB, see [Data Model](./design.md#data-model).
+For details about the data model of ScalarDB, see [Model Your Data](./data-modeling.md).
 
 Then, create a table as follows:
 
@@ -257,7 +258,7 @@ You should carefully consider adding a new column to a table because the executi
 
 - **For Cosmos DB for NoSQL and DynamoDB:** Adding a column is almost instantaneous as the table schema is not modified. Only the table metadata stored in a separate table is updated.
 - **For Cassandra:** Adding a column will only update the schema metadata and will not modify the existing schema records. The cluster topology is the main factor for the execution time. Changes to the schema metadata are shared to each cluster node via a gossip protocol. Because of this, the larger the cluster, the longer it will take for all nodes to be updated.
-- **For relational databases (MySQL, Oracle, etc.):** Adding a column shouldn't take a long time to execute.
+- **For relational databases (MySQL, Oracle, etc.):** Adding a column can cause a table rebuild depending on the database engine. In such cases, it can take a long time to execute.
 
 :::
 
@@ -348,7 +349,9 @@ TableMetadata tableMetadata = admin.getTableMetadata("ns", "tbl");
 ```
 ### Repair a table
 
-You can repair the table metadata of an existing table as follows:
+If a table is in an unknown state, such as the table exists in the underlying storage but not its ScalarDB metadata or vice versa, this method will re-create the table, its secondary indexes, and their metadata if necessary.
+
+You can repair the table as follows:
 
 ```java
 // Repair the table "ns.tbl" with options.
@@ -659,7 +662,7 @@ You can specify projections to choose which columns are returned.
 
 ###### Use the `WHERE` clause
 
-You can also specify arbitrary conditions by using the `where()` method. If the retrieved record does not match the conditions specified by the `where()` method, `Option.empty()` will be returned. As an argument of the `where()` method, you can specify a condition, an AND-wise condition set, or an OR-wise condition set. After calling the `where()` method, you can add more conditions or condition sets by using the `and()` method or `or()` method as follows:
+You can also specify arbitrary conditions by using the `where()` method. If the retrieved record does not match the conditions specified by the `where()` method, `Optional.empty()` will be returned. As an argument of the `where()` method, you can specify a condition, an AND-wise condition set, or an OR-wise condition set. After calling the `where()` method, you can add more conditions or condition sets by using the `and()` method or `or()` method as follows:
 
 ```java
 // Create a `Get` operation with condition sets.
@@ -686,7 +689,7 @@ In the `where()` condition method chain, the conditions must be an AND-wise junc
 
 :::
 
-For more details about available conditions and condition sets, see the [`ConditionBuilder`](https://javadoc.io/static/com.scalar-labs/scalardb/3.16.6/com/scalar/db/api/ConditionBuilder.html) and [`ConditionSetBuilder`](https://javadoc.io/static/com.scalar-labs/scalardb/3.16.6/com/scalar/db/api/ConditionSetBuilder.html) pages in the Javadoc.
+For more details about available conditions and condition sets, see the [`ConditionBuilder`](https://javadoc.io/static/com.scalar-labs/scalardb/3.16.9/com/scalar/db/api/ConditionBuilder.html) and [`ConditionSetBuilder`](https://javadoc.io/static/com.scalar-labs/scalardb/3.16.9/com/scalar/db/api/ConditionSetBuilder.html) pages in the Javadoc.
 
 ###### Handle `Result` objects
 
@@ -739,7 +742,7 @@ And if you need to check if a value of a column is null, you can use the `isNull
 boolean isNull = result.isNull("<COLUMN_NAME>");
 ```
 
-For more details, see the [`Result`](https://javadoc.io/static/com.scalar-labs/scalardb/3.16.6/com/scalar/db/api/Result.html) page in the Javadoc.
+For more details, see the [`Result`](https://javadoc.io/static/com.scalar-labs/scalardb/3.16.9/com/scalar/db/api/Result.html) page in the Javadoc.
 
 ###### Execute `Get` by using a secondary index
 
@@ -848,7 +851,7 @@ In the `where()` condition method chain, the conditions must be an AND-wise junc
 
 :::
 
-For more details about available conditions and condition sets, see the [`ConditionBuilder`](https://javadoc.io/static/com.scalar-labs/scalardb/3.16.6/com/scalar/db/api/ConditionBuilder.html) and [`ConditionSetBuilder`](https://javadoc.io/static/com.scalar-labs/scalardb/3.16.6/com/scalar/db/api/ConditionSetBuilder.html) pages in the Javadoc.
+For more details about available conditions and condition sets, see the [`ConditionBuilder`](https://javadoc.io/static/com.scalar-labs/scalardb/3.16.9/com/scalar/db/api/ConditionBuilder.html) and [`ConditionSetBuilder`](https://javadoc.io/static/com.scalar-labs/scalardb/3.16.9/com/scalar/db/api/ConditionSetBuilder.html) pages in the Javadoc.
 
 ###### Execute `Scan` by using a secondary index
 
@@ -935,7 +938,7 @@ You can't enable `scalar.db.cross_partition_scan.ordering` in non-JDBC databases
 
 :::
 
-You can call the `where()` and `ordering()` methods after calling the `all()` method to specify arbitrary conditions and orderings as follows:
+You can call the `where()` and `orderings()` methods after calling the `all()` method to specify arbitrary conditions and orderings as follows:
 
 ```java
 // Create a `Scan` operation with arbitrary conditions and orderings.
@@ -1312,7 +1315,7 @@ Scan scanUsingSpecifiedNamespace =
 
 ##### Operation attributes
 
-The operation attribute is a key-value pair that can be used to store additional information about an operation. You can set operation attributes by using the `attribute()` or `attributes()` method in the operation builder, as shown below:
+An operation attribute is a key-value pair that can be used to store additional information about an operation. You can set operation attributes by using the `attribute()` or `attributes()` method in the operation builder, as shown below:
 
 ```java
 // Set operation attributes in the `Get` operation.
@@ -1576,7 +1579,7 @@ Upsert upsert =
 transactionManager.upsert(upsert);
 ```
 
-For details about the `Insert` operation, see [`Upsert` operation](#upsert-operation).
+For details about the `Upsert` operation, see [`Upsert` operation](#upsert-operation).
 
 #### Execute `Update` operation
 
@@ -1609,7 +1612,7 @@ For details about the `Update` operation, see [`Update` operation](#update-opera
 
 `Delete` is an operation to delete a record specified by a primary key.
 
-You need to create a `Delete` object first, and then you can execute the object by using the `transaction.delete()` method as follows:
+You need to create a `Delete` object first, and then you can execute the object by using the `transactionManager.delete()` method as follows:
 
 ```java
 // Create a `Delete` operation.
@@ -1737,7 +1740,7 @@ public class Sample {
         // retry the transaction if it failed. How to identify a transaction status is delegated to users.
         return;
       } catch (TransactionException e) {
-        // For other exceptions, you can try retrying the transaction.
+        // For other exceptions, you can retry the transaction.
 
         // For `CrudConflictException`, `CommitConflictException`, and `TransactionNotFoundException`,
         // you can basically retry the transaction. However, for the other exceptions, the transaction
@@ -1764,7 +1767,7 @@ public class Sample {
 
 The `begin()` API could throw `TransactionException` or `TransactionNotFoundException`:
 
-- If you catch `TransactionException`, this exception indicates that the transaction has failed to begin due to transient or non-transient faults. You can try retrying the transaction, but you may not be able to begin the transaction due to non-transient faults.
+- If you catch `TransactionException`, this exception indicates that the transaction has failed to begin due to transient or non-transient faults. You can retry the transaction, but you may not be able to begin the transaction due to non-transient faults.
 - If you catch `TransactionNotFoundException`, this exception indicates that the transaction has failed to begin due to transient faults. In this case, you can retry the transaction.
 
 The `join()` API could also throw `TransactionNotFoundException`. You can handle this exception in the same way that you handle the exceptions for the `begin()` API.
@@ -1773,7 +1776,7 @@ The `join()` API could also throw `TransactionNotFoundException`. You can handle
 
 The APIs for CRUD operations (`get()`, `scan()`, `put()`, `delete()`, and `mutate()`) could throw `CrudException` or `CrudConflictException`:
 
-- If you catch `CrudException`, this exception indicates that the transaction CRUD operation has failed due to transient or non-transient faults. You can try retrying the transaction from the beginning, but the transaction may still fail if the cause is non-transient.
+- If you catch `CrudException`, this exception indicates that the transaction CRUD operation has failed due to transient or non-transient faults. You can retry the transaction from the beginning, but the transaction may still fail if the cause is non-transient.
 - If you catch `CrudConflictException`, this exception indicates that the transaction CRUD operation has failed due to transient faults (for example, a conflict error). In this case, you can retry the transaction from the beginning.
 
 ### `UnsatisfiedConditionException`
@@ -1786,7 +1789,7 @@ If you catch `UnsatisfiedConditionException`, this exception indicates that the 
 
 The `commit()` API could throw `CommitException`, `CommitConflictException`, or `UnknownTransactionStatusException`:
 
-- If you catch `CommitException`, this exception indicates that committing the transaction fails due to transient or non-transient faults. You can try retrying the transaction from the beginning, but the transaction may still fail if the cause is non-transient.
+- If you catch `CommitException`, this exception indicates that committing the transaction fails due to transient or non-transient faults. You can retry the transaction from the beginning, but the transaction may still fail if the cause is non-transient.
 - If you catch `CommitConflictException`, this exception indicates that committing the transaction has failed due to transient faults (for example, a conflict error). In this case, you can retry the transaction from the beginning.
 - If you catch `UnknownTransactionStatusException`, this exception indicates that the status of the transaction, whether it was successful or not, is unknown. In this case, you need to check if the transaction is committed successfully and retry the transaction if it has failed.
 

@@ -1,44 +1,45 @@
 ---
 type: Product Version
 title: ScalarDB 3.16
-description: Documentation set for ScalarDB 3.16 (newest patch 3.16.6).
+description: Documentation set for ScalarDB 3.16 (newest patch 3.16.9).
 resource: https://scalardb.scalar-labs.com/docs/3.16/
 tags:
 - scalardb
 - v3.16
 - product-version
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 url_path: '3.16'
-maintenance: supported
+maintenance: unmaintained
 is_latest: false
-concept_count: 204
+concept_count: 201
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-12-02T02:37:41Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/tree/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1
+  resource: https://github.com/scalar-labs/docs-scalardb/tree/07f1d405c35c0f571144367a064e997c61f1bb69
   title: ScalarDB documentation repository
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB 3.16
 
-Supported release.
+**Unmaintained release.** Prefer a supported version for new work; kept here for systems still running it.
 
 | | |
 |---|---|
 | Product | ScalarDB |
 | Documentation version | 3.16 |
-| Newest patch release described | 3.16.6 |
+| Newest patch release described | 3.16.9 |
 | Docs site | https://scalardb.scalar-labs.com/docs/3.16/ |
-| Upstream source | https://github.com/scalar-labs/docs-scalardb @ `4fa644f40396` |
-| Concepts in this version | 204 |
+| Upstream source | https://github.com/scalar-labs/docs-scalardb @ `07f1d405c35c` |
+| Concepts in this version | 201 |
 
 ## By lifecycle phase
 
@@ -56,7 +57,7 @@ Start here when you know which phase of the project you are in.
 - [Release Support Policy](./releases/release-support-policy.md)
 - [ScalarDB 3.16 Release Notes](./releases/release-notes.md)
 
-### 実装 / Implement (91)
+### 実装 / Implement (92)
 
 - [Add ScalarDB to Your Build](./add-scalardb-to-your-build.md)
 - [Configurations for the Underlying Databases of ScalarDB](./database-configurations.md)
@@ -120,6 +121,7 @@ Start here when you know which phase of the project you are in.
 - [ScalarDB Cluster Compatibility Matrix](./scalardb-cluster/compatibility.md)
 - [ScalarDB Cluster Configurations](./scalardb-cluster/scalardb-cluster-configurations.md)
 - [ScalarDB Cluster gRPC API Guide](./scalardb-cluster/scalardb-cluster-grpc-api-guide.md)
+- [ScalarDB Cluster Java API Guide](./scalardb-cluster/api-guide.md)
 - [ScalarDB Cluster SQL gRPC API Guide](./scalardb-cluster/scalardb-cluster-sql-grpc-api-guide.md)
 - [Exception Handling in the ScalarDB Cluster .NET Client SDK](./scalardb-cluster-dotnet-client-sdk/exception-handling.md)
 - [Getting Started with ASP.NET Core and Dependency Injection in the ScalarDB Cluster .NET Client SDK](./scalardb-cluster-dotnet-client-sdk/getting-started-with-aspnet-and-di.md)
@@ -150,7 +152,7 @@ Start here when you know which phase of the project you are in.
 - [ScalarDB SQL Grammar](./scalardb-sql/grammar.md)
 - [ScalarDB SQL Overview](./scalardb-sql/section-home.md)
 
-### 運用 / Operate (104)
+### 運用 / Operate (100)
 
 - [Back Up and Restore Databases Overview](./manage-backup-and-restore.md)
 - [Deploy Overview](./deploy-overview.md)
@@ -159,6 +161,7 @@ Start here when you know which phase of the project you are in.
 - [Manage Overview](./manage-overview.md)
 - [Migrate Overview](./migrate-overview.md)
 - [Monitor Overview](./manage-monitor-overview.md)
+- [Network Requirements](./network-requirements.md)
 - [ScalarDB Core Error Codes](./scalardb-core-status-codes.md)
 - [ScalarDB Data Loader Error Codes](./scalardb-data-loader-status-codes.md)
 - [ScalarDB Schema Loader Error Codes](./scalardb-schema-loader-status-codes.md)
@@ -170,13 +173,11 @@ Start here when you know which phase of the project you are in.
 - [Configure a custom values file for Scalar Admin for Kubernetes](./helm-charts/configure-custom-values-scalar-admin-for-kubernetes.md)
 - [Configure a custom values file for Scalar Envoy](./helm-charts/configure-custom-values-envoy.md)
 - [Configure a custom values file for Scalar Helm Charts](./helm-charts/configure-custom-values-file.md)
-- [Configure a Custom Values File for Scalar Manager](./helm-charts/configure-custom-values-scalar-manager.md)
 - [Configure a custom values file for ScalarDB Analytics server](./helm-charts/configure-custom-values-scalardb-analytics-server.md)
 - [Configure a custom values file for ScalarDB Cluster](./helm-charts/configure-custom-values-scalardb-cluster.md)
 - [Configure a custom values file for ScalarDL Auditor](./helm-charts/configure-custom-values-scalardl-auditor.md)
 - [Configure a custom values file for ScalarDL Ledger](./helm-charts/configure-custom-values-scalardl-ledger.md)
 - [Configure a custom values file for ScalarDL Schema Loader](./helm-charts/configure-custom-values-scalardl-schema-loader.md)
-- [Deploy Scalar Manager](./helm-charts/getting-started-scalar-manager.md)
 - [Deploy Scalar products using Scalar Helm Charts](./helm-charts/how-to-deploy-scalar-products.md)
 - [Getting Started with Helm Charts (Logging using Loki Stack)](./helm-charts/getting-started-logging.md)
 - [Getting Started with Helm Charts (Monitoring using Prometheus Operator)](./helm-charts/getting-started-monitoring.md)
@@ -237,9 +238,6 @@ Start here when you know which phase of the project you are in.
 - [Envoy Alerts](./scalar-kubernetes/alerts/Envoy.md)
 - [Ledger Alerts](./scalar-kubernetes/alerts/Ledger.md)
 - [Scalar Alerts](./scalar-kubernetes/alerts/README.md)
-- [How to Use Scalar Manager](./scalar-manager/how-to-use-scalar-manager.md)
-- [Scalar Manager Metrics Reference](./scalar-manager/metrics-reference.md)
-- [Scalar Manager Overview](./scalar-manager/overview.md)
 - [Deploy a ScalarDB Analytics server](./scalardb-analytics/deploy-scalardb-analytics-server.md)
 - [Deploy ScalarDB Analytics in Public Cloud Environments](./scalardb-analytics/deployment.md)
 - [Deploy ScalarDB Analytics Locally](./scalardb-analytics/deployment-local.md)
@@ -263,7 +261,6 @@ Start here when you know which phase of the project you are in.
 - [releases](./releases/index.md)
 - [scalar-kubernetes](./scalar-kubernetes/index.md)
 - [scalar-licensing](./scalar-licensing/index.md)
-- [scalar-manager](./scalar-manager/index.md)
 - [scalardb-analytics](./scalardb-analytics/index.md)
 - [scalardb-analytics-postgresql](./scalardb-analytics-postgresql/index.md)
 - [scalardb-benchmarks](./scalardb-benchmarks/index.md)
@@ -293,8 +290,9 @@ Start here when you know which phase of the project you are in.
 - [Manage Overview](./manage-overview.md) — In this category, you can follow guides to help you manage ScalarDB.
 - [Migrate Overview](./migrate-overview.md) — For details on importing your tables or migrating your applications and databases to a ScalarDB-based environment, see the following guides.
 - [Model Your Data](./data-modeling.md) — Data modeling (or in other words, designing your database schemas) is the process of conceptualizing and visualizing how data will be stored and used by identifying the patterns used to access data and the types of queries to be performed...
-- [Monitor Overview](./manage-monitor-overview.md) — Scalar Manager is a centralized management and monitoring solution for ScalarDB within Kubernetes cluster environments that allows you to:
+- [Monitor Overview](./manage-monitor-overview.md) — Monitoring is essential for maintaining the health and performance of your ScalarDB deployment. This section provides guidance on monitoring ScalarDB in Kubernetes cluster environments, including checking system availability, collecting...
 - [Multi-Storage Transactions](./multi-storage-transactions.md) — ScalarDB transactions can span multiple storages or databases while maintaining ACID compliance by using a feature called multi-storage transactions.
+- [Network Requirements](./network-requirements.md) — Before you deploy ScalarDB, you typically need to configure firewall rules so that the required network traffic between clients, ScalarDB components, and other Scalar products is allowed. This page lists the connections that you need to...
 - [Quickstart Overview](./quickstart-overview.md) — In this category, you can follow quickstart tutorials for how to get started with running transactions and queries through ScalarDB.
 - [Requirements](./requirements.md) — This page outlines the requirements for using each ScalarDB component, including the programming languages and their versions, supported databases and their versions, and the necessary configurations.
 - [Run Analytical Queries Overview](./develop-run-analytical-queries-overview.md) — In this category, you can learn how to set up and configure ScalarDB Analytics, an analytics component of ScalarDB. After setting it up, you can run analytical queries over ScalarDB-managed databases, which are updated through ScalarDB...
@@ -318,4 +316,4 @@ Start here when you know which phase of the project you are in.
 - [ScalarDB Roadmap](./roadmap.md) — This roadmap provides a look into the proposed future of ScalarDB. The purpose of this roadmap is to provide visibility into what changes may be coming so that you can more closely follow progress, learn about key milestones, and give...
 - [ScalarDB Schema Loader](./schema-loader.md) — ScalarDB has its own data model and schema that maps to the implementation-specific data model and schema. In addition, ScalarDB stores internal metadata, such as transaction IDs, record versions, and transaction statuses, to manage...
 - [ScalarDB Schema Loader Error Codes](./scalardb-schema-loader-status-codes.md) — This page provides a list of error codes in ScalarDB Schema Loader.
-- [Transactions with a Two-Phase Commit Interface](./two-phase-commit-transactions.md) — ScalarDB supports executing transactions with a two-phase commit interface. With the two-phase commit interface, you can execute a transaction that spans multiple processes or applications, like in a microservice architecture.
+- [Transactions with a Two-Phase Commit Interface](./two-phase-commit-transactions.md) — The two-phase commit (2PC) interface is deprecated as of ScalarDB 3.19 and will be removed in a future release.

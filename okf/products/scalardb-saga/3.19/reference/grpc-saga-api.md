@@ -19,7 +19,7 @@ doc_id: reference/grpc-saga-api
 lifecycle_phase: implement
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:31:27Z'
+  at: '2026-12-02T02:37:51Z'
 sources:
 - id: scalardb-saga
   resource: https://github.com/scalar-labs/scalardb-saga/blob/9cca1666694b43d63f515636d79c97623e130a5f/rpc/src/main/proto/saga.proto

@@ -12,7 +12,7 @@ product: scalardl
 version: '3.13'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:43Z'
+  at: '2026-12-02T02:37:46Z'
 ---
 
 # Scalardl Benchmarks

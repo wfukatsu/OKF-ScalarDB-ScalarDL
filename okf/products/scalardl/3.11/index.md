@@ -1,7 +1,7 @@
 ---
 type: Product Version
 title: ScalarDL 3.11
-description: Documentation set for ScalarDL 3.11 (newest patch 3.11.4).
+description: Documentation set for ScalarDL 3.11 (newest patch 3.11.5).
 resource: https://scalardl.scalar-labs.com/docs/3.11/
 tags:
 - scalardl
@@ -12,20 +12,20 @@ status: deprecated
 product: scalardl
 product_title: ScalarDL
 version: '3.11'
-patch_version: 3.11.4
+patch_version: 3.11.5
 url_path: '3.11'
 maintenance: unmaintained
 is_latest: false
 concept_count: 127
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:31:22Z'
+  at: '2026-12-02T02:37:49Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/tree/e6bd82bcb84116982f2d3e64c710ea4dfde52427
+  resource: https://github.com/scalar-labs/docs-scalardl/tree/13285c8a5ff48c89c31ac9142b0fafaf0fb10578
   title: ScalarDL documentation repository
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-10-26T11:41:49Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL 3.11
@@ -36,9 +36,9 @@ sources:
 |---|---|
 | Product | ScalarDL |
 | Documentation version | 3.11 |
-| Newest patch release described | 3.11.4 |
+| Newest patch release described | 3.11.5 |
 | Docs site | https://scalardl.scalar-labs.com/docs/3.11/ |
-| Upstream source | https://github.com/scalar-labs/docs-scalardl @ `e6bd82bcb841` |
+| Upstream source | https://github.com/scalar-labs/docs-scalardl @ `13285c8a5ff4` |
 | Concepts in this version | 127 |
 
 ## By lifecycle phase

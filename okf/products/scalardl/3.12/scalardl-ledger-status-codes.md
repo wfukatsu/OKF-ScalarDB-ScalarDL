@@ -14,7 +14,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.12'
-patch_version: 3.12.3
+patch_version: 3.12.6
 doc_id: scalardl-ledger-status-codes
 lifecycle_phase: operate
 breadcrumb:
@@ -24,13 +24,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:44Z'
+  at: '2026-12-02T02:37:48Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/db1535c35d0f746c5b5d8d9772f54afa0c709a34/versioned_docs/version-3.12/scalardl-ledger-status-codes.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.12/scalardl-ledger-status-codes.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL Ledger Error Codes
@@ -82,7 +82,7 @@ Data or program tampering, or a software bug, may have occurred. Contact your sy
 **Message**
 
 ```markdown
-Validation failed for the contract.
+Validation failed for the Contract.
 ```
 
 **Solution**
@@ -162,7 +162,7 @@ The request signature can't be validated.
 **Solution**
 
 ```markdown
-Verify that the certificate used to sign the request is registered and valid.
+Data or program tampering, or a software bug, may have occurred. Contact your system administrator to check for any signs of malicious activity.
 ```
 
 ### `DL-LEDGER-400002`
@@ -176,7 +176,7 @@ The request signature from Auditor can't be validated.
 **Solution**
 
 ```markdown
-Verify that the certificate used by Auditor is registered and valid.
+Data or program tampering, or a software bug, may have occurred. Contact your system administrator to check for any signs of malicious activity.
 ```
 
 ### `DL-LEDGER-407001`
@@ -184,13 +184,13 @@ Verify that the certificate used by Auditor is registered and valid.
 **Message**
 
 ```markdown
-The specified contract class is not allowed to be executed.
+The specified Contract class is not allowed to be executed.
 ```
 
 **Solution**
 
 ```markdown
-Verify the contract binary name and ensure it is listed in the configuration file specified by scalar.dl.ledger.executable_contracts.
+Verify the Contract binary name and ensure it is listed in the configuration file specified by scalar.dl.ledger.executable_contracts.
 ```
 
 ### `DL-LEDGER-407002`
@@ -246,7 +246,7 @@ The specified asset is not found.
 **Solution**
 
 ```markdown
-Verify the asset ID and namespace are correct and the asset has been created.
+Verify the asset ID is correct and the asset has been created.
 ```
 
 ### `DL-LEDGER-410001`
@@ -254,13 +254,13 @@ Verify the asset ID and namespace are correct and the asset has been created.
 **Message**
 
 ```markdown
-The specified function is not found.
+The specified Function is not found.
 ```
 
 **Solution**
 
 ```markdown
-Register the function first before executing it.
+Verify the Function name is correct and the Function has been bound.
 ```
 
 ### `DL-LEDGER-411001`
@@ -268,13 +268,13 @@ Register the function first before executing it.
 **Message**
 
 ```markdown
-Loading the function failed. Details: %s
+Loading the Function failed. Details: %s
 ```
 
 **Solution**
 
 ```markdown
-Check the error details and verify that the function class is valid and accessible.
+Check the error details in the logs and verify your Function configuration and implementation.
 ```
 
 ### `DL-LEDGER-412001`
@@ -282,13 +282,13 @@ Check the error details and verify that the function class is valid and accessib
 **Message**
 
 ```markdown
-The function is not allowed to access the specified namespace.
+The Function is not allowed to access the specified namespace.
 ```
 
 **Solution**
 
 ```markdown
-Functions cannot access system namespaces or namespaces with reserved prefixes. Disallowed namespaces: system, system_schema, system_auth, system_distributed, system_traces, coordinator. Disallowed namespace prefixes: scalar, auditor. Use a different namespace for your function operations.
+Functions cannot access system namespaces (system, system_schema, system_auth, system_distributed, system_traces, scalar, coordinator). Use a different namespace for your Function operations.
 ```
 
 ### `DL-LEDGER-412002`
@@ -296,7 +296,7 @@ Functions cannot access system namespaces or namespaces with reserved prefixes. 
 **Message**
 
 ```markdown
-The database operation in the function failed. Details: %s
+The database operation in the Function failed. Details: %s
 ```
 
 **Solution**
@@ -421,12 +421,26 @@ Set the group commit configuration property to false as it is not supported.
 
 The following are status codes and messages for the internal error category.
 
+### `DL-LEDGER-414009`
+
+**Message**
+
+```markdown
+The transaction manager '%s' is not supported. The supported transaction managers are: %s.
+```
+
+**Solution**
+
+```markdown
+Set the transaction manager configuration property to one of the supported values.
+```
+
 ### `DL-LEDGER-500001`
 
 **Message**
 
 ```markdown
-Binding the function failed. Details: %s
+Binding the Function failed. Details: %s
 ```
 
 **Solution**
@@ -440,7 +454,7 @@ Check the error details in the logs and verify your database configuration and c
 **Message**
 
 ```markdown
-Unbinding the function failed. Details: %s
+Unbinding the Function failed. Details: %s
 ```
 
 **Solution**
@@ -454,7 +468,7 @@ Check the error details in the logs and verify your database configuration and c
 **Message**
 
 ```markdown
-Getting the function failed. Details: %s
+Getting the Function failed. Details: %s
 ```
 
 **Solution**
@@ -566,7 +580,7 @@ Check the error details in the logs and verify your database configuration and c
 **Message**
 
 ```markdown
-The database operation in the function failed due to a database error. Details: %s
+The database operation in the Function failed due to a database error. Details: %s
 ```
 
 **Solution**
@@ -594,13 +608,13 @@ Check the asset status manually and review the error details in the logs.
 **Message**
 
 ```markdown
-The function type or instance is not supported.
+The Function type or instance is not supported.
 ```
 
 **Solution**
 
 ```markdown
-Check the error details in the logs and verify that the function type is supported.
+Verify the Function type and instance are correct and supported.
 ```
 
 ### `DL-LEDGER-504001`
@@ -692,7 +706,7 @@ Retry the operation.
 **Message**
 
 ```markdown
-The database operation in the function failed due to a conflict. Details: %s
+The database operation in the Function failed due to a conflict. Details: %s
 ```
 
 **Solution**

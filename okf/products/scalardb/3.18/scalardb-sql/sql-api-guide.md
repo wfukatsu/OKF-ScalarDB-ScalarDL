@@ -13,7 +13,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.18'
-patch_version: 3.18.1
+patch_version: 3.18.5
 doc_id: scalardb-sql/sql-api-guide
 lifecycle_phase: implement
 breadcrumb:
@@ -26,13 +26,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:33Z'
+  at: '2026-12-02T02:37:35Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.18/scalardb-sql/sql-api-guide.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.18/scalardb-sql/sql-api-guide.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB SQL API Guide
@@ -41,28 +41,28 @@ This guide describes how to use ScalarDB SQL API.
 
 ## Add ScalarDB SQL API to your project
 
-To add the dependencies on ScalarDB SQL API by using Gradle, use the following, replacing `<VERSION>` with the versions of ScalarDB SQL API and the related library, respectively, that you are using:
+To add the dependencies on ScalarDB SQL API by using Gradle, use the following, replacing `<X.Y.Z>` with the versions of ScalarDB SQL API and the related library, respectively, that you are using:
 
 ```gradle
 dependencies {
-    implementation 'com.scalar-labs:scalardb-sql:<VERSION>'
-    implementation 'com.scalar-labs:scalardb-cluster-java-client-sdk:<VERSION>'
+    implementation 'com.scalar-labs:scalardb-sql:<X.Y.Z>'
+    implementation 'com.scalar-labs:scalardb-cluster-java-client-sdk:<X.Y.Z>'
 }
 ```
 
-To add the dependencies by using Maven, use the following, replacing `...` with the version of ScalarDB SQL API that you are using:
+To add the dependencies by using Maven, use the following, replacing `<X.Y.Z>` with the version of ScalarDB SQL API that you are using:
 
 ```xml
 <dependencies>
     <dependency>
         <groupId>com.scalar-labs</groupId>
         <artifactId>scalardb-sql</artifactId>
-        <version>...</version>
+        <version><X.Y.Z></version>
     </dependency>
     <dependency>
         <groupId>com.scalar-labs</groupId>
         <artifactId>scalardb-cluster-java-client-sdk</artifactId>
-        <version>...</version>
+        <version><X.Y.Z></version>
     </dependency>
 </dependencies>
 ```
@@ -145,7 +145,7 @@ For mutation statements (`INSERT`, `UPSERT`, `UPDATE`, or `DELETE`), the returne
 
 See [Execute transactions](#execute-transactions) for how DML, DDL, and DCL statements interact with transactions.
 
-`Statement` objects can be built by `StatementBuilder` that has factory methods for corresponding SQLs. For more details, see the [`StatementBuilder`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.1/com/scalar/db/sql/statement/builder/StatementBuilder.html) page in the Javadoc and [ScalarDB SQL Grammar](./grammar.md).
+`Statement` objects can be built by `StatementBuilder` that has factory methods for corresponding SQLs. For more details, see the [`StatementBuilder`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.5/com/scalar/db/sql/statement/builder/StatementBuilder.html) page in the Javadoc and [ScalarDB SQL Grammar](./grammar.md).
 
 ### Handle ResultSet objects
 
@@ -176,7 +176,7 @@ If you want to get the metadata of the `ResultSet` object, you can use the `getC
 ColumnDefinitions columnDefinitions = resultSet.getColumnDefinitions();
 ```
 
-For more details, see the [`ColumnDefinition`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.1/com/scalar/db/sql/ColumnDefinition.html) page in the Javadoc.
+For more details, see the [`ColumnDefinition`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.5/com/scalar/db/sql/ColumnDefinition.html) page in the Javadoc.
 
 ### Handle Record objects
 
@@ -242,7 +242,7 @@ boolean isNullGottenByName = record.isNull("<column name>");
 boolean isNullGottenByIndex = record.isNull(<column index>);
 ```
 
-For more details, see the [`Record`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.1/com/scalar/db/sql/Record.html) page of the Javadoc.
+For more details, see the [`Record`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.5/com/scalar/db/sql/Record.html) page of the Javadoc.
 
 ### Prepared Statements
 
@@ -303,7 +303,7 @@ sqlSession.execute(
 
 To wrap a plain SQL string as a `Statement`, for example when constructing a `BatchedStatements`, use `SimpleStatement.of("<SQL>")`.
 
-For more details, see the [`PreparedStatement`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.1/com/scalar/db/sql/PreparedStatement.html), [`BoundStatement`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.1/com/scalar/db/sql/statement/BoundStatement.html), and [`SimpleStatement`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.1/com/scalar/db/sql/statement/SimpleStatement.html) pages of the Javadoc.
+For more details, see the [`PreparedStatement`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.5/com/scalar/db/sql/PreparedStatement.html), [`BoundStatement`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.5/com/scalar/db/sql/statement/BoundStatement.html), and [`SimpleStatement`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.5/com/scalar/db/sql/statement/SimpleStatement.html) pages of the Javadoc.
 
 ### Execute batch statements
 
@@ -333,7 +333,7 @@ List<ResultSet> results =
 
 Batch execution accepts DML, DDL, and DCL statements. Command statements (`BEGIN`, `COMMIT`, `ROLLBACK`, and other transaction-control statements) will be rejected, so use the corresponding `SqlSession` methods instead. See [Execute transactions](#execute-transactions) for how DML, DDL, and DCL statements interact with transactions.
 
-For more details, see the [`BatchedStatements`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.1/com/scalar/db/sql/BatchedStatements.html) and [`SqlStatementExecutable`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.1/com/scalar/db/sql/SqlStatementExecutable.html) pages of the Javadoc.
+For more details, see the [`BatchedStatements`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.5/com/scalar/db/sql/BatchedStatements.html) and [`SqlStatementExecutable`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.5/com/scalar/db/sql/SqlStatementExecutable.html) pages of the Javadoc.
 
 ## Execute transactions
 
@@ -342,7 +342,7 @@ In ScalarDB SQL, DML statements (`SELECT`, `INSERT`, `UPSERT`, `UPDATE`, and `DE
 - If a transaction is active (after `sqlSession.begin()`), both `sqlSession.execute(...)` and `sqlSession.executeBatch(...)` run their DML statements in that transaction.
 - If no transaction is active, each `sqlSession.execute(...)` call runs its DML statement in its own auto-managed transaction, and each `sqlSession.executeBatch(...)` call runs all DML statements in the batch atomically in a single auto-managed transaction.
 
-In addition to `begin()`, `SqlSession` provides other variants, such as `beginReadOnly()` for starting a read-only transaction and overloads that accept transaction attributes. For details, see the [`SqlSession`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.1/com/scalar/db/sql/SqlSession.html) page of the Javadoc.
+In addition to `begin()`, `SqlSession` provides other variants, such as `beginReadOnly()` for starting a read-only transaction and overloads that accept transaction attributes. For details, see the [`SqlSession`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.5/com/scalar/db/sql/SqlSession.html) page of the Javadoc.
 
 To make multiple DML statements from separate `execute(...)` calls atomic, you must begin an explicit transaction before executing them. `executeBatch(...)` provides atomicity across the DML statements in its batch without requiring an explicit transaction.
 
@@ -370,7 +370,7 @@ try {
   // the transaction is committed successfully or not and retry it if it failed. How to identify a
   // transaction status is delegated to users
 } catch (SqlException e) {
-  // For other exceptions, you can try retrying the transaction
+  // For other exceptions, you can retry the transaction
 
   // Rollback the transaction
   sqlSession.rollback();
@@ -386,12 +386,18 @@ In such a case, you need to check if the transaction is committed successfully o
 How to identify a transaction status is delegated to users.
 You may want to create a transaction status table and update it transactionally with other application data so that you can get the status of a transaction from the status table.
 
-If you catch another exception, you can try retrying the transaction.
+If you catch another exception, you can retry the transaction.
 For `TransactionRetryableException`, you can basically retry the transaction.
 However, for the other exceptions, the transaction may still fail if the cause of the exception is nontransient.
 For such a case, you need to limit the number of retries and give up retrying.
 
 ### Two-phase Commit Transaction Mode
+
+:::warning Deprecation notice
+
+The two-phase commit (2PC) interface is deprecated as of ScalarDB 3.19 and will be removed in a future release.
+
+:::
 
 Before reading this, please read [this document](../two-phase-commit-transactions.md) to learn the concept of Two-phase commit transactions.
 
@@ -440,7 +446,7 @@ try {
   // In such a case, you need to check if the transaction is committed successfully or not and
   // retry it if it failed. How to identify a transaction status is delegated to users
 } catch (SqlException e) {
-  // For other exceptions, you can try retrying the transaction
+  // For other exceptions, you can retry the transaction
 
   // Rollback the transaction
   sqlSession.rollback();
@@ -461,7 +467,7 @@ You can get metadata with the `SqlSession.getMetadata()` method as follows:
 Metadata metadata = sqlSession.getMetadata();
 ```
 
-For more details, see the [`Metadata`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.1/com/scalar/db/sql/metadata/Metadata.html) page of the Javadoc.
+For more details, see the [`Metadata`](https://javadoc.io/static/com.scalar-labs/scalardb-sql/3.18.5/com/scalar/db/sql/metadata/Metadata.html) page of the Javadoc.
 
 ## References
 

@@ -11,11 +11,12 @@ tags:
 - edition:community
 - edition:enterprise-standard
 - edition:enterprise-premium
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: consensus-commit
 lifecycle_phase: implement
 breadcrumb:
@@ -26,13 +27,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-12-02T02:37:40Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/consensus-commit.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.16/consensus-commit.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # Consensus Commit Protocol
@@ -180,11 +181,17 @@ The Consensus Commit protocol of ScalarDB requires each underlying database to p
 
 :::warning
 
-Scanning records without specifying a partition key (for example, [`ScanAll`](https://javadoc.io/static/com.scalar-labs/scalardb/3.16.6/com/scalar/db/api/ScanAll.html) or `SELECT * FROM table`) for non-JDBC databases does not always guarantee serializability, even if `SERIALIZABLE` is specified. Therefore, you should do so at your own discretion and consider updating the schemas if possible. For more details, refer to [Cross-partition scan configurations](./configurations.md#cross-partition-scan-configurations).
+Scanning records without specifying a partition key (for example, [`ScanAll`](https://javadoc.io/static/com.scalar-labs/scalardb/3.16.9/com/scalar/db/api/ScanAll.html) or `SELECT * FROM table`) for non-JDBC databases does not always guarantee serializability, even if `SERIALIZABLE` is specified. Therefore, you should do so at your own discretion and consider updating the schemas if possible. For more details, refer to [Cross-partition scan configurations](./configurations.md#cross-partition-scan-configurations).
 
 :::
 
 ## Interfaces
+
+:::warning Deprecation notice
+
+The two-phase commit (2PC) interface is deprecated as of ScalarDB 3.19 and will be removed in a future release.
+
+:::
 
 The Consensus Commit protocol provides two interfaces: [a one-phase commit interface and a two-phase commit interface](./scalardb-cluster/run-transactions-through-scalardb-cluster.md#run-transactions).
 
@@ -250,6 +257,12 @@ You can enable group commit by using the following parameter:
 
 * `scalar.db.consensus_commit.coordinator.group_commit.enabled`
 
+:::warning
+
+A Coordinator table created before you enable group commit does not have the additional column that group commit requires. Adding this column to an existing Coordinator table is available starting from ScalarDB 3.16.6, 3.17.4, 3.18.1, and 3.19.0. In earlier versions, Schema Loader can't add the column, so you must start your application in a clean state to use group commit. After enabling group commit in the properties file, run [Schema Loader](./schema-loader.md#repair-tables) with the `--coordinator` and `--repair-all` options to add the missing column before you start your application with the new configuration. Until you add the column, transactions fail when they write their status to the Coordinator table.
+
+:::
+
 Group commit has several other parameters. For more details, refer to [Performance-related configurations](./configurations.md#performance-related-configurations).
 
 The group commit feature also has some limitations. For details, see [Limitations](#limitations).
@@ -298,13 +311,19 @@ logger.info("The transaction state: {}", manager.getState(transaction.getId()));
 
 ### Using group commit with a two-phase commit interface is prohibited
 
+:::warning Deprecation notice
+
+The two-phase commit (2PC) interface is deprecated as of ScalarDB 3.19 and will be removed in a future release.
+
+:::
+
 The group commit feature manages all ongoing transactions in memory. If this feature is enabled with a two-phase commit interface, the information must be solely maintained by the coordinator service to prevent conflicts caused by participant services' inconsistent writes to the Coordinator table, which may contain different transaction distributions over groups.
 
 This limitation introduces some complexities and inflexibilities related to application development. Therefore, combining the use of the group commit feature with a two-phase commit interface is currently prohibited.
 
 ## See also
 
-You can learn more about the Consesnus Commit protocol by seeing the following presentation and YouTube video, which summarizes, visually, how the protocol works:
+You can learn more about the Consensus Commit protocol by seeing the following presentation and YouTube video, which summarizes, visually, how the protocol works:
 
 - **Speaker Deck presentation:** [ScalarDB: Universal Transaction Manager](https://speakerdeck.com/scalar/scalar-db-universal-transaction-manager)
 - **YouTube (Japanese):** [How ScalarDB runs transactions (a part of DBSJ lecture)](https://www.youtube.com/watch?v=s6Q7QQccDTc)

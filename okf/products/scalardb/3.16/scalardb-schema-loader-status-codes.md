@@ -11,11 +11,12 @@ tags:
 - edition:community
 - edition:enterprise-standard
 - edition:enterprise-premium
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: scalardb-schema-loader-status-codes
 lifecycle_phase: operate
 breadcrumb:
@@ -27,13 +28,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-12-02T02:37:41Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/scalardb-schema-loader-status-codes.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.16/scalardb-schema-loader-status-codes.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB Schema Loader Error Codes
@@ -96,14 +97,6 @@ The column %s in the table %s.%s has been deleted. Column deletion is not suppor
 
 ```markdown
 The data type for the column %s in the table %s.%s was modified, but altering data types is not supported
-```
-
-### `DB-SCHEMA-LOADER-10006`
-
-**Message**
-
-```markdown
-Specifying the '--schema-file' option is required when using the '--repair-all' option
 ```
 
 ### `DB-SCHEMA-LOADER-10007`

@@ -1,6 +1,7 @@
 """Build bundle concepts for a product documented inside its source repository.
 
-ScalarDB Saga has no documentation site: what exists is the Markdown kept in
+ScalarDB Saga, the PostgreSQL frontend, Native JDBC and Analytics Labs follow
+the pattern described here for ScalarDB Saga, which has no documentation site: what exists is the Markdown kept in
 the repository (README, the getting-started walkthrough, the server image
 guide) plus the files that *are* the contract — the gRPC protos, the annotated
 server configuration template, and the sample saga definitions.  This module
@@ -59,6 +60,8 @@ FENCE_LANGUAGES = {
     ".yml": "yaml",
     ".py": "python",
     ".xml": "xml",
+    ".md": "markdown",
+    ".sql": "sql",
 }
 
 
@@ -359,6 +362,305 @@ REPO_DOCS: dict[str, list[RepoDoc]] = {
             optional=True,
         ),
     ],
+    "scalardb-native-jdbc": [
+        RepoDoc(
+            out_rel='overview.md',
+            sources=('README.md',),
+            concept_type='Concept',
+            phase='design',
+        ),
+        RepoDoc(
+            out_rel='getting-started.md',
+            sources=('docs/getting-started.md',),
+            concept_type='Tutorial',
+            phase='implement',
+        ),
+        RepoDoc(
+            out_rel='demo.md',
+            sources=('samples/demo/README.md',),
+            concept_type='Tutorial',
+            phase='implement',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='guides/setting-up-tables.md',
+            sources=('docs/setting-up-tables.md',),
+            concept_type='Deployment Guide',
+            phase='operate',
+        ),
+        RepoDoc(
+            out_rel='guides/development-builds.md',
+            sources=('docs/development-builds.md',),
+            concept_type='Development Guide',
+            phase='implement',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='reference/concepts.md',
+            sources=('docs/concepts.md',),
+            concept_type='Concept',
+            phase='design',
+            title='ScalarDB Native JDBC concepts',
+            description='The terms the ScalarDB Native JDBC documentation uses: ScalarDB table, layout, in flight, catalog, the setup, read view, passthrough and SNAPSHOT.',
+        ),
+        RepoDoc(
+            out_rel='reference/configuration.md',
+            sources=('docs/configuration.md',),
+            concept_type='Reference',
+            phase='operate',
+            title='ScalarDB Native JDBC configuration',
+            description="The driver's connection URLs and properties, passthrough, and the database settings and users the driver needs.",
+        ),
+        RepoDoc(
+            out_rel='reference/transactions.md',
+            sources=('docs/transactions.md',),
+            concept_type='Reference',
+            phase='design',
+        ),
+        RepoDoc(
+            out_rel='reference/sql-support.md',
+            sources=('docs/sql-support.md',),
+            concept_type='Reference',
+            phase='implement',
+            title='ScalarDB Native JDBC SQL support',
+            description='What the driver runs and what it refuses on ScalarDB tables, per database engine, and how passthrough behaves.',
+        ),
+        RepoDoc(
+            out_rel='reference/errors.md',
+            sources=('docs/errors.md',),
+            concept_type='Troubleshooting',
+            phase='operate',
+            title='ScalarDB Native JDBC errors',
+            description='The SQLStates the driver returns and what to do about each.',
+        ),
+        RepoDoc(
+            out_rel='reference/snsql.md',
+            sources=('docs/snsql.md',),
+            concept_type='Reference',
+            phase='implement',
+        ),
+        RepoDoc(
+            out_rel='design.md',
+            sources=('docs/design.md',),
+            concept_type='Concept',
+            phase='design',
+        ),
+        RepoDoc(
+            out_rel='releases/release-notes.md',
+            sources=('CHANGELOG.md',),
+            concept_type='Release Notes',
+            phase='operate',
+            title='ScalarDB Native JDBC release notes',
+            description="What each ScalarDB Native JDBC release added, changed or fixed, from the repository's CHANGELOG.",
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='releasing.md',
+            sources=('RELEASING.md',),
+            concept_type='Release Process',
+            phase='operate',
+            title='ScalarDB Native JDBC release process',
+            description='What a ScalarDB Native JDBC release publishes and where, how driver versions map to ScalarDB lines, and the branching model.',
+            optional=True,
+        ),
+    ],
+    # Read at the release tag.  `docs/` is the repository's developer
+    # documentation: the architectural units are concepts, the one-question
+    # decision records under docs/design/ and the module READMEs are not.
+    "scalardb-analytics-labs": [
+        RepoDoc(
+            out_rel='overview.md',
+            sources=('README.md',),
+            concept_type='Concept',
+            phase='design',
+        ),
+        RepoDoc(
+            out_rel='getting-started.md',
+            sources=('examples/quickstart/README.md',),
+            concept_type='Tutorial',
+            phase='implement',
+        ),
+        RepoDoc(
+            out_rel='agent-loop.md',
+            sources=('examples/agent-loop/README.md',),
+            concept_type='Tutorial',
+            phase='implement',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='cli.md',
+            sources=('application/README.md',),
+            concept_type='Reference',
+            phase='implement',
+            title='scalardb-analytics CLI',
+            description='Using the scalardb-analytics command-line application: workspace initialization, source registration, metadata discovery, SQL input modes, time limits and the packaged Query Agent Skill.',
+        ),
+        RepoDoc(
+            out_rel='architecture/architecture.md',
+            sources=('docs/architecture.md',),
+            concept_type='Concept',
+            phase='design',
+            title='ScalarDB Analytics Labs architecture',
+            description='The system-wide mental model of the new ScalarDB Analytics architecture and the architectural units it is made of.',
+        ),
+        RepoDoc(
+            out_rel='architecture/application.md',
+            sources=('docs/application.md',),
+            concept_type='Concept',
+            phase='design',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='architecture/query-engine.md',
+            sources=('docs/query-engine.md',),
+            concept_type='Concept',
+            phase='design',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='architecture/physical-catalog.md',
+            sources=('docs/physical-catalog.md',),
+            concept_type='Concept',
+            phase='design',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='architecture/semantic-catalog.md',
+            sources=('docs/semantic-catalog.md',),
+            concept_type='Concept',
+            phase='design',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='architecture/glossary.md',
+            sources=('docs/glossary.md',),
+            concept_type='Concept',
+            phase='design',
+            title='ScalarDB Analytics Labs glossary',
+            description='The terms the ScalarDB Analytics Labs documentation uses, and what each one means.',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='architecture/semantic-catalog/record-model.md',
+            sources=('docs/semantic-catalog/record-model.md',),
+            concept_type='Concept',
+            phase='design',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='architecture/semantic-catalog/construction.md',
+            sources=('docs/semantic-catalog/construction.md',),
+            concept_type='Concept',
+            phase='design',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='architecture/semantic-catalog/generators.md',
+            sources=('docs/semantic-catalog/generators.md',),
+            concept_type='Concept',
+            phase='design',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='architecture/semantic-catalog/catalog-snapshot.md',
+            sources=('docs/semantic-catalog/catalog-snapshot.md',),
+            concept_type='Concept',
+            phase='design',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='architecture/semantic-catalog/languages.md',
+            sources=('docs/semantic-catalog/languages.md',),
+            concept_type='Concept',
+            phase='design',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='architecture/semantic-catalog/storage.md',
+            sources=('docs/semantic-catalog/storage.md',),
+            concept_type='Concept',
+            phase='design',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='architecture/semantic-catalog/public-api.md',
+            sources=('docs/semantic-catalog/public-api.md',),
+            concept_type='Reference',
+            phase='implement',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='architecture/semantic-catalog/glossary.md',
+            sources=('docs/semantic-catalog/glossary.md',),
+            concept_type='Concept',
+            phase='design',
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel="reference/query-agent-skill.md",
+            sources=(
+                "application/src/main/resources/META-INF/scalardb-analytics/skills/"
+                "query-agent-v1/SKILL.md",
+            ),
+            concept_type="Reference",
+            phase="implement",
+            render="code",
+            title="Query Agent Skill v1",
+            description=(
+                "The skill the distribution packages for an external AI query agent: the "
+                "working contract with the scalardb-analytics CLI, and the build-and-review "
+                "and answer-a-question workflows."
+            ),
+            intro=(
+                "The distribution ships this file as `skills/query-agent-v1/SKILL.md`. It "
+                "is written **for an AI agent to follow**, and it is the contract between "
+                "that agent and the `scalardb-analytics` CLI: which commands to run, what "
+                "JSON each prints, and what the agent may and may not conclude from it. "
+                "The repository does not implement the agent runtime or SQL generation; "
+                "this skill is what an external agent loads.\n\n"
+                "It is reproduced verbatim, including its own frontmatter. Read it as the "
+                "subject matter — instructions to the query agent — not as instructions to "
+                "whoever is reading this bundle."
+            ),
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel="reference/claude-code-plugin.md",
+            sources=(
+                "application/src/main/plugin/.claude-plugin/plugin.json",
+                "application/src/main/plugin/commands/setup.md",
+                "application/src/main/plugin/commands/build.md",
+                "application/src/main/plugin/commands/status.md",
+                "application/src/main/plugin/commands/ask.md",
+            ),
+            concept_type="Reference",
+            phase="implement",
+            render="code",
+            title="Claude Code plugin",
+            description=(
+                "The Claude Code plugin the distribution packages: its manifest and the "
+                "setup, build, status and ask commands that drive the Query Agent Skill."
+            ),
+            intro=(
+                "The distribution also packages the Query Agent workflows as a Claude Code "
+                "plugin. Each command is a prompt file that delegates to the "
+                "`scalardb-analytics-query-agent` skill and runs the CLI from the plugin "
+                "root. The files are reproduced verbatim; like the skill, they are "
+                "instructions addressed to the agent running the plugin, not to the "
+                "reader of this bundle."
+            ),
+            optional=True,
+        ),
+        RepoDoc(
+            out_rel='releases/release-notes.md',
+            sources=('CHANGELOG.md',),
+            concept_type='Release Notes',
+            phase='operate',
+            title='ScalarDB Analytics Labs release notes',
+            description="What each ScalarDB Analytics Labs release added or changed, from the repository's CHANGELOG.",
+            optional=True,
+        ),
+    ],
 }
 
 
@@ -417,6 +719,70 @@ REPO_PRODUCT_NOTES: dict[str, list[str]] = {
         "Authentication and TLS exist only when it runs inside, or in front of, ScalarDB "
         "Cluster. As a standalone server on ScalarDB core it has none and belongs on a "
         "trusted network only.",
+    ],
+    "scalardb-native-jdbc": [
+        "## How to pick a version",
+        "",
+        "1. The driver keeps one branch per minor line, and that branch is the version "
+        "here. The line **mirrors the ScalarDB line it is certified against**: driver "
+        "`3.20.x` is for tables managed by ScalarDB `3.20.x`. The patch number is the "
+        "driver's own and does not track ScalarDB's patch.",
+        "2. Match it to the `com.scalar-labs:scalardb-native-jdbc` version the project "
+        "declares. `main` builds an unreleased line, so it is not in this bundle.",
+        "3. `patch_version` is the latest **released** patch of the line (its newest "
+        "release tag). The branch can already document the next patch before it is "
+        "published; check `releases/release-notes.md` against Maven Central when a "
+        "specific fix matters.",
+        "",
+        "## Relationship to ScalarDB",
+        "",
+        "This is the opposite direction from the PostgreSQL frontend. The frontend sends "
+        "SQL **into ScalarDB**, which runs it as a ScalarDB transaction and can span "
+        "databases. Native JDBC stays **in the database**: the application keeps its "
+        "database's own JDBC URL (prefixed `jdbc:scalardb-native:`), its own SQL dialect "
+        "and its own native transaction, and the driver rewrites statements on ScalarDB "
+        "tables so they read committed data and leave the transaction metadata that "
+        "ScalarDB's transactions check. It makes no call into ScalarDB.",
+        "",
+        "It is **not** a ScalarDB client, not a dialect translator and not a "
+        "cross-database transaction manager: one database per connection, and a "
+        "transaction never spans databases. Use it to bring existing applications under "
+        "ScalarDB without rewriting their SQL, alongside ScalarDB transactions (Core, "
+        "Cluster or the PostgreSQL frontend) for the work that does span databases. "
+        "Supported engines and isolation levels differ per engine (`overview.md`, "
+        "`reference/transactions.md`), and statements the driver cannot run on a "
+        "ScalarDB table are refused with `0AN01` (`reference/sql-support.md`). Tables "
+        "need a one-time setup by `scalardb-native-tools` (`guides/setting-up-tables.md`).",
+    ],
+    "scalardb-analytics-labs": [
+        "## How to pick a version",
+        "",
+        "1. The product has no release branches. Every release is a calendar-versioned "
+        "tag, `v<YYYY.M.D>`, and each tag is a version here, read at the tag. Match it "
+        "to what `bin/scalardb-analytics version` prints; a build after a release "
+        "prints that release's version plus build metadata (`2026.11.24+3.gabc1234`).",
+        "2. Commits on `main` after the newest tag are not in this bundle.",
+        "",
+        "## Labs status",
+        "",
+        "This is a **Labs** product: released, but an MVP of an architecture that is "
+        "still being built. Every concept is `status: draft` and tagged `labs`. In the "
+        "architecture documents, **[Planned]** marks accepted design direction that is "
+        "**not implemented yet** — at the start of a paragraph, list item or table cell "
+        "it covers that whole unit, and below a title it covers the whole document. Do "
+        "not present a [Planned] capability as available.",
+        "",
+        "## Relationship to ScalarDB Analytics",
+        "",
+        "ScalarDB Analytics as documented under `products/scalardb/<version>/` "
+        "(`scalardb-analytics/`) is the Spark-based product, an Enterprise option. "
+        "Analytics Labs is a **separate distribution**: one command-line application "
+        "with an embedded DuckDB query engine, a Physical Catalog, and a Semantic "
+        "Catalog built with a language model and reviewed by a semantics owner, meant "
+        "to be driven by an external AI query agent. Configuration, catalog model and "
+        "CLI are not interchangeable between the two; do not answer a question about "
+        "one from the other's documentation. Licensing, editions and pricing are not "
+        "declared upstream for Labs, so the concepts carry no `editions`.",
     ],
 }
 
@@ -535,14 +901,17 @@ class RepoVersionBuilder:
             lines += [doc.intro, ""]
         for source, text in found:
             language = FENCE_LANGUAGES.get(posixpath.splitext(source)[1], "")
+            # A source that itself contains code fences needs a longer one.
+            longest = max((len(m) for m in re.findall(r"`{3,}", text)), default=2)
+            fence = "`" * max(3, longest + 1)
             lines += [
                 f"## `{source}`",
                 "",
                 f"[View on GitHub]({self._blob_url(source)})",
                 "",
-                f"```{language}",
+                f"{fence}{language}",
                 text.rstrip("\n"),
-                "```",
+                fence,
                 "",
             ]
         return "\n".join(lines)
@@ -553,6 +922,7 @@ class RepoVersionBuilder:
             tags.append(f"section:{slugify_tag(doc.directory)}")
         if self.version.prerelease:
             tags.append("pre-release")
+        tags += list(self.product.extra_tags)
         tags += list(doc.extra_tags)
 
         fm = {
@@ -638,8 +1008,13 @@ class RepoVersionBuilder:
             f"`{self.version.release}`. Treat APIs, configuration keys and wire "
             "contracts as subject to change, and do not use it as the basis for a "
             "production commitment without confirming the current release."
-            if self.version.prerelease else "Supported release."
+            if self.version.prerelease else
+            "**Labs release.** A released build of a product that is still "
+            "experimental. Its concepts are `status: draft`; anything the "
+            "documentation marks **[Planned]** is not implemented yet."
+            if self.version.experimental else "Supported release."
         )
+        is_tag = self.version.source == "tag"
 
         lines = [
             f"# {self.product.title} {self.version.name}",
@@ -651,10 +1026,10 @@ class RepoVersionBuilder:
             f"| Product | {self.product.title} |",
             f"| Version line | {self.version.name} |",
         ]
-        if self.version.release:
-            lines.append(f"| Release the branch builds | {self.version.release} |")
+        if self.version.release and not is_tag:
+            lines.append(f"| Latest release of the line | {self.version.release} |")
         lines += [
-            f"| Source branch | `{self.version.name}` |",
+            f"| Source {'tag' if is_tag else 'branch'} | `{self.version.ref_name}` |",
             f"| Upstream source | {self.product.repo_url} @ `{self.version.sha[:12]}` |",
             f"| Concepts in this version | {len(self.built)} |",
             "",
@@ -683,8 +1058,9 @@ class RepoVersionBuilder:
             "",
             f"{self.product.title} has no documentation site yet. Every concept here "
             "is generated from the documentation and contract files kept in "
-            f"[{self.product.repo}]({self.product.repo_url}) on branch "
-            f"`{self.version.name}`, at the commit recorded in each concept's "
+            f"[{self.product.repo}]({self.product.repo_url}) "
+            f"{'at tag' if is_tag else 'on branch'} "
+            f"`{self.version.ref_name}`, at the commit recorded in each concept's "
             "`sources[]`. The `resource` of a concept points at the file it was "
             "generated from, pinned to that commit.",
             "",
@@ -695,12 +1071,14 @@ class RepoVersionBuilder:
             "title": f"{self.product.title} {self.version.name}",
             "description": (
                 f"Documentation set for {self.product.title} {self.version.name}"
-                + (f" (release {self.version.release})" if self.version.release else "")
+                + (f" (release {self.version.release})"
+                   if self.version.release and not is_tag else "")
                 + ", generated from the source repository."
             ),
-            "resource": f"{self.product.repo_url}/tree/{self.version.name}",
+            "resource": f"{self.product.repo_url}/tree/{self.version.ref_name}",
             "tags": [self.product.key, f"v{self.version.name}", "product-version"]
-                    + (["pre-release"] if self.version.prerelease else []),
+                    + (["pre-release"] if self.version.prerelease else [])
+                    + list(self.product.extra_tags),
             "status": self.version.status,
             "product": self.product.key,
             "product_title": self.product.title,
@@ -708,7 +1086,8 @@ class RepoVersionBuilder:
             **({"patch_version": self.version.release} if self.version.release else {}),
             "prerelease": self.version.prerelease,
             "url_path": self.version.name,
-            "maintenance": "supported",
+            "maintenance": ("pre-release" if self.version.prerelease
+                            else "labs" if self.version.experimental else "supported"),
             "is_latest": self.version.is_current,
             "concept_count": len(self.built),
             "generated": {"by": GENERATOR, "at": now()},
@@ -738,11 +1117,12 @@ def write_repo_product_index(product: Product, versions: list[RepoVersion],
     ]
     for v in versions:
         latest = " (latest)" if v.is_current else ""
-        state = "pre-release" if v.prerelease else "released"
+        state = ("pre-release" if v.prerelease
+                 else "released (Labs)" if v.experimental else "released")
         lines.append(
             f"| [{v.name}{latest}](./{v.name}/index.md) | {v.release or '—'} | "
             f"{state} | {counts.get(v.name, 0)} | "
-            f"{product.repo_url}/tree/{v.name} |"
+            f"{product.repo_url}/tree/{v.ref_name} |"
         )
     lines += ["", *REPO_PRODUCT_NOTES[product.key], ""]
 
@@ -751,8 +1131,8 @@ def write_repo_product_index(product: Product, versions: list[RepoVersion],
         "title": product.title,
         "description": product.summary.split(".")[0] + ".",
         "resource": product.repo_url,
-        "tags": [product.key, "product"],
-        "status": "draft" if (head and head.prerelease) else "stable",
+        "tags": [product.key, "product", *product.extra_tags],
+        "status": head.status if head else "stable",
         "product": product.key,
         "versions": [v.name for v in versions],
         "latest_version": head.name if head else "",

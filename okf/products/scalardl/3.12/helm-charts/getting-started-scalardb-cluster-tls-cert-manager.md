@@ -13,7 +13,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.12'
-patch_version: 3.12.3
+patch_version: 3.12.6
 doc_id: helm-charts/getting-started-scalardb-cluster-tls-cert-manager
 lifecycle_phase: operate
 editions:
@@ -21,13 +21,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:44Z'
+  at: '2026-12-02T02:37:48Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/db1535c35d0f746c5b5d8d9772f54afa0c709a34/versioned_docs/version-3.12/helm-charts/getting-started-scalardb-cluster-tls-cert-manager.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.12/helm-charts/getting-started-scalardb-cluster-tls-cert-manager.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # Getting Started with Helm Charts (ScalarDB Cluster with TLS by Using cert-manager)
@@ -618,4 +618,3 @@ You can see how to get started with monitoring or logging for Scalar products in
 
 * [Getting Started with Helm Charts (Monitoring using Prometheus Operator)](./getting-started-monitoring.md)
 * [Getting Started with Helm Charts (Logging using Loki Stack)](./getting-started-logging.md)
-* [Getting Started with Helm Charts (Scalar Manager)](./getting-started-scalar-manager.md)

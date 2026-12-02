@@ -11,11 +11,12 @@ tags:
 - edition:community
 - edition:enterprise-standard
 - edition:enterprise-premium
-status: stable
+- unmaintained
+status: deprecated
 product: scalardb
 product_title: ScalarDB
 version: '3.16'
-patch_version: 3.16.6
+patch_version: 3.16.9
 doc_id: data-loader
 lifecycle_phase: implement
 breadcrumb:
@@ -28,13 +29,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:38Z'
+  at: '2026-12-02T02:37:40Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.16/data-loader.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.16/data-loader.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB Data Loader
@@ -64,10 +65,10 @@ Before using Data Loader, make sure you have the following:
 ## Set up Data Loader
 
 1. Download the latest Data Loader release from the [ScalarDB Releases](https://github.com/scalar-labs/scalardb/releases) page.
-2. Verify the installation by running the following command, replacing `<VERSION>` with the version number:
+2. Verify the installation by running the following command, replacing `<X.Y.Z>` with the version number:
 
 ```console
-java -jar scalardb-data-loader-<VERSION>.jar --help
+java -jar scalardb-data-loader-<X.Y.Z>.jar --help
 ```
 
 If successful, you'll see the list of available commands and options.
@@ -89,7 +90,7 @@ Data Loader supports three file formats: JSON, JSONL (JSON Lines), and CSV. The 
 To import a JSON file into your table, run the following command, replacing the contents of the angle brackets as described:
 
 ```console
-java -jar scalardb-data-loader-<VERSION>.jar import \
+java -jar scalardb-data-loader-<X.Y.Z>.jar import \
   --config scalardb.properties \
   --namespace <NAMESPACE_NAME> \
   --table <TABLE_NAME> \
@@ -122,7 +123,7 @@ This command imports the JSON file into the specified table using default settin
 To import a JSONL file into your table, run the following command, replacing the contents of the angle brackets as described:
 
 ```console
-java -jar scalardb-data-loader-<VERSION>.jar import \
+java -jar scalardb-data-loader-<X.Y.Z>.jar import \
   --config scalardb.properties \
   --namespace <NAMESPACE_NAME> \
   --table <TABLE_NAME> \
@@ -146,7 +147,7 @@ This command imports the JSONL file into the specified table using default setti
 To import a CSV file into your table, run the following command, replacing the contents of the angle brackets as described:
 
 ```console
-java -jar scalardb-data-loader-<VERSION>.jar import \
+java -jar scalardb-data-loader-<X.Y.Z>.jar import \
   --config scalardb.properties \
   --namespace <NAMESPACE_NAME> \
   --table <TABLE_NAME> \
@@ -179,7 +180,7 @@ This section describes common import scenarios.
 To update existing records instead of inserting new ones, run the following command, replacing the contents of the angle brackets as described:
 
 ```console
-java -jar scalardb-data-loader-<VERSION>.jar import \
+java -jar scalardb-data-loader-<X.Y.Z>.jar import \
   --config scalardb.properties \
   --namespace <NAMESPACE_NAME> \
   --table <TABLE_NAME> \
@@ -194,7 +195,7 @@ If your source file fields don't match your table column names, you can use a co
 To import with custom field mapping using a control file, run the following command, replacing the contents of the angle brackets as described:
 
 ```console
-java -jar scalardb-data-loader-<VERSION>.jar import \
+java -jar scalardb-data-loader-<X.Y.Z>.jar import \
   --config scalardb.properties \
   --file <FILE>.json \
   --control-file <CONTROL_FILE>.json
@@ -205,7 +206,7 @@ java -jar scalardb-data-loader-<VERSION>.jar import \
 To import CSV data with a custom delimiter, run the following command, replacing the contents of the angle brackets as described
 
 ```console
-java -jar scalardb-data-loader-<VERSION>.jar import \
+java -jar scalardb-data-loader-<X.Y.Z>.jar import \
   --config scalardb.properties \
   --namespace <NAMESPACE_NAME> \
   --table <TABLE_NAME> \
@@ -511,7 +512,7 @@ Data Loader supports three export formats: JSON, JSONL (JSON Lines), and CSV. Th
 To export a table to JSON format, run the following command, replacing the contents of the angle brackets as described:
 
 ```console
-java -jar scalardb-data-loader-<VERSION>.jar export \
+java -jar scalardb-data-loader-<X.Y.Z>.jar export \
   --config scalardb.properties \
   --namespace <NAMESPACE_NAME> \
   --table <TABLE_NAME> \
@@ -544,7 +545,7 @@ This command exports all data from the specified table to a JSON file in the cur
 To export a table to JSONL (JSON Lines) format, run the following command, replacing the contents of the angle brackets as described:
 
 ```console
-java -jar scalardb-data-loader-<VERSION>.jar export \
+java -jar scalardb-data-loader-<X.Y.Z>.jar export \
   --config scalardb.properties \
   --namespace <NAMESPACE_NAME> \
   --table <TABLE_NAME> \
@@ -567,7 +568,7 @@ This command exports all data from the specified table to a JSONL file in the cu
 To export a table to CSV format, run the following command, replacing the contents of the angle brackets as described:
 
 ```console
-java -jar scalardb-data-loader-<VERSION>.jar export \
+java -jar scalardb-data-loader-<X.Y.Z>.jar export \
   --config scalardb.properties \
   --namespace <NAMESPACE_NAME> \
   --table <TABLE_NAME> \
@@ -599,7 +600,7 @@ The following are some common data-exporting scenarios.
 To export data to a specific file and format, run the following command, replacing the contents of the angle brackets as described:
 
 ```console
-java -jar scalardb-data-loader-<VERSION>.jar export \
+java -jar scalardb-data-loader-<X.Y.Z>.jar export \
   --config scalardb.properties \
   --namespace <NAMESPACE_NAME> \
   --table <TABLE_NAME> \
@@ -612,7 +613,7 @@ java -jar scalardb-data-loader-<VERSION>.jar export \
 To export specific columns only, run the following command, replacing the contents of the angle brackets as described:
 
 ```console
-java -jar scalardb-data-loader-<VERSION>.jar export \
+java -jar scalardb-data-loader-<X.Y.Z>.jar export \
   --config scalardb.properties \
   --namespace <NAMESPACE_NAME> \
   --table <TABLE_NAME> \
@@ -624,7 +625,7 @@ java -jar scalardb-data-loader-<VERSION>.jar export \
 To export data for a specific partition key, run the following command, replacing the contents of the angle brackets as described:
 
 ```console
-java -jar scalardb-data-loader-<VERSION>.jar export \
+java -jar scalardb-data-loader-<X.Y.Z>.jar export \
   --config scalardb.properties \
   --namespace <NAMESPACE_NAME> \
   --table <TABLE_NAME> \
@@ -636,7 +637,7 @@ java -jar scalardb-data-loader-<VERSION>.jar export \
 To export with a row limit, run the following command, replacing the contents of the angle brackets as described:
 
 ```console
-java -jar scalardb-data-loader-<VERSION>.jar export \
+java -jar scalardb-data-loader-<X.Y.Z>.jar export \
   --config scalardb.properties \
   --namespace <NAMESPACE_NAME> \
   --table <TABLE_NAME> \

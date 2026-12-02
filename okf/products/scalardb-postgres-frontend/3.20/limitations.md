@@ -2,7 +2,7 @@
 type: Reference
 title: ScalarDB PostgreSQL Frontend limitations
 description: What the PostgreSQL frontend cannot do, what it accepts but only partly honors, and the results that can differ from PostgreSQL without an error.
-resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8/LIMITATIONS.md
+resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/LIMITATIONS.md
 tags:
 - scalardb-postgres-frontend
 - v3.20
@@ -11,19 +11,19 @@ status: stable
 product: scalardb-postgres-frontend
 product_title: ScalarDB PostgreSQL Frontend
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 prerelease: false
 doc_id: limitations
 lifecycle_phase: design
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:44Z'
+  at: '2026-12-02T02:37:51Z'
 sources:
 - id: scalardb-postgres-frontend
-  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8/LIMITATIONS.md
+  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/LIMITATIONS.md
   title: ScalarDB PostgreSQL Frontend source repository — LIMITATIONS.md
   author: process:scalar-labs/scalardb-postgres-frontend
-  last_modified: '2026-11-20T09:17:04Z'
+  last_modified: '2026-11-25T20:08:46Z'
 ---
 
 # Limitations to know
@@ -50,7 +50,7 @@ at the end of this section.
   lifetime (`scalar.db.cluster.auth.auth_token_expiration_time_minutes`, a day by default) after `ALTER
   USER ... PASSWORD` or after the user is dropped and re-created, as long as it logged in through this
   frontend process before: shorten that setting on the nodes, or restart the frontend after such a
-  change ([details](https://github.com/scalar-labs/scalardb-postgres-frontend/blob/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8/difftest/cluster-auth/cluster-issue-stale-passwords.md)).
+  change ([details](https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/difftest/cluster-auth/cluster-issue-stale-passwords.md)).
 - **Users, roles and privileges are Cluster's.** With authentication on, `CREATE USER`/`ROLE`,
   `ALTER USER`/`ROLE`, `DROP USER`/`ROLE`, `GRANT` and `REVOKE` act on Cluster's users through
   `AuthAdmin`; with `auth=none` they fail with `0A000`. Privileges mean what they mean in ScalarDB
@@ -252,6 +252,19 @@ at the end of this section.
   pushed-down conditions are compared there.
 - **Cursors (`DECLARE`, `FETCH`, `WHERE CURRENT OF`), `COPY` and views are not supported** and
   fail with a clear error.
+- **`MERGE` runs PostgreSQL 17's forms**: `WHEN MATCHED`, `WHEN NOT MATCHED [BY TARGET]` and `WHEN
+  NOT MATCHED BY SOURCE`, each with `AND` conditions, and `RETURNING` with `merge_action()`. When `ON`
+  gives the target's whole primary key and no clause is `BY SOURCE`, each source row reads one target
+  row; otherwise the statement scans the target (with `BY SOURCE`, the whole target, as it must).
+  Each row a `NOT MATCHED` clause inserts costs a read of its key, so that an existing key is `23505`
+  as in PostgreSQL. A source other than a table or a subquery (a parenthesized join, a function)
+  needs an alias, which PostgreSQL does not require (`0A000`). Rows are written in the order the join
+  returns them: an `UPDATE SET` of a key onto one that a later row of the statement deletes or moves
+  away fails with `23505`, where PostgreSQL can succeed. A subquery in `RETURNING` that reads the
+  target table, directly or through a `WITH` query, is refused (`0A000`): it would see the
+  statement's own writes, where PostgreSQL's sees the table as it was. So is `merge_action()` inside
+  a subquery of `RETURNING` (directly in `RETURNING` it works). A concurrent writer is found out at commit
+  (`40001`), where PostgreSQL's `READ COMMITTED` would wait for it and re-check the row.
 - **`time` 24:00:00 cannot be stored** in a column (`0A000`): ScalarDB's TIME ends at 23:59:59.999999.
   As a value (`'24:00'::time`, or input that rounds to it) it works as in PostgreSQL.
 - **A column merged by a RIGHT or FULL JOIN USING** can be read through `SELECT *`, qualified

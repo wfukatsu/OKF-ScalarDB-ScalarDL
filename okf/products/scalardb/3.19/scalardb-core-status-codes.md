@@ -15,7 +15,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.19'
-patch_version: 3.19.1
+patch_version: 3.19.4
 doc_id: scalardb-core-status-codes
 lifecycle_phase: operate
 breadcrumb:
@@ -27,13 +27,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:32:46Z'
+  at: '2026-12-02T02:37:31Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/e492bf010d9ca2699301d485735f6b13d0dec7fa/versioned_docs/version-3.19/scalardb-core-status-codes.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.19/scalardb-core-status-codes.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-10-30T13:58:08Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB Core Error Codes
@@ -1821,6 +1821,30 @@ Branches are not supported by this coordinator-only global transaction manager b
 Some scanners were not closed. All scanners must be closed before ending the branch. Transaction ID: %s
 ```
 
+### `DB-CORE-10302`
+
+**Message**
+
+```markdown
+The RDB engine is not supported with the AWS Advanced JDBC Wrapper. Only Aurora PostgreSQL and Aurora MySQL are supported. JDBC connection URL: %s
+```
+
+### `DB-CORE-10303`
+
+**Message**
+
+```markdown
+The HikariCP exceptionOverrideClassName setting is not supported. ScalarDB determines whether a failed commit left the transaction in an unknown state by checking whether the connection survived, which relies on HikariCP discarding a connection that reports a connection exception. An override that keeps such a connection alive would make an unknown outcome be reported as a definite failure, which the caller is told is safe to retry. Configured class: %s
+```
+
+### `DB-CORE-10304`
+
+**Message**
+
+```markdown
+The condition is not properly specified. Table: %s; Expressions: %s
+```
+
 ## `DB-CORE-2xxxx` status codes
 
 The following are status codes and messages for the concurrency error category.
@@ -2071,6 +2095,14 @@ Resolving an uncommitted record exceeded the retry limit during recovery. Transa
 
 ```markdown
 A transaction associated with the specified transaction ID is not found. The transaction might have expired
+```
+
+### `DB-CORE-20032`
+
+**Message**
+
+```markdown
+A conflict occurred when recovering records. Details: %s
 ```
 
 ## `DB-CORE-3xxxx` status codes
@@ -2581,6 +2613,14 @@ Finishing the transaction failed. Transaction ID: %s; Details: %s
 Recovering the record failed. Table: %s; Partition Key: %s; Clustering Key: %s; Details: %s
 ```
 
+### `DB-CORE-30070`
+
+**Message**
+
+```markdown
+The mutation may have been applied because the AWS SDK retried the request, so its outcome is unknown. Details: %s
+```
+
 ## `DB-CORE-4xxxx` status codes
 
 The following are status codes and messages for the unknown transaction status error category.
@@ -2623,4 +2663,11 @@ Aborting state failed with NoMutationException, but the coordinator status does 
 
 ```markdown
 One-phase committing records failed. Details: %s
+```
+### `DB-CORE-40006`
+
+**Message**
+
+```markdown
+The committing state in the coordinator conflicted after the write was retried. An earlier attempt may have been applied, so the transaction may have been committed. Details: %s
 ```

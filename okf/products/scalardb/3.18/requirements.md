@@ -15,7 +15,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.18'
-patch_version: 3.18.1
+patch_version: 3.18.5
 doc_id: requirements
 lifecycle_phase: design
 breadcrumb:
@@ -26,13 +26,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:33Z'
+  at: '2026-12-02T02:37:35Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.18/requirements.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.18/requirements.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # Requirements
@@ -117,12 +117,12 @@ Only Linux, UNIX, and Windows versions of Db2 are supported. The z/OS version is
 
 **SQL Server**
 
-|      Version      | SQL Server 2022 | SQL Server 2019 | SQL Server 2017 |
-| :---------------- | :-------------- | :-------------- | :-------------- |
-| **ScalarDB 3.18** | ✅               | ✅               | ✅               |
-| **ScalarDB 3.17** | ✅               | ✅               | ✅               |
-| **ScalarDB 3.16** | ✅               | ✅               | ✅               |
-| **ScalarDB 3.15** | ✅               | ✅               | ✅               |
+|      Version      | SQL Server 2025 | SQL Server 2022 | SQL Server 2019 | SQL Server 2017 |
+| :---------------- | :-------------- | :-------------- | :-------------- | :-------------- |
+| **ScalarDB 3.18** | ✅               | ✅               | ✅               | ❌               |
+| **ScalarDB 3.17** | ✅               | ✅               | ✅               | ❌               |
+| **ScalarDB 3.16** | ✅               | ✅               | ✅               | ❌               |
+| **ScalarDB 3.15** | ❌               | ✅               | ✅               | ✅               |
 
 **SQLite**
 
@@ -188,12 +188,12 @@ ScalarDB works only for [Spanner database with the PostgreSQL dialect](https://d
 
 **YugabyteDB**
 
-|      Version      | YugabyteDB 2 |
-| :---------------- | :----------- |
-| **ScalarDB 3.18** | ✅            |
-| **ScalarDB 3.17** | ✅            |
-| **ScalarDB 3.16** | ✅            |
-| **ScalarDB 3.15** | ✅            |
+|      Version      | YugabyteDB 2025.2 |
+| :---------------- | :---------------- |
+| **ScalarDB 3.18** | ✅                 |
+| **ScalarDB 3.17** | ✅                 |
+| **ScalarDB 3.16** | ✅                 |
+| **ScalarDB 3.15** | ✅                 |
 
 #### NoSQL databases
 
@@ -261,7 +261,7 @@ Object Storage support is currently in Private Preview. For more details, please
 
 :::note
 
-For details on how to configure each database, see [Configurations for the Underlying Databases of ScalarDB](./database-configurations.md).
+For details on how to configure each database, see [Configure Databases for ScalarDB](./database-configurations.md).
 
 :::
 
@@ -435,6 +435,12 @@ If you're using PostgreSQL, the following database privilege must be granted.
 **SQL Server**
 
 If you're using SQL Server, the following database permissions must be granted.
+
+**SQL Server 2025**
+
+- `CREATE SCHEMA`
+- `CREATE TABLE`
+- `CREATE VIEW`
 
 **SQL Server 2022**
 
@@ -653,20 +659,9 @@ Since ScalarDB Cluster uses gRPC, you can also create your own client in your pr
 
 Since ScalarDB Cluster uses Core to interact with databases, the requirements for databases are the same as those for Core. For more information, see [Databases](#databases).
 
-### Required ports
+### Network
 
-ScalarDB Cluster requires the following ports to be accessible. These default port numbers can be configured via the corresponding properties as needed:
-
-- 60053 (Administrative API / Transaction API / SQL API / administrator service; configurable via `scalar.db.cluster.node.port`)
-- 60054 (internal gRPC communication between cluster nodes; configurable via `scalar.db.cluster.internal.node.port`. This port only needs to be reachable between cluster nodes and should typically be restricted from client and public networks.)
-- 8080 (GraphQL; configurable via `scalar.db.graphql.port`)
-- 9080 (metrics; configurable via `scalar.db.cluster.node.prometheus_exporter_port`)
-
-:::note
-
-If you configure `scalar.db.cluster.node.admin.port` to run the administrator service (`pause`, `unpause`, and `checkPaused`) on a dedicated port, that dedicated port will also need to be accessible. In this case, only the administrator service runs on that port instead of the port specified by `scalar.db.cluster.node.port`; the port specified by `scalar.db.cluster.node.port` must still remain accessible for the other gRPC APIs, including the Administrative API, Transaction API, and SQL API.
-
-:::
+ScalarDB Cluster requires certain ports to be accessible. For a list of the connections and ports to allow, see the [Network Requirements for ScalarDB Cluster](./network-requirements.md#scalardb-clusterrelated-connections).
 
 ### Kubernetes
 
@@ -854,13 +849,9 @@ For databases **not** managed under ScalarDB Core and Cluster, make sure you reg
 
 Since ScalarDB Analytics server uses ScalarDB Core to manage catalog information, you need to configure a database user for ScalarDB Analytics server according to the [Database permission requirements](#database-permission-requirements) documentation for ScalarDB Core.
 
-### Required ports
+### Network
 
-ScalarDB Analytics requires the following ports to be accessible. These default port numbers can be configured as needed:
-
-- 11051 (catalog service)
-- 11052 (metering service)
-- The port number that Apache Spark uses depends on how you deploy the Spark cluster. For details on which ports you need to make accessible, please refer to your Spark service provider's documentation.
+ScalarDB Analytics requires certain ports to be accessible. For a list of the connections and ports to allow, see the [Network Requirements for ScalarDB Analytics](./network-requirements.md#scalardb-analyticsrelated-connections).
 
 ### Kubernetes
 

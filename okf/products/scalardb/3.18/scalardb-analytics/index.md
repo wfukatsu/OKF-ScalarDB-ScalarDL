@@ -12,7 +12,7 @@ product: scalardb
 version: '3.18'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:33Z'
+  at: '2026-12-02T02:37:35Z'
 ---
 
 # Scalardb Analytics
@@ -32,3 +32,4 @@ ScalarDB 3.18 documentation under `scalardb-analytics/`.
 - [ScalarDB Analytics CLI Command Reference](./reference-cli-command.md) — The ScalarDB Analytics CLI uses a hierarchical command structure:
 - [ScalarDB Analytics Configurations](./configurations.md) — This page provides a comprehensive reference for configuring all components of ScalarDB Analytics.
 - [ScalarDB Analytics Design and Implementation](./design.md) — ScalarDB Analytics is the analytical component of ScalarDB. Similar to ScalarDB, it unifies diverse data sources—ranging from RDBMSs like PostgreSQL and MySQL to NoSQL databases like Cassandra and DynamoDB—into a single logical database....
+- [Set Up Usage Metering in ScalarDB Analytics](./set-up-metering.md) — The ScalarDB Analytics server measures how much compute your analytical workloads consume and persists this usage data so that it can be used for licensing and billing. This guide explains what ScalarDB Analytics meters and shows you how...

@@ -14,7 +14,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.12'
-patch_version: 3.12.3
+patch_version: 3.12.6
 doc_id: getting-started-hashstore
 lifecycle_phase: implement
 breadcrumb:
@@ -24,18 +24,18 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:44Z'
+  at: '2026-12-02T02:37:48Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/db1535c35d0f746c5b5d8d9772f54afa0c709a34/versioned_docs/version-3.12/getting-started-hashstore.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.12/getting-started-hashstore.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # Get Started with ScalarDL HashStore
 
-ScalarDL HashStore is a high-level abstraction on top of a low-level ledger abstraction. It is specially designed for digital evidence preservation and offers two functionalities: object authenticity management and collection authenticity management. By using HashStore, you can manage hash values of objects and a collection of objects in an immutable manner without writing a [contract](./design.md#contract), enabling you to develop authenticity management applications quickly and easily.
+ScalarDL HashStore is a high-level abstraction on top of a low-level ledger abstraction. It is specially designed for digital evidence preservation and offers two functionalities: object authenticity management and collection authenticity management. By using HashStore, you can manage hash values of objects and a collection of objects in an immutable manner without writing a [Contract](./design.md#contracts), enabling you to develop authenticity management applications quickly and easily.
 
 This getting started tutorial explains how to configure ScalarDL HashStore on your preferred database and manage objects and collections in a tamper-evident manner.
 
@@ -56,7 +56,7 @@ For how HashStore achieves these functionalities, see the examples in [Manage ob
 
 :::warning
 
-Since ScalarDL is built with JDK 8, contracts must be a JDK 8–compatible binary. If you use a version other than JDK 8, you must configure your build tool to build the JDK 8–compatible binary. There are several ways to specify binary compatibility, including using the `--release 8` option for javac or setting Gradle or Maven configurations to use the JDK 8 toolchain. The following shows the configuration for Gradle:
+Since ScalarDL is built with JDK 8, Contracts must be a JDK 8–compatible binary. If you use a version other than JDK 8, you must configure your build tool to build the JDK 8–compatible binary. There are several ways to specify binary compatibility, including using the `--release 8` option for javac or setting Gradle or Maven configurations to use the JDK 8 toolchain. The following shows the configuration for Gradle:
 
 ```gradle
 java {
@@ -768,7 +768,7 @@ Next, you can bootstrap HashStore by running the following command:
 hashstore/bin/scalardl-hashstore bootstrap --properties client.properties
 ```
 
-The bootstrap command internally registers identity information (a certificate or secret) and predefined contracts necessary to use HashStore.
+The bootstrap command internally registers identity information (a certificate or secret) and predefined Contracts necessary to use HashStore.
 
 ## Manage object authenticity
 

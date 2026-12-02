@@ -14,7 +14,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.13'
-patch_version: 3.13.0
+patch_version: 3.13.3
 doc_id: releases/release-notes
 lifecycle_phase: design
 breadcrumb:
@@ -24,18 +24,104 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:43Z'
+  at: '2026-12-02T02:37:46Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/db1535c35d0f746c5b5d8d9772f54afa0c709a34/versioned_docs/version-3.13/releases/release-notes.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.13/releases/release-notes.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL 3.13 Release Notes
 
 This page includes a list of release notes for ScalarDL 3.13.
+
+## v3.13.3
+
+**Release date:** November 25, 2026
+
+### Summary
+
+This release includes several bug fixes and vulnerability fixes.
+
+### Community and Enterprise editions
+
+#### Bug fixes
+
+- Upgraded ScalarDB to 3.17.8 to include its bug fixes. ([#793](https://github.com/scalar-labs/scalardl/pull/793))
+- Updated the Java version in the container images to the OpenJDK release that fixes [CVE-2026-114938](https://github.com/advisories/GHSA-6g7j-4xh3-xq2q "CVE-2026-114938") (commonly known as Java4Shell). ([#787](https://github.com/scalar-labs/scalardl/pull/787))
+
+## v3.13.2
+
+**Release date:** November 12, 2026
+
+### Summary
+
+This release includes several improvements, bug fixes, and vulnerability fixes. For detailed changes, see the following.
+
+### Community and Enterprise editions
+
+#### Bug fixes
+
+- Fixed an issue where the Ledger did not recover the asset records left in an uncommitted state by a conflicted transaction. ([#694](https://github.com/scalar-labs/scalardl/pull/694))
+- Fixed [CVE-2025-59250](https://github.com/advisories/GHSA-m494-w24q-6f7w "CVE-2025-59250"), [CVE-2026-68497](https://github.com/advisories/GHSA-q4xh-88c3-wmh7 "CVE-2026-68497"), [CVE-2026-78667](https://github.com/advisories/GHSA-f4xw-m386-m277 "CVE-2026-78667"), CVE-2026-78669, [CVE-2026-89407](https://github.com/advisories/GHSA-p6pp-m3f8-5c89 "CVE-2026-89407"), [CVE-2026-89425](https://github.com/advisories/GHSA-7hhh-6rmp-j9qf "CVE-2026-89425"), [CVE-2026-91776](https://github.com/advisories/GHSA-wv8q-qhhj-9h54 "CVE-2026-91776"), [CVE-2026-91777](https://github.com/advisories/GHSA-cxp5-3px4-pw24 "CVE-2026-91777"), [CVE-2026-97031](https://github.com/advisories/GHSA-hq7w-2xrq-wp2j "CVE-2026-97031"), [CVE-2026-102554](https://github.com/advisories/GHSA-xxph-c9ww-hj94 "CVE-2026-102554"), [CVE-2026-111943](https://github.com/advisories/GHIS-6cqv-mx9q-x2j9 "CVE-2026-111943"), and [CVE-2026-116587](https://github.com/advisories/GHSA-mgcc-cww5-fp2q "CVE-2026-116587"). ([#728](https://github.com/scalar-labs/scalardl/pull/728))
+- Updated the Java version in the container images to the OpenJDK release that fixes [CVE-2026-91403](https://github.com/advisories/GHSA-9h75-rf66-wh3r "CVE-2026-91403") and [CVE-2026-114820](https://github.com/advisories/GHSA-255q-pwv4-fjj7 "CVE-2026-114820") (eMudhra CA compromise). ([#730](https://github.com/scalar-labs/scalardl/pull/730))
+- Upgraded Bouncy Castle to 1.86 and switched to the `bcprov-jdk18on` and `bcpkix-jdk18on` artifacts, because the `jdk15on` artifacts are no longer maintained. This fixes [CVE-2023-33201](https://github.com/advisories/GHSA-hr8g-6v94-x4m9 "CVE-2023-33201"), [CVE-2023-33202](https://github.com/advisories/GHSA-wjxj-5m7g-mg7q "CVE-2023-33202"), [CVE-2024-29857](https://github.com/advisories/GHSA-8xfc-gm6g-vgpv "CVE-2024-29857"), [CVE-2024-30171](https://github.com/advisories/GHSA-v435-xc8x-wvr9 "CVE-2024-30171"), [CVE-2024-34447](https://github.com/advisories/GHSA-4h8f-2wvx-gg5w "CVE-2024-34447"), [CVE-2025-8916](https://github.com/advisories/GHSA-4cx2-fc23-5wg6 "CVE-2025-8916"), [CVE-2025-14813](https://github.com/advisories/GHSA-574f-3g2m-x479 "CVE-2025-14813"), [CVE-2026-0636](https://github.com/advisories/GHSA-c3fc-8qff-9hwx "CVE-2026-0636"), [CVE-2026-5588](https://github.com/advisories/GHSA-wg6q-6289-32hp "CVE-2026-5588"), [CVE-2026-5598](https://github.com/advisories/GHSA-p93r-85wp-75v3 "CVE-2026-5598"), [CVE-2026-8763](https://github.com/advisories/GHSA-9pwp-9qqc-pr26 "CVE-2026-8763"), and [CVE-2026-13506](https://github.com/advisories/GHSA-qp49-qgx5-5m26 "CVE-2026-13506"). ([#741](https://github.com/scalar-labs/scalardl/pull/741))
+- Upgraded ScalarDB to 3.17.7, which applies the fixed versions of Netty and Micrometer to ScalarDL. This fixes [CVE-2026-40983](https://github.com/advisories/GHSA-w737-wx49-qj23 "CVE-2026-40983"), [CVE-2026-40984](https://github.com/advisories/GHSA-g3pr-3p32-fp23 "CVE-2026-40984"), and [CVE-2026-75595](https://github.com/advisories/GHSA-c4c3-7fpv-j4q5 "CVE-2026-75595"). ([#757](https://github.com/scalar-labs/scalardl/pull/757))
+
+### Enterprise edition
+
+#### Improvements
+
+- Added a startup check to Auditor that verifies the connection to Ledger. If Ledger is not reachable within `scalar.dl.auditor.ledger.startup_check_timeout_secs` (240 seconds by default), Auditor fails to start. Set the property to `0` to disable the check.
+
+## v3.13.1
+
+**Release date:** September 8, 2026
+
+### Summary
+
+This release includes several improvements, bug fixes, and vulnerability fixes. For detailed changes, see the following.
+
+:::warning Backward-incompatible changes
+
+**The nonce of a contract execution request must now be a canonical UUID.** A request whose nonce is not a canonical UUID (36 characters in the `8-4-4-4-12` hyphenated form; uppercase and lowercase hex are both accepted) is now rejected. The client SDKs have always generated UUID nonces, so this affects only applications that pass their own nonce through the deprecated `executeContract` methods that take a nonce argument. If your application does this, either stop passing a nonce and let the SDK generate one, or make sure the value you pass is a canonical UUID. ([#662](https://github.com/scalar-labs/scalardl/pull/662))
+
+:::
+
+### Community and Enterprise editions
+
+#### Improvements
+
+- Added validation that the nonce of a contract execution request is a canonical UUID. Rejecting a malformed nonce at the server entry point prevents it from corrupting downstream bookkeeping. ([#662](https://github.com/scalar-labs/scalardl/pull/662))
+- Upgraded ScalarDB to 3.17.5, which replaces MySQL Connector/J with MariaDB Connector/J. ([#526](https://github.com/scalar-labs/scalardl/pull/526))
+
+#### Bug fixes
+
+- Fixed an issue where contracts could not access a JDBC database (e.g., PostgreSQL). ([#558](https://github.com/scalar-labs/scalardl/pull/558))
+- Fixed the Ledger to reject unsupported ScalarDB transaction managers at startup instead of silently accepting them. ([#585](https://github.com/scalar-labs/scalardl/pull/585))
+- Restricted function execution so that a function registered in a non-default namespace can only access the ScalarDB namespace with the same name as its context namespace, or a namespace whose name starts with the context namespace followed by an underscore. ([#570](https://github.com/scalar-labs/scalardl/pull/570))
+- Fixed contract execution failing with an `AccessControlException` when ScalarDL runs on a ScalarDB multi-storage configuration backed by JDBC (or DynamoDB / Cloud Storage), by granting the required sandbox permissions regardless of the configured storage type. ([#588](https://github.com/scalar-labs/scalardl/pull/588))
+- Fixed an issue where contract execution failed when database connections needed to be re-established (for example, after a database restart or an idle timeout) with the SecurityManager enabled. ([#621](https://github.com/scalar-labs/scalardl/pull/621))
+- Removed the top-level `create-namespace` command. Use `scalardl create-namespace` instead, which is consistent with the other namespace commands (`scalardl drop-namespace`, `scalardl list-namespaces`). ([#622](https://github.com/scalar-labs/scalardl/pull/622))
+- Fixed a race condition where pausing a Ledger (or Auditor/Gateway) server could report success while the server remained unpaused. ([#637](https://github.com/scalar-labs/scalardl/pull/637))
+- Fixed several vulnerabilities in grpc-health-probe. ([#589](https://github.com/scalar-labs/scalardl/pull/589))
+- Fixed [CVE-2026-54512](https://github.com/advisories/GHSA-j3rv-43j4-c7qm "CVE-2026-54512") and [CVE-2026-54513](https://github.com/advisories/GHSA-rmj7-2vxq-3g9f "CVE-2026-54513"). ([#590](https://github.com/scalar-labs/scalardl/pull/590))
+- Fixed [CVE-2026-33818](https://github.com/advisories/GHSA-xc2p-8ggw-6cr5 "CVE-2026-33818"), [CVE-2026-39821](https://github.com/advisories/GHSA-w2q5-6q6x-x959 "CVE-2026-39821"), [CVE-2026-46600](https://github.com/advisories/GHSA-gg3m-vvp2-p2c5 "CVE-2026-46600"), [CVE-2026-56852](https://github.com/advisories/GHSA-jpjm-c3r5-q96r "CVE-2026-56852"), [CVE-2026-56853](https://github.com/advisories/GHSA-xphw-4f88-5f39 "CVE-2026-56853"), [CVE-2026-56858](https://github.com/advisories/GHSA-c974-w86c-vpfw "CVE-2026-56858"), [CVE-2026-56859](https://github.com/advisories/GHSA-76p8-fhrm-vpc7 "CVE-2026-56859"), [CVE-2026-56860](https://github.com/advisories/GHSA-25mv-j2qr-v5jq "CVE-2026-56860"), [CVE-2026-56862](https://github.com/advisories/GHSA-7qch-w8m5-g3h3 "CVE-2026-56862"), [CVE-2026-84304](https://github.com/advisories/GHSA-vp52-pcj8-j9qc "CVE-2026-84304"), and [GHSA-hrxh-6v49-42gf](https://github.com/advisories/GHSA-hrxh-6v49-42gf "GHSA-hrxh-6v49-42gf"). ([#681](https://github.com/scalar-labs/scalardl/pull/681))
+
+### Enterprise edition
+
+#### Bug fixes
+
+- Fixed lock-related error codes and their solutions.
+- Fixed read lock count corruption caused by concurrent recovery and eliminated unnecessary CAS failures when recovering multiple read lock nonces.
+- Fixed an issue in the Auditor where a Ledger call failure during asset lock recovery was reported to clients as a generic runtime error, or its cause was lost by being treated as an unknown transaction state.
+- Fixed an issue where the Auditor on JDBC databases (Oracle) could fail to execute contracts with a `DL-COMMON-305001` error caused by reading an asset lock entry whose value was stored as `NULL`.
+- Fixed an issue where contract execution on Auditor failed when database connections needed to be re-established (for example, after a database restart or an idle timeout) with the SecurityManager enabled.
+- Fixed an issue where releasing a read or write lock could fail with a misleading `INCONSISTENT_STATES` error, or release another transaction's write lock, when a concurrent recovery had already released the lock.
+- Fixed an issue where retrying a read lock release could fail with a `StackOverflowError` and retry without any wait when the underlying storage kept failing conditional writes.
+- Fixed an issue where releasing a read lock could leave the lock owner list and the lock count inconsistent.
 
 ## v3.13.0
 

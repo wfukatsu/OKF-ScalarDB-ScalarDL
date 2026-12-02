@@ -14,7 +14,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.12'
-patch_version: 3.12.3
+patch_version: 3.12.6
 doc_id: scalardl-client-status-codes
 lifecycle_phase: operate
 breadcrumb:
@@ -24,13 +24,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:44Z'
+  at: '2026-12-02T02:37:48Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/db1535c35d0f746c5b5d8d9772f54afa0c709a34/versioned_docs/version-3.12/scalardl-client-status-codes.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.12/scalardl-client-status-codes.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL Client Error Codes
@@ -198,13 +198,13 @@ Configure HMAC authentication with the required secret key.
 **Message**
 
 ```markdown
-validateLedger with Auditor is not supported in the intermediary mode. Please execute the ValidateLedger contract to validate assets.
+validateLedger with Auditor is not supported in the intermediary mode. Please execute the ValidateLedger Contract to validate assets.
 ```
 
 **Solution**
 
 ```markdown
-Execute the ValidateLedger contract to validate assets in intermediary mode.
+Execute the ValidateLedger Contract to validate assets in intermediary mode.
 ```
 
 ### `DL-CLIENT-414011`
@@ -226,13 +226,13 @@ Provide a valid client mode in your configuration.
 **Message**
 
 ```markdown
-The contract ID cannot be null.
+The Contract ID cannot be null.
 ```
 
 **Solution**
 
 ```markdown
-Provide a non-null contract ID.
+Provide a non-null Contract ID.
 ```
 
 ### `DL-CLIENT-414013`
@@ -240,13 +240,13 @@ Provide a non-null contract ID.
 **Message**
 
 ```markdown
-The contract name cannot be null.
+The Contract name cannot be null.
 ```
 
 **Solution**
 
 ```markdown
-Provide a non-null contract name.
+Provide a non-null Contract name.
 ```
 
 ### `DL-CLIENT-414014`
@@ -260,7 +260,7 @@ The contractBytes cannot be null.
 **Solution**
 
 ```markdown
-Provide non-null contract bytes.
+Provide non-null Contract bytes.
 ```
 
 ### `DL-CLIENT-414015`
@@ -274,7 +274,7 @@ The contractArgument cannot be null.
 **Solution**
 
 ```markdown
-Provide a non-null contract argument.
+Provide a non-null Contract argument.
 ```
 
 ### `DL-CLIENT-414016`
@@ -288,7 +288,7 @@ The contractPath cannot be null.
 **Solution**
 
 ```markdown
-Provide a non-null contract path.
+Provide a non-null Contract path.
 ```
 
 ### `DL-CLIENT-414017`
@@ -296,13 +296,13 @@ Provide a non-null contract path.
 **Message**
 
 ```markdown
-The function ID cannot be null.
+The Function ID cannot be null.
 ```
 
 **Solution**
 
 ```markdown
-Provide a non-null function ID.
+Provide a non-null Function ID.
 ```
 
 ### `DL-CLIENT-414018`
@@ -310,13 +310,13 @@ Provide a non-null function ID.
 **Message**
 
 ```markdown
-The function name cannot be null.
+The Function name cannot be null.
 ```
 
 **Solution**
 
 ```markdown
-Provide a non-null function name.
+Provide a non-null Function name.
 ```
 
 ### `DL-CLIENT-414019`
@@ -330,7 +330,7 @@ The functionBytes cannot be null.
 **Solution**
 
 ```markdown
-Provide non-null function bytes.
+Provide non-null Function bytes.
 ```
 
 ### `DL-CLIENT-414020`
@@ -344,7 +344,7 @@ The functionPath cannot be null.
 **Solution**
 
 ```markdown
-Provide a non-null function path.
+Provide a non-null Function path.
 ```
 
 ### `DL-CLIENT-414021`

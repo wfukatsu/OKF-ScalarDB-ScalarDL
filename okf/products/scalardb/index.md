@@ -22,18 +22,17 @@ supported_versions:
 - '3.19'
 - '3.18'
 - '3.17'
-- '3.16'
 archived_versions:
 - '3.14'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:37Z'
+  at: '2026-12-02T02:37:43Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/tree/9231f95a362b78bc3430cca43e0cb4cc9d286cf4
+  resource: https://github.com/scalar-labs/docs-scalardb/tree/07f1d405c35c0f571144367a064e997c61f1bb69
   title: ScalarDB documentation repository
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-11-18T16:06:53Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # ScalarDB
@@ -44,12 +43,12 @@ Universal HTAP engine that provides ACID transactions and analytical queries acr
 
 | Version | Newest patch | Maintenance | Concepts | Docs |
 |---|---|---|---|---|
-| [3.20 (latest)](./3.20/index.md) | 3.20.1 | supported | 206 | https://scalardb.scalar-labs.com/docs/latest/ |
-| [3.19](./3.19/index.md) | 3.19.3 | supported | 206 | https://scalardb.scalar-labs.com/docs/3.19/ |
-| [3.18](./3.18/index.md) | 3.18.4 | supported | 206 | https://scalardb.scalar-labs.com/docs/3.18/ |
-| [3.17](./3.17/index.md) | 3.17.7 | supported | 202 | https://scalardb.scalar-labs.com/docs/3.17/ |
-| [3.16](./3.16/index.md) | 3.16.9 | supported | 204 | https://scalardb.scalar-labs.com/docs/3.16/ |
-| [3.15](./3.15/index.md) | 3.15.9 | unmaintained | 193 | https://scalardb.scalar-labs.com/docs/3.15/ |
+| [3.20 (latest)](./3.20/index.md) | 3.20.2 | supported | 207 | https://scalardb.scalar-labs.com/docs/latest/ |
+| [3.19](./3.19/index.md) | 3.19.4 | supported | 207 | https://scalardb.scalar-labs.com/docs/3.19/ |
+| [3.18](./3.18/index.md) | 3.18.5 | supported | 205 | https://scalardb.scalar-labs.com/docs/3.18/ |
+| [3.17](./3.17/index.md) | 3.17.8 | supported | 199 | https://scalardb.scalar-labs.com/docs/3.17/ |
+| [3.16](./3.16/index.md) | 3.16.9 | unmaintained | 201 | https://scalardb.scalar-labs.com/docs/3.16/ |
+| [3.15](./3.15/index.md) | 3.15.9 | unmaintained | 191 | https://scalardb.scalar-labs.com/docs/3.15/ |
 | [3.14](./3.14/index.md) | 3.14.6 | archived | 178 | — (removed upstream) |
 
 ## How to pick a version

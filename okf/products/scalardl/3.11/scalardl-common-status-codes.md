@@ -15,7 +15,7 @@ status: deprecated
 product: scalardl
 product_title: ScalarDL
 version: '3.11'
-patch_version: 3.11.4
+patch_version: 3.11.5
 doc_id: scalardl-common-status-codes
 lifecycle_phase: operate
 breadcrumb:
@@ -25,13 +25,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:31:22Z'
+  at: '2026-12-02T02:37:49Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/e6bd82bcb84116982f2d3e64c710ea4dfde52427/versioned_docs/version-3.11/scalardl-common-status-codes.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.11/scalardl-common-status-codes.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-10-26T11:41:49Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL Common Error Codes
@@ -493,7 +493,7 @@ Provide both the private key and certificate in your configuration.
 **Message**
 
 ```markdown
-The certificate version must be greater than or equal to zero.
+The certificate version must be greater than zero.
 ```
 
 **Solution**
@@ -521,7 +521,7 @@ Provide a secret key in your configuration for HMAC authentication.
 **Message**
 
 ```markdown
-The secret version for HMAC authentication must be greater than or equal to zero.
+The secret version for HMAC authentication must be greater than zero.
 ```
 
 **Solution**
@@ -535,7 +535,7 @@ Set the secret version to a value greater than zero.
 **Message**
 
 ```markdown
-The grpc deadline duration must be greater than or equal to zero.
+The gRPC deadline duration must be greater than or equal to zero.
 ```
 
 **Solution**
@@ -549,7 +549,7 @@ Set the gRPC deadline duration to a value greater than or equal to zero in your 
 **Message**
 
 ```markdown
-The grpc max inbound message size must be greater than or equal to zero.
+The gRPC max inbound message size must be greater than or equal to zero.
 ```
 
 **Solution**
@@ -563,7 +563,7 @@ Set the gRPC max inbound message size to a value greater than or equal to zero i
 **Message**
 
 ```markdown
-The grpc max inbound metadata size must be greater than or equal to zero.
+The gRPC max inbound metadata size must be greater than or equal to zero.
 ```
 
 **Solution**
@@ -612,6 +612,20 @@ The deserialization type is not supported. Type: %s
 
 ```markdown
 Use a supported deserialization type. Check the documentation for valid types.
+```
+
+### `DL-COMMON-414022`
+
+**Message**
+
+```markdown
+The format of the nonce is invalid. Nonce: %s
+```
+
+**Solution**
+
+```markdown
+Specify the nonce in the canonical UUID format.
 ```
 
 ### `DL-COMMON-415001`

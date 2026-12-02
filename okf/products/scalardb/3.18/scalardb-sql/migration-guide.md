@@ -13,7 +13,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.18'
-patch_version: 3.18.1
+patch_version: 3.18.5
 doc_id: scalardb-sql/migration-guide
 lifecycle_phase: operate
 breadcrumb:
@@ -23,13 +23,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:33Z'
+  at: '2026-12-02T02:37:35Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/4fa644f40396f8d8f5d3d0d90c217b77ea0e70d1/versioned_docs/version-3.18/scalardb-sql/migration-guide.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.18/scalardb-sql/migration-guide.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-08-20T18:31:06Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # How to Migrate Your Applications and Databases into a ScalarDB-Based Environment
@@ -84,7 +84,7 @@ BM===>AM
 Before starting the migration, check the following questions. If the answer to any of these questions is "No", you must address them before proceeding with the migration.
 
 - Are your target database and version one of the [supported relational databases (called JDBC databases in ScalarDB) and versions](../requirements.md#relational-databases)?
-- Do you have a fully privileged account that can manage the target database? For details, see [the general requirements](../database-configurations.md#general-requirements).
+- Do you have an account with the permissions that ScalarDB requires on the target database? For details, see [Database permission requirements](../requirements.md#database-permission-requirements).
 - Do all target tables have primary keys?
 - Is the data type of each column supported in ScalarDB? For supported data types and how they are mapped to ScalarDB data types, see [Data-type mapping from JDBC databases to ScalarDB](../schema-loader-import.md#data-type-mapping-from-jdbc-databases-to-scalardb).
 - Do the functionality and grammar of the queries in your application comply with the [ScalarDB SQL specifications](./grammar.md)? Or, for non-compliant queries, can you re-write them for ScalarDB? For examples of re-writes, see [How to migrate your application](#how-to-migrate-your-application).

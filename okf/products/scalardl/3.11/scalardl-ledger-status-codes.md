@@ -15,7 +15,7 @@ status: deprecated
 product: scalardl
 product_title: ScalarDL
 version: '3.11'
-patch_version: 3.11.4
+patch_version: 3.11.5
 doc_id: scalardl-ledger-status-codes
 lifecycle_phase: operate
 breadcrumb:
@@ -25,13 +25,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:31:22Z'
+  at: '2026-12-02T02:37:49Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/e6bd82bcb84116982f2d3e64c710ea4dfde52427/versioned_docs/version-3.11/scalardl-ledger-status-codes.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.11/scalardl-ledger-status-codes.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-10-26T11:41:49Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL Ledger Error Codes
@@ -163,7 +163,7 @@ The request signature can't be validated.
 **Solution**
 
 ```markdown
-Verify that the certificate used to sign the request is registered and valid.
+Data or program tampering, or a software bug, may have occurred. Contact your system administrator to check for any signs of malicious activity.
 ```
 
 ### `DL-LEDGER-400002`
@@ -177,7 +177,7 @@ The request signature from Auditor can't be validated.
 **Solution**
 
 ```markdown
-Verify that the certificate used by Auditor is registered and valid.
+Data or program tampering, or a software bug, may have occurred. Contact your system administrator to check for any signs of malicious activity.
 ```
 
 ### `DL-LEDGER-407001`
@@ -247,7 +247,7 @@ The specified asset is not found.
 **Solution**
 
 ```markdown
-Verify the asset ID and namespace are correct and the asset has been created.
+Verify the asset ID is correct and the asset has been created.
 ```
 
 ### `DL-LEDGER-410001`
@@ -261,7 +261,7 @@ The specified function is not found.
 **Solution**
 
 ```markdown
-Register the function first before executing it.
+Verify the function name is correct and the function has been bound.
 ```
 
 ### `DL-LEDGER-411001`
@@ -275,7 +275,7 @@ Loading the function failed. Details: %s
 **Solution**
 
 ```markdown
-Check the error details and verify that the function class is valid and accessible.
+Check the error details in the logs and verify your function configuration and implementation.
 ```
 
 ### `DL-LEDGER-412001`
@@ -289,7 +289,7 @@ The function is not allowed to access the specified namespace.
 **Solution**
 
 ```markdown
-Functions cannot access system namespaces or namespaces with reserved prefixes. Disallowed namespaces: system, system_schema, system_auth, system_distributed, system_traces, coordinator. Disallowed namespace prefixes: scalar, auditor. Use a different namespace for your function operations.
+Functions cannot access system namespaces (system, system_schema, system_auth, system_distributed, system_traces, scalar, coordinator). Use a different namespace for your function operations.
 ```
 
 ### `DL-LEDGER-412002`
@@ -339,7 +339,7 @@ Set the proof configuration property to true when Auditor is enabled.
 **Message**
 
 ```markdown
-Authentication between Ledger and Auditor is not correctly configured. Set %s or set a private key with %s or %s.
+Authentication between Ledger and Auditor is not correctly configured. Set a private key with %s or %s if you use digital signature authentication with Auditor enabled.
 ```
 
 **Solution**
@@ -416,6 +416,20 @@ Set the transaction state management configuration property to false when using 
 
 ```markdown
 Set the group commit configuration property to false as it is not supported.
+```
+
+### `DL-LEDGER-414009`
+
+**Message**
+
+```markdown
+The transaction manager '%s' is not supported. The supported transaction managers are: %s.
+```
+
+**Solution**
+
+```markdown
+Set the transaction manager configuration property to one of the supported values.
 ```
 
 ## `DL-LEDGER-5xxxx` status codes
@@ -601,7 +615,7 @@ The function type or instance is not supported.
 **Solution**
 
 ```markdown
-Check the error details in the logs and verify that the function type is supported.
+Verify the function type and instance are correct and supported.
 ```
 
 ### `DL-LEDGER-504001`

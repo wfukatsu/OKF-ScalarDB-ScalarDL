@@ -2,7 +2,7 @@
 type: Documentation Section
 title: ScalarDB PostgreSQL Frontend 3.20 — Reference
 description: Directory listing for the `reference` section of the ScalarDB PostgreSQL Frontend 3.20 documentation.
-resource: https://github.com/scalar-labs/scalardb-postgres-frontend/tree/d28a3ad131f99cc7a8f8f92bdff9621671d1dee8
+resource: https://github.com/scalar-labs/scalardb-postgres-frontend/tree/1efb637582802786b61ac1d70f6f48ec345b61a9
 tags:
 - scalardb-postgres-frontend
 - v3.20
@@ -12,7 +12,7 @@ product: scalardb-postgres-frontend
 version: '3.20'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:44Z'
+  at: '2026-12-02T02:37:51Z'
 ---
 
 # Reference

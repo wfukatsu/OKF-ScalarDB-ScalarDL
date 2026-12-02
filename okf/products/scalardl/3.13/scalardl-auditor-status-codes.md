@@ -13,7 +13,7 @@ status: stable
 product: scalardl
 product_title: ScalarDL
 version: '3.13'
-patch_version: 3.13.0
+patch_version: 3.13.3
 doc_id: scalardl-auditor-status-codes
 lifecycle_phase: operate
 breadcrumb:
@@ -22,13 +22,13 @@ editions:
 - Enterprise
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:43Z'
+  at: '2026-12-02T02:37:46Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/db1535c35d0f746c5b5d8d9772f54afa0c709a34/versioned_docs/version-3.13/scalardl-auditor-status-codes.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/versioned_docs/version-3.13/scalardl-auditor-status-codes.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL Auditor Error Codes
@@ -61,6 +61,20 @@ The nonce has already been used.
 Data or program tampering, or a software bug, may have occurred. Contact your system administrator to check for any signs of malicious activity.
 ```
 
+### `DL-AUDITOR-304002`
+
+**Message**
+
+```markdown
+The specified nonce cannot be stored as a lock owner because it is missing, empty, or contains a comma. Such a nonce should have been rejected by the validation performed when the request was received.
+```
+
+**Solution**
+
+```markdown
+Data or program tampering, or a software bug, may have occurred. Contact your system administrator to check for any signs of malicious activity.
+```
+
 ### `DL-AUDITOR-305001`
 
 **Message**
@@ -80,7 +94,7 @@ Data or program tampering, or a software bug, may have occurred. Contact your sy
 **Message**
 
 ```markdown
-The specified asset proof doesn't exist in Ledger.
+The specified Asset Proof doesn't exist in Ledger.
 ```
 
 **Solution**
@@ -136,7 +150,7 @@ Data or program tampering, or a software bug, may have occurred. Contact your sy
 **Message**
 
 ```markdown
-An invalid asset proof is given. Namespace: %s; Asset ID: %s
+An invalid Asset Proof is given. Namespace: %s; Asset ID: %s
 ```
 
 **Solution**
@@ -361,6 +375,34 @@ Getting the asset lock failed. Namespace: %s; Asset ID: %s; Details: %s
 
 ```markdown
 Check the error details in the logs and verify your database configuration and connection.
+```
+
+### `DL-AUDITOR-503001`
+
+**Message**
+
+```markdown
+Calling Ledger failed. Status code: %s; Details: %s
+```
+
+**Solution**
+
+```markdown
+Ledger may be temporarily unavailable. Check the error details in the logs, the availability of Ledger, and the connection and authentication settings between Ledger and Auditor.
+```
+
+### `DL-AUDITOR-503002`
+
+**Message**
+
+```markdown
+Checking the connection to Ledger failed within the startup check timeout. Ledger: %s:%d; Timeout: %d seconds; Details: %s
+```
+
+**Solution**
+
+```markdown
+Check the connection settings to Ledger (e.g., scalar.dl.auditor.ledger.host and scalar.dl.auditor.ledger.port) and the availability of Ledger. Auditor requires Ledger to be reachable at startup.
 ```
 
 ### `DL-AUDITOR-504001`

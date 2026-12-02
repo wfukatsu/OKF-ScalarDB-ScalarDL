@@ -14,8 +14,10 @@ status: stable
 |---|---|---|
 | `scalardb` | ScalarDB | 現行の ScalarDB 全般。Core ライブラリ、Cluster、SQL/GraphQL、Analytics、Data Loader を含む。**新規プロジェクトは原則こちら。** |
 | `scalardl` | ScalarDL | 改竄検知・実行証明が要件にある場合。Ledger / Auditor、Contract / Function。 |
-| `scalardb-saga` | ScalarDB Saga | **サービス間**の結果整合トランザクションを補償（Saga / TCC）で調整する場合。saga 状態は ScalarDB 経由で永続化され、メッセージブローカは不要。3.20.0 が最初の GA（Apache-2.0。ストアは Consensus Commit 必須）。3.19 ラインはアルファのまま。 |
+| `scalardb-saga` | ScalarDB Saga | **サービス間**の結果整合トランザクションを補償（Saga / TCC）で調整する場合。saga 状態は ScalarDB 経由で永続化され、メッセージブローカは不要。3.20 が最初の GA ライン（Apache-2.0。ストアは Consensus Commit 必須）。3.19 ラインはアルファのまま。 |
 | `scalardb-postgres-frontend` | ScalarDB PostgreSQL Frontend | **PostgreSQL クライアント（psql / PostgreSQL JDBC / ORM）から ScalarDB を使いたい**場合。PostgreSQL ワイヤプロトコルで受けた SQL を ScalarDB トランザクションとして実行する第 3 のインターフェイス（Core CRUD API / ScalarDB SQL と並ぶ）。**PostgreSQL そのものではない**ため、`limitations.md` を先に確認する。認証・TLS は ScalarDB Cluster 配下のみ。最新は 3.20（Apache-2.0）。 |
+| `scalardb-native-jdbc` | ScalarDB Native JDBC | **既存アプリケーションの SQL を書き換えずに、ScalarDB が管理するテーブルを同じデータベース上で使い続けたい**場合。データベース自身の JDBC ドライバを包むドライバで、アプリはそのデータベースの SQL 方言とネイティブトランザクションをそのまま使い、同じテーブルに対する ScalarDB トランザクションの保証は保たれる。**1 接続 = 1 データベース**で、データベースを跨ぐトランザクションは扱わない（それは ScalarDB 側の役割）。対応は PostgreSQL / MySQL / MariaDB / SQL Server / Oracle。最新は 3.20（Apache-2.0）。 |
+| `scalardb-analytics-labs` | ScalarDB Analytics Labs | **Labs（実験的）。** 新しい ScalarDB Analytics アーキテクチャを単体 CLI として試す場合。DuckDB 組み込みの Query Engine で登録済みソース（PostgreSQL / MySQL）に読み取り専用 SQL を実行し、Physical Catalog と、言語モデルで構築し人がレビューする Semantic Catalog を持つ。外部の AI クエリエージェントから使う前提。Spark 版 ScalarDB Analytics（`scalardb` 配下）とは別物。全概念が `status: draft`（Apache-2.0）。 |
 | `scalardb-community` | ScalarDB Community | 3.13 以前の Community 版のみを対象とした旧ドキュメント。既存システムの調査用。新規では使わない。 |
 
 ScalarDB と ScalarDL を併用する構成では、両方の対応バージョンが噛み合うかを
@@ -66,6 +68,37 @@ Saga、という組み合わせが典型です。
 スナップショットで、再生成されず、`resource` のリンクは 404 します。検証可能な出典は
 `sources[]` のコミットパーマリンクだけです。引用する際は必ずアーカイブ済みである旨を添えてください。
 
+### SQL で ScalarDB のテーブルに触る 3 つの経路
+
+| | ScalarDB SQL（JDBC / Spring Data JDBC） | PostgreSQL Frontend | Native JDBC |
+|---|---|---|---|
+| アプリが書く SQL | ScalarDB SQL の文法 | PostgreSQL クライアントが送る SQL（対応サブセット） | **そのデータベース自身の方言** |
+| トランザクション | ScalarDB トランザクション | ScalarDB トランザクション | **データベースのネイティブトランザクション** |
+| データベースを跨ぐ | できる | できる | **できない**（1 接続 = 1 データベース） |
+| ScalarDB を経由する | する | する | **しない**（ドライバが文を書き換えるだけ） |
+| 主な用途 | 新規アプリ | PostgreSQL 向けのツール・ORM をそのまま使う | 既存アプリを書き換えずに ScalarDB 管理下へ移す |
+
+排他ではありません。既存アプリのローカルな処理は Native JDBC のまま残し、データベースを跨ぐ
+処理だけを ScalarDB（Core / Cluster / PostgreSQL Frontend）で書く、という組み合わせが
+`products/scalardb-native-jdbc/<version>/getting-started.md` の筋書きです。
+
+### ScalarDB Native JDBC のバージョン
+
+**マイナーリリースライン = リポジトリのブランチ**です（`products/scalardb-native-jdbc/3.20/` = ブランチ `3.20`）。
+ライン番号は**認定対象の ScalarDB のライン**を表し（ドライバ 3.20.x ⇔ ScalarDB 3.20.x）、パッチ番号は
+ドライバ独自です。プロジェクト側では `com.scalar-labs:scalardb-native-jdbc` の依存バージョンで特定します。
+`patch_version` は**リリース済みの最新パッチ**（そのラインの最新リリースタグ）で、ブランチが次のパッチの
+内容を先に載せていることがあります。特定の修正が要るときは `releases/release-notes.md` と
+Maven Central の公開状況を突き合わせてください。`editions` は付きません（上流で宣言されていないため）。
+
+### ScalarDB Analytics Labs のバージョン
+
+リリースブランチを持たず、**リリースタグ = バージョン**です。カレンダーバージョニング（`YYYY.M.D`、
+ゼロ埋め無し）で、`products/scalardb-analytics-labs/2026.11.24/` はタグ `v2026.11.24` の内容です。
+`bin/scalardb-analytics version` の出力で特定します（リリース後のビルドは `2026.11.24+3.gabc1234` のように
+ビルドメタデータが付く）。`main` の未リリース分は収録していません。**Labs 製品のため全概念が
+`status: draft`・`labs` タグ付き**で、`maintenance` は `labs` です。**[Planned]** と書かれた設計は未実装です。
+
 ### ScalarDB PostgreSQL Frontend のバージョン
 
 ScalarDB Saga と同じく、**マイナーリリースライン = リポジトリのブランチ**です
@@ -82,7 +115,7 @@ ScalarDB Saga はドキュメントサイトを持たず、**マイナーリリ�
 プロジェクト側では `com.scalar-labs:scalardb-saga-*` の依存バージョン、または
 `ghcr.io/scalar-labs/scalardb-saga-server` のイメージタグで特定できます。
 
-- **新規設計は 3.20（最初の GA、`3.20.0`）を根拠にする。** 3.20 は `guides/`
+- **新規設計は 3.20（最初の GA ライン）を根拠にする。** 3.20 は `guides/`
   （設定・ワークフローのモデリング・REST API・Saga の実行・ステータスコード）と
   `releases/release-notes.md` を持ち、設定キーは 3.19 アルファから改名されたものがあります
   （例: `recovery.staleness_threshold_millis`、`recovery.escalation_grace_period_seconds`）。
@@ -90,8 +123,8 @@ ScalarDB Saga はドキュメントサイトを持たず、**マイナーリリ�
 - `main` や次期マイナーブランチは `-SNAPSHOT` を積むだけの開発ラインなので、
   バンドルには入れていません。
 - GA リリースが無いラインは `status: draft` / `prerelease: true` /
-  `pre-release` タグが付きます（3.19 = `3.19.0-alpha.1`）。`patch_version` が
-  そのブランチがビルドするリリースです。**本番採用の根拠にする前に、
+  `pre-release` タグが付きます（3.19 = `3.19.0-alpha.1`）。`patch_version` は
+  そのラインの最新リリースタグです。**本番採用の根拠にする前に、
   現時点のリリース状況を必ず確認してください。**
 
 ## エディション
@@ -106,7 +139,7 @@ ScalarDB Saga はドキュメントサイトを持たず、**マイナーリリ�
 | `Enterprise Premium Option` | ScalarDB | Premium への追加オプション機能。 |
 | `Enterprise` / `Enterprise Option` | ScalarDL | ScalarDL の商用エディションとそのオプション。 |
 
-ScalarDB Saga の概念には `editions` が付きません。ライセンス区分が
+ScalarDB Saga・PostgreSQL Frontend・Native JDBC・Analytics Labs の概念には `editions` が付きません。ライセンス区分が
 ドキュメント上で宣言されていないためで、「エディション制限が無い」という意味では
 ありません。採用判断の前に確認してください。
 
@@ -134,6 +167,11 @@ Preview 段階の機能は本番投入前に SLA 対象かを確認してくだ�
   `scalardb-community` を新しいバージョンの根拠に使わないこと。
 - **ScalarDB Saga と ScalarDB の 2PC** — どちらも「サービスを跨ぐトランザクション」に
   見えますが、一貫性モデルが違います。上の使い分け表で先に確定すること。
+- **PostgreSQL Frontend と Native JDBC** — どちらも「既存の SQL クライアントから ScalarDB のテーブルを使う」
+  ように見えますが、前者は ScalarDB トランザクション、後者はデータベースのネイティブトランザクションです。
+  上の「3 つの経路」の表で先に確定すること。
+- **ScalarDB Analytics と ScalarDB Analytics Labs** — 前者は Spark ベースで `scalardb` 配下、後者は
+  DuckDB 組み込みの単体 CLI で別製品（Labs）。設定も CLI も価格も共有しません。
 - **ドキュメントバージョンとパッチバージョン** — ディレクトリ名は
   マイナーバージョン（`3.17`）ですが、frontmatter の `patch_version`
   （`3.17.3` など）がそのドキュメントが記述する最新パッチです。

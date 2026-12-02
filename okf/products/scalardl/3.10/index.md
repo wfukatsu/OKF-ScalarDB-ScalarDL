@@ -16,16 +16,16 @@ patch_version: 3.10.5
 url_path: '3.10'
 maintenance: unmaintained
 is_latest: false
-concept_count: 132
+concept_count: 130
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-08-24T00:15:46Z'
+  at: '2026-12-02T02:37:50Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/tree/db1535c35d0f746c5b5d8d9772f54afa0c709a34
+  resource: https://github.com/scalar-labs/docs-scalardl/tree/13285c8a5ff48c89c31ac9142b0fafaf0fb10578
   title: ScalarDL documentation repository
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-08-20T15:35:18Z'
+  last_modified: '2026-12-01T16:52:08Z'
 ---
 
 # ScalarDL 3.10
@@ -38,8 +38,8 @@ sources:
 | Documentation version | 3.10 |
 | Newest patch release described | 3.10.5 |
 | Docs site | https://scalardl.scalar-labs.com/docs/3.10/ |
-| Upstream source | https://github.com/scalar-labs/docs-scalardl @ `db1535c35d0f` |
-| Concepts in this version | 132 |
+| Upstream source | https://github.com/scalar-labs/docs-scalardl @ `13285c8a5ff4` |
+| Concepts in this version | 130 |
 
 ## By lifecycle phase
 
@@ -92,7 +92,7 @@ Start here when you know which phase of the project you are in.
 - [How to Configure a Trial License Key](./scalar-licensing/trial.md)
 - [ScalarDL Benchmarking Tools](./scalardl-benchmarks/README.md)
 
-### 運用 / Operate (91)
+### 運用 / Operate (89)
 
 - [A Guide on How to Backup and Restore Data in ScalarDL](./backup-restore.md)
 - [Back Up and Restore Databases](./manage-backup-and-restore-overview.md)
@@ -182,8 +182,6 @@ Start here when you know which phase of the project you are in.
 - [Envoy Alerts](./scalar-kubernetes/alerts/Envoy.md)
 - [Ledger Alerts](./scalar-kubernetes/alerts/Ledger.md)
 - [Scalar Alerts](./scalar-kubernetes/alerts/README.md)
-- [How to Use Scalar Manager](./scalar-manager/how-to-use-scalar-manager.md)
-- [Scalar Manager Metrics Reference](./scalar-manager/metrics-reference.md)
 - [Scalar Manager Overview](./scalar-manager/overview.md)
 
 ## Sections
@@ -217,7 +215,7 @@ Start here when you know which phase of the project you are in.
 - [Manage Overview](./manage-overview.md) — In this category, you can follow guides to help you manage ScalarDL.
 - [Manage the Contract and Function Lifecycle](./manage-contract-and-function-lifecycle.md) — This document explains the lifecycle of contracts and functions in ScalarDL—from creating and registering them to updating them when bug fixes or feature additions are needed.
 - [Model Your Data](./data-modeling.md) — Data modeling (or in other words, organizing your data) is the process of conceptualizing and visualizing how data will be stored and used by identifying the patterns used to access data and the types of queries to be performed within...
-- [Monitor Overview](./manage-monitor-overview.md) — Scalar Manager is a centralized management and monitoring solution for ScalarDL within Kubernetes cluster environments that allows you to:
+- [Monitor Overview](./manage-monitor-overview.md) — Monitoring is essential for maintaining the health and performance of your ScalarDL deployment. This section provides guidance on monitoring ScalarDL in Kubernetes cluster environments, including checking system availability, collecting...
 - [Quickstart Overview](./quickstart-overview.md) — In this category, you can follow quickstart tutorials for how to get started with running a basic contract through ScalarDL Ledger by using the Java Client SDK.
 - [Requirements](./requirements.md) — This page describes the required tools and their versions to use ScalarDL correctly.
 - [Run a ScalarDL Application Through ScalarDL Ledger](./how-to-run-applications.md) — This guide explains how to run a ScalarDL application through ScalarDL Ledger. This document assumes that you have already tried the Get Started with ScalarDL Ledger tutorial and created your application that integrates ScalarDL by using...

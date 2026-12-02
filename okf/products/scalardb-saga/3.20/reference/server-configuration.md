@@ -2,7 +2,7 @@
 type: Reference
 title: Server configuration reference
 description: Every scalar.db.saga.server.* property the saga server accepts, with its default and the reasoning behind it, as shipped in the image's configuration template.
-resource: https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/server/docker/conf/server.properties
+resource: https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/server/docker/conf/server.properties
 tags:
 - scalardb-saga
 - v3.20
@@ -12,19 +12,19 @@ status: stable
 product: scalardb-saga
 product_title: ScalarDB Saga
 version: '3.20'
-patch_version: 3.20.0
+patch_version: 3.20.2
 prerelease: false
 doc_id: reference/server-configuration
 lifecycle_phase: operate
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-11-22T03:58:43Z'
+  at: '2026-12-02T02:37:50Z'
 sources:
 - id: scalardb-saga
-  resource: https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/server/docker/conf/server.properties
+  resource: https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/server/docker/conf/server.properties
   title: ScalarDB Saga source repository — server/docker/conf/server.properties
   author: process:scalar-labs/scalardb-saga
-  last_modified: '2026-11-11T09:22:04Z'
+  last_modified: '2026-11-30T11:38:50Z'
 ---
 
 # Server configuration reference
@@ -35,7 +35,7 @@ A misspelled `scalar.db.saga.server.*` key fails startup rather than being ignor
 
 ## `server/docker/conf/server.properties`
 
-[View on GitHub](https://github.com/scalar-labs/scalardb-saga/blob/0b5c62f55d5e68bc82e9cccdc4443960116ea46a/server/docker/conf/server.properties)
+[View on GitHub](https://github.com/scalar-labs/scalardb-saga/blob/bb9b192f36a58e3f397cd117917e4e1ccf61aa81/server/docker/conf/server.properties)
 
 ```properties
 # ScalarDB Saga daemon configuration — TEMPLATE.

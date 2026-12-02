@@ -14,7 +14,7 @@ status: stable
 product: scalardb
 product_title: ScalarDB
 version: '3.19'
-patch_version: 3.19.1
+patch_version: 3.19.4
 doc_id: releases/release-support-policy
 lifecycle_phase: design
 breadcrumb:
@@ -24,13 +24,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-10-31T09:32:46Z'
+  at: '2026-12-02T02:37:31Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/e492bf010d9ca2699301d485735f6b13d0dec7fa/versioned_docs/version-3.19/releases/release-support-policy.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/versioned_docs/version-3.19/releases/release-support-policy.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-10-30T13:58:08Z'
+  last_modified: '2026-12-01T16:38:22Z'
 ---
 
 # Release Support Policy
@@ -47,8 +47,7 @@ This page describes Scalar's support policy for major and minor version releases
 
 :::note
 
-- "TBD" will be replaced with a date after the next minor version is released.
-- A grayed-out date indicates that type of support has already ended for that version.
+A grayed-out date indicates that type of support has already ended for that version.
 
 :::
 
@@ -66,8 +65,8 @@ This page describes Scalar's support policy for major and minor version releases
 <tr>
 <td>[3.19](https://scalardb.scalar-labs.com/docs/3.19/releases/release-notes#v3190)</td>
 <td>2026-08-02</td>
-<td>2026-10-30</td>
-<td>2027-04-28</td>
+<td>2027-10-30</td>
+<td>2028-04-28</td>
 <td>[Contact us](https://www.scalar-labs.com/contact)</td>
 </tr>
 <tr>
@@ -87,7 +86,7 @@ This page describes Scalar's support policy for major and minor version releases
 <tr>
 <td>[3.16](https://scalardb.scalar-labs.com/docs/3.16/releases/release-notes#v3160)</td>
 <td>2025-06-23</td>
-<td>2026-11-26</td>
+<td class="version-out-of-maintenance-support">2026-11-26</td>
 <td>2027-05-26</td>
 <td>[Contact us](https://www.scalar-labs.com/contact)</td>
 </tr>
