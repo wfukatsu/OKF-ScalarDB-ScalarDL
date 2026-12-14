@@ -2,7 +2,7 @@
 type: Reference
 title: snsql, the interactive shell
 description: 'This page describes snsql, the driver''s interactive shell: installing it, connecting, its commands, and transactions and passthrough in it.'
-resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/snsql.md
+resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/snsql.md
 tags:
 - scalardb-native-jdbc
 - v3.20
@@ -12,19 +12,19 @@ status: stable
 product: scalardb-native-jdbc
 product_title: ScalarDB Native JDBC
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 prerelease: false
 doc_id: reference/snsql
 lifecycle_phase: implement
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:38:50Z'
+  at: '2026-12-14T12:46:25Z'
 sources:
 - id: scalardb-native-jdbc
-  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/snsql.md
+  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/snsql.md
   title: ScalarDB Native JDBC source repository — docs/snsql.md
   author: process:scalar-labs/scalardb-native-jdbc
-  last_modified: '2026-11-26T20:16:56Z'
+  last_modified: '2026-12-02T13:50:31Z'
 ---
 
 # snsql, the interactive shell

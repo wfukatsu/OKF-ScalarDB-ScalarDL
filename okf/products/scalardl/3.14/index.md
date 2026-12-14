@@ -18,13 +18,13 @@ is_latest: true
 concept_count: 140
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:45Z'
+  at: '2026-12-14T12:46:16Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/tree/13285c8a5ff48c89c31ac9142b0fafaf0fb10578
+  resource: https://github.com/scalar-labs/docs-scalardl/tree/c617cb4cb756162ee3983424e01ef9a9db562024
   title: ScalarDL documentation repository
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-12-01T16:52:08Z'
+  last_modified: '2026-12-11T02:12:06Z'
 ---
 
 # ScalarDL 3.14
@@ -37,7 +37,7 @@ Supported release.
 | Documentation version | 3.14 |
 | Newest patch release described | 3.14.3 |
 | Docs site | https://scalardl.scalar-labs.com/docs/latest/ |
-| Upstream source | https://github.com/scalar-labs/docs-scalardl @ `13285c8a5ff4` |
+| Upstream source | https://github.com/scalar-labs/docs-scalardl @ `c617cb4cb756` |
 | Concepts in this version | 140 |
 
 ## By lifecycle phase

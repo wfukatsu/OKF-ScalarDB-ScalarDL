@@ -7,6 +7,7 @@ tags:
 - scalardb
 - v3.20
 - phase:implement
+- edition:community
 - edition:enterprise-option
 status: stable
 product: scalardb
@@ -16,16 +17,17 @@ patch_version: 3.20.2
 doc_id: scalardb-analytics/quickstart
 lifecycle_phase: implement
 editions:
+- Community
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/scalardb-analytics/quickstart.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/scalardb-analytics/quickstart.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # Getting Started with ScalarDB Analytics
@@ -46,12 +48,6 @@ You'll run analytical queries that join data across all three databases to gain 
 
 - [Docker](https://www.docker.com/get-started/) 20.10 or later with [Docker Compose](https://docs.docker.com/compose/install/) V2 or later
 
-:::warning
-
-You need to have a license key (trial license or commercial license) to use ScalarDB Analytics. If you don't have a license key, you can use a ready-to-use trial license key by following [How to Configure a Trial License Key](../scalar-licensing/trial.md). To obtain a commercial license, please [contact us](https://www.scalar-labs.com/contact-us).
-
-:::
-
 ## Step 1: Set up the environment
 
 This section describes how to set up a ScalarDB Analytics environment.
@@ -63,16 +59,6 @@ Open **Terminal**, and clone the ScalarDB samples repository:
 ```console
 git clone https://github.com/scalar-labs/scalardb-samples
 cd scalardb-samples/scalardb-analytics-sample
-```
-
-### Configure your license
-
-To add your ScalarDB Analytics license, open `config/scalardb-analytics-server.properties`. Then, uncomment and update the license configuration lines, replacing `<YOUR_LICENSE_KEY>` and `<YOUR_LICENSE_CERT_PEM>` with your actual license information:
-
-```properties
-# License configuration (required for production)
-scalar.db.analytics.server.licensing.license_key=<YOUR_LICENSE_KEY>
-scalar.db.analytics.server.licensing.license_check_cert_pem=<YOUR_LICENSE_CERT_PEM>
 ```
 
 ## Step 2: Set up the sample databases

@@ -2,7 +2,7 @@
 type: Development Guide
 title: Unreleased versions
 description: 'This page explains how to use a version of the driver that is not released yet: a snapshot from the Maven Central snapshot repository, or a build of this repository. The released versions come from Maven Central and the GitHub releases...'
-resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/development-builds.md
+resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/development-builds.md
 tags:
 - scalardb-native-jdbc
 - v3.20
@@ -12,19 +12,19 @@ status: stable
 product: scalardb-native-jdbc
 product_title: ScalarDB Native JDBC
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 prerelease: false
 doc_id: guides/development-builds
 lifecycle_phase: implement
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:38:50Z'
+  at: '2026-12-14T12:46:25Z'
 sources:
 - id: scalardb-native-jdbc
-  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/development-builds.md
+  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/development-builds.md
   title: ScalarDB Native JDBC source repository — docs/development-builds.md
   author: process:scalar-labs/scalardb-native-jdbc
-  last_modified: '2026-11-26T20:16:56Z'
+  last_modified: '2026-12-02T13:50:31Z'
 ---
 
 # Unreleased versions
@@ -36,7 +36,7 @@ Maven Central and the [GitHub releases](https://github.com/scalar-labs/scalardb-
 
 Every commit on `main` and on each version branch publishes the driver as a snapshot: `main` the
 next line's, such as `4.0.0-SNAPSHOT`, and a version branch its next patch's, such as
-`3.20.2-SNAPSHOT` on `3.20`. A snapshot version stays the same from commit to commit, and each
+`3.20.3-SNAPSHOT` on `3.20`. A snapshot version stays the same from commit to commit, and each
 commit replaces the build behind it. `snsql` and the tools are not published as snapshots: build
 them ([Build this repository](#build-this-repository)).
 
@@ -54,7 +54,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.scalar-labs:scalardb-native-jdbc:3.20.2-SNAPSHOT")
+    implementation("com.scalar-labs:scalardb-native-jdbc:3.20.3-SNAPSHOT")
 }
 ```
 
@@ -73,7 +73,7 @@ With Maven:
 <dependency>
   <groupId>com.scalar-labs</groupId>
   <artifactId>scalardb-native-jdbc</artifactId>
-  <version>3.20.2-SNAPSHOT</version>
+  <version>3.20.3-SNAPSHOT</version>
 </dependency>
 ```
 

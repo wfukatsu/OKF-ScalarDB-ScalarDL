@@ -2,7 +2,7 @@
 type: Documentation Section
 title: ScalarDB Native JDBC 3.20 — Guides
 description: Directory listing for the `guides` section of the ScalarDB Native JDBC 3.20 documentation.
-resource: https://github.com/scalar-labs/scalardb-native-jdbc/tree/c022dbce3ca8e052ae224e1615affe3fc67edc1a
+resource: https://github.com/scalar-labs/scalardb-native-jdbc/tree/9e5bad4f4fe8a87a633340061cef497807695ecb
 tags:
 - scalardb-native-jdbc
 - v3.20
@@ -12,7 +12,7 @@ product: scalardb-native-jdbc
 version: '3.20'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:38:50Z'
+  at: '2026-12-14T12:46:25Z'
 ---
 
 # Guides

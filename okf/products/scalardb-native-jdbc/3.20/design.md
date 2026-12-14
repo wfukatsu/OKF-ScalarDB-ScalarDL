@@ -2,7 +2,7 @@
 type: Concept
 title: 'ScalarDB Native JDBC: design rules'
 description: Design notes, reviewed in three independent rounds on 2026-10-07 and 2026-10-08. The driver targets tables that ScalarDB itself manages, in ScalarDB's eager layout, inside one database.
-resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/design.md
+resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/design.md
 tags:
 - scalardb-native-jdbc
 - v3.20
@@ -11,19 +11,19 @@ status: stable
 product: scalardb-native-jdbc
 product_title: ScalarDB Native JDBC
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 prerelease: false
 doc_id: design
 lifecycle_phase: design
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:38:50Z'
+  at: '2026-12-14T12:46:25Z'
 sources:
 - id: scalardb-native-jdbc
-  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/design.md
+  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/design.md
   title: ScalarDB Native JDBC source repository — docs/design.md
   author: process:scalar-labs/scalardb-native-jdbc
-  last_modified: '2026-11-26T20:16:56Z'
+  last_modified: '2026-12-02T13:50:31Z'
 ---
 
 # ScalarDB Native JDBC: design rules
@@ -512,7 +512,7 @@ exists (`forbidWildcardImports`, doclint with its `missing` group) and by review
 scalardb-native-jdbc/
   settings.gradle.kts           rootProject.name; pluginManagement { includeBuild("build-logic") }; include driver, shell, tools, samples
   build.gradle.kts              no source; a repositories block that exists for Dependabot only
-  gradle.properties             version=3.20.2-SNAPSHOT; org.gradle.parallel, caching, configuration-cache
+  gradle.properties             version=3.20.3-SNAPSHOT; org.gradle.parallel, caching, configuration-cache
   gradle/libs.versions.toml     every version, including those used only as strings, so Dependabot can bump them
   .java-version                 25.0
   build-logic/src/main/kotlin/  scalardb-native-jdbc.{base,java,java11,publishing,license-report}-conventions

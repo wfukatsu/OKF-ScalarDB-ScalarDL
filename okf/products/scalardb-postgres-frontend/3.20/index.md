@@ -19,13 +19,13 @@ is_latest: true
 concept_count: 14
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:51Z'
+  at: '2026-12-14T12:46:23Z'
 sources:
 - id: scalardb-postgres-frontend
-  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/tree/1efb637582802786b61ac1d70f6f48ec345b61a9
+  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/tree/3a56d20d170069755da8dee8f685842d9ed132ac
   title: ScalarDB PostgreSQL Frontend source repository
   author: process:scalar-labs/scalardb-postgres-frontend
-  last_modified: '2026-11-25T20:08:46Z'
+  last_modified: '2026-12-14T09:56:45Z'
 ---
 
 # ScalarDB PostgreSQL Frontend 3.20
@@ -38,7 +38,7 @@ Supported release.
 | Version line | 3.20 |
 | Latest release of the line | 3.20.2 |
 | Source branch | `3.20` |
-| Upstream source | https://github.com/scalar-labs/scalardb-postgres-frontend @ `1efb63758280` |
+| Upstream source | https://github.com/scalar-labs/scalardb-postgres-frontend @ `3a56d20d1700` |
 | Concepts in this version | 14 |
 
 ## By lifecycle phase

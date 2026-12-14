@@ -19,13 +19,13 @@ editions:
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/scalardb-analytics/set-up-metering.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/scalardb-analytics/set-up-metering.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # Set Up Usage Metering in ScalarDB Analytics
@@ -61,8 +61,8 @@ The local filesystem is also available as a storage backend, but it is intended 
 Before you begin, ensure you have the following:
 
 - ScalarDB Analytics 3.18.0 or later. Earlier versions use a different storage implementation whose permission requirements differ from those described in this guide.
-- A ScalarDB Analytics server. For instructions on setting up a server, see [Create a ScalarDB Analytics Catalog](./create-scalardb-analytics-catalog.md).
-- A Spark environment configured to run analytical queries. For instructions, see [Run Analytical Queries Through ScalarDB Analytics](./run-analytical-queries.md).
+- A ScalarDB Analytics server for the Enterprise Option. For instructions on setting up a server, see [Create a ScalarDB Analytics Catalog](./create-scalardb-analytics-catalog.md).
+- A Spark environment configured to run analytical queries with the Enterprise Option. For instructions, see [Run Analytical Queries Through ScalarDB Analytics](./run-analytical-queries.md).
 - An account with one of the supported cloud providers (AWS, Google Cloud, or Azure) with permissions to create a bucket or container and manage access to it.
 
 ## Step 1: Set up object storage for metering data
@@ -210,7 +210,8 @@ You can optionally set `scalar.db.analytics.server.metering.storage.prefix` to s
 The metering service listens on a dedicated gRPC port. Configure it together with the rest of your server settings if you need to change it from the default.
 
 ```properties
-scalar.db.analytics.server.metering.port=11052  # default
+# Default: 11052
+scalar.db.analytics.server.metering.port=11052
 ```
 
 For the complete list of server properties, including the metadata database, TLS, and license settings, see [ScalarDB Analytics Configurations](./configurations.md). After updating the configuration, restart the ScalarDB Analytics server so that the new storage settings take effect.
@@ -220,12 +221,14 @@ For the complete list of server properties, including the metadata database, TLS
 For the server to receive metering data, your Spark application must register the metering listener and connect to the metering service. Add the following settings to your Spark configuration file (for example, `spark-defaults.conf`).
 
 ```properties
-spark.extraListeners                                     com.scalar.db.analytics.spark.metering.ScalarDbAnalyticsListener
+spark.jars.packages                                      com.scalar-labs:scalardb-analytics-enterprise-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>
+spark.extraListeners                                     com.scalar.db.analytics.spark.enterprise.metering.ScalarDbAnalyticsListener
+spark.sql.catalog.<CATALOG_NAME>                         com.scalar.db.analytics.spark.enterprise.ScalarDbAnalyticsCatalogEnterprise
 spark.sql.catalog.<CATALOG_NAME>.server.host             <SERVER_HOST>
 spark.sql.catalog.<CATALOG_NAME>.server.metering.port    11052
 ```
 
-Replace `<CATALOG_NAME>` with the name of the catalog you created on the ScalarDB Analytics server, and `<SERVER_HOST>` with the hostname of the server. If TLS is enabled on the server, also configure the client-side TLS settings for the catalog. For the complete list of Spark settings, see [ScalarDB Analytics Configurations](./configurations.md).
+Replace `<SPARK_VERSION>`, `<SCALA_VERSION>`, and `<SCALARDB_ANALYTICS_VERSION>` with the versions you use, `<CATALOG_NAME>` with the name of the catalog you created on the ScalarDB Analytics server, and `<SERVER_HOST>` with the hostname of the server. If TLS is enabled on the server, also configure the client-side TLS settings for the catalog. For the complete list of Spark settings, see [ScalarDB Analytics Configurations](./configurations.md).
 
 :::important
 

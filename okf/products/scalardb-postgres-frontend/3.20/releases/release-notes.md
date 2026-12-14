@@ -2,7 +2,7 @@
 type: Release Notes
 title: ScalarDB PostgreSQL Frontend release notes
 description: What each ScalarDB PostgreSQL Frontend release added, changed or fixed, from the repository's CHANGELOG.
-resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/CHANGELOG.md
+resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/3a56d20d170069755da8dee8f685842d9ed132ac/CHANGELOG.md
 tags:
 - scalardb-postgres-frontend
 - v3.20
@@ -18,13 +18,13 @@ doc_id: releases/release-notes
 lifecycle_phase: operate
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:51Z'
+  at: '2026-12-14T12:46:23Z'
 sources:
 - id: scalardb-postgres-frontend
-  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/CHANGELOG.md
+  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/3a56d20d170069755da8dee8f685842d9ed132ac/CHANGELOG.md
   title: ScalarDB PostgreSQL Frontend source repository — CHANGELOG.md
   author: process:scalar-labs/scalardb-postgres-frontend
-  last_modified: '2026-11-25T20:08:46Z'
+  last_modified: '2026-12-14T09:56:45Z'
 ---
 
 # Changelog

@@ -23,13 +23,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/network-requirements.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/network-requirements.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # Network Requirements
@@ -231,10 +231,10 @@ For more details, see [Getting Started with ScalarDB Cluster for Vector Search](
 
 If you use ScalarDB Analytics, you must allow the following connections.
 
-| From                        | To                                  | Port (default) | Use case example              |
-|:----------------------------|:------------------------------------|:---------------|:------------------------------|
-| Client (user applications)  | ScalarDB Analytics catalog service  | 11051/TCP      | Querying catalog metadata     |
-| Client (user applications)  | ScalarDB Analytics metering service | 11052/TCP      | Reporting usage metering data |
+| From                        | To                                  | Port (default) | Use case example                                       |
+|:----------------------------|:------------------------------------|:---------------|:-------------------------------------------------------|
+| Client (user applications)  | ScalarDB Analytics catalog service  | 11051/TCP      | Querying catalog metadata                              |
+| Client (user applications)  | ScalarDB Analytics metering service | 11052/TCP      | Reporting usage metering data (Enterprise Option only) |
 
 :::note
 

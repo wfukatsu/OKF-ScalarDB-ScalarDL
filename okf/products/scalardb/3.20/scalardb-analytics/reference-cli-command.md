@@ -7,6 +7,7 @@ tags:
 - scalardb
 - v3.20
 - phase:implement
+- edition:community
 - edition:enterprise-option
 status: stable
 product: scalardb
@@ -16,16 +17,17 @@ patch_version: 3.20.2
 doc_id: scalardb-analytics/reference-cli-command
 lifecycle_phase: implement
 editions:
+- Community
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/scalardb-analytics/reference-cli-command.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/scalardb-analytics/reference-cli-command.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # ScalarDB Analytics CLI Command Reference

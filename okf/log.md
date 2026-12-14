@@ -297,3 +297,11 @@ generated:
 - ScalarDB Community 3.5 (rebuilt, 22 concepts)
 - ScalarDB Community 3.4 (rebuilt, 24 concepts)
 
+## 2026-12-14T12:46:29Z
+
+- ScalarDB 3.20 (rebuilt, 207 concepts)
+- ScalarDL 3.14 (rebuilt, 140 concepts)
+- ScalarDB PostgreSQL Frontend 3.20 (rebuilt, 14 concepts)
+- ScalarDB Native JDBC 3.20 (rebuilt, 14 concepts)
+- ScalarDB Community 3.13 (rebuilt, 35 concepts)
+

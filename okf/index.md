@@ -16,7 +16,7 @@ status: stable
 concept_count: 2403
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:38:50Z'
+  at: '2026-12-14T12:46:29Z'
 ---
 
 # ScalarDB / ScalarDL Knowledge Bundle

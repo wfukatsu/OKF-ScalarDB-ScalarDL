@@ -16,13 +16,13 @@ supported_versions:
 - 2026.11.24
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:53Z'
+  at: '2026-12-14T12:46:27Z'
 sources:
 - id: scalardb-analytics-labs
   resource: https://github.com/scalar-labs/scalardb-analytics-labs/tree/4be5b0d7ba0ec4ac3f94e9fbb6138fe692a091ff
   title: ScalarDB Analytics Labs source repository
   author: process:scalar-labs/scalardb-analytics-labs
-  last_modified: '2026-11-24T16:39:58Z'
+  last_modified: '2026-11-24T07:39:58Z'
 ---
 
 # ScalarDB Analytics Labs

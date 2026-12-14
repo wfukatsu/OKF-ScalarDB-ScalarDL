@@ -23,13 +23,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/schema-loader.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/schema-loader.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # ScalarDB Schema Loader
@@ -368,12 +368,14 @@ java -jar scalardb-schema-loader-<X.Y.Z>.jar --cassandra -h <CASSANDRA_IP> [-P <
 You can repair tables by using the properties file. The reason for repairing tables is because they can be in an unknown state, such as a table exists in the underlying storage but not its ScalarDB metadata or vice versa. Repairing the tables, the secondary indexes, and their metadata requires re-creating them if necessary. To repair them, run the following command, replacing the contents in the angle brackets as described:
 
 ```console
-java -jar scalardb-schema-loader-<X.Y.Z>.jar --config <PATH_TO_SCALARDB_PROPERTIES_FILE> -f <PATH_TO_SCHEMA_FILE> [--coordinator] --repair-all
+java -jar scalardb-schema-loader-<X.Y.Z>.jar --config <PATH_TO_SCALARDB_PROPERTIES_FILE> [-f <PATH_TO_SCHEMA_FILE>] [--coordinator] --repair-all
 ```
+
+Tables are repaired only if they are defined in the schema file. To repair only the Coordinator table, omit the schema file and specify `--coordinator`. Omitting the schema file is available starting from ScalarDB 3.16.9, 3.17.7, 3.18.4, 3.19.3, and 3.20.1. In earlier versions, you must specify a schema file.
 
 :::warning
 
-Before executing this command, you should confirm the schema configuration is the same as the one that was last applied.
+If you specify a schema file, you should confirm that the schema configuration is the same as the one that was last applied before executing this command.
 
 :::
 

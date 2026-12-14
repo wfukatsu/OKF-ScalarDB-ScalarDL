@@ -21,13 +21,13 @@ supported_versions:
 - '3.12'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:50Z'
+  at: '2026-12-14T12:46:16Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/tree/13285c8a5ff48c89c31ac9142b0fafaf0fb10578
+  resource: https://github.com/scalar-labs/docs-scalardl/tree/c617cb4cb756162ee3983424e01ef9a9db562024
   title: ScalarDL documentation repository
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-12-01T16:52:08Z'
+  last_modified: '2026-12-11T02:12:06Z'
 ---
 
 # ScalarDL
