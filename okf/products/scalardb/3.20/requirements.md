@@ -10,6 +10,7 @@ tags:
 - edition:community
 - edition:enterprise-standard
 - edition:enterprise-premium
+- edition:enterprise-option
 status: stable
 product: scalardb
 product_title: ScalarDB
@@ -21,15 +22,16 @@ editions:
 - Community
 - Enterprise Standard
 - Enterprise Premium
+- Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/requirements.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/requirements.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # Requirements
@@ -746,7 +748,7 @@ The library is available on the Maven Central Repository. You need to specify th
 
 :::note
 
-Since Spark and Scala may be incompatible among different minor versions, the library offers different artifacts for various Spark and Scala versions, named in the format `scalardb-analytics-spark-all-<SPARK_VERSION>_<SCALA_VERSION>`. Make sure that you select the artifact matching the Spark and Scala versions you're using. For example, if you're using Spark 3.5 with Scala 2.13, you must specify `scalardb-analytics-spark-all-3.5_2.13`.
+Since Spark and Scala may be incompatible among different minor versions, the library offers different artifacts for various Spark and Scala versions, named in the format `scalardb-analytics-spark-all-<SPARK_VERSION>_<SCALA_VERSION>` (Community edition) or `scalardb-analytics-enterprise-spark-all-<SPARK_VERSION>_<SCALA_VERSION>` (Enterprise Option). Make sure that you select the artifact matching the Spark and Scala versions you're using. For example, if you're using Spark 3.5 with Scala 2.13, you must specify `scalardb-analytics-spark-all-3.5_2.13` (Community edition) or `scalardb-analytics-enterprise-spark-all-3.5_2.13` (Enterprise Option).
 
 :::
 

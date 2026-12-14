@@ -17,13 +17,13 @@ supported_versions:
 - '3.19'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:51Z'
+  at: '2026-12-14T12:46:20Z'
 sources:
 - id: scalardb-saga
   resource: https://github.com/scalar-labs/scalardb-saga/tree/bb9b192f36a58e3f397cd117917e4e1ccf61aa81
   title: ScalarDB Saga source repository
   author: process:scalar-labs/scalardb-saga
-  last_modified: '2026-11-30T11:38:50Z'
+  last_modified: '2026-11-30T02:38:50Z'
 ---
 
 # ScalarDB Saga

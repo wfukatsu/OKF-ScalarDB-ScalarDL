@@ -15,13 +15,13 @@ supported_versions:
 - '3.20'
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:38:50Z'
+  at: '2026-12-14T12:46:25Z'
 sources:
 - id: scalardb-native-jdbc
-  resource: https://github.com/scalar-labs/scalardb-native-jdbc/tree/c022dbce3ca8e052ae224e1615affe3fc67edc1a
+  resource: https://github.com/scalar-labs/scalardb-native-jdbc/tree/9e5bad4f4fe8a87a633340061cef497807695ecb
   title: ScalarDB Native JDBC source repository
   author: process:scalar-labs/scalardb-native-jdbc
-  last_modified: '2026-11-26T20:16:56Z'
+  last_modified: '2026-12-02T13:50:31Z'
 ---
 
 # ScalarDB Native JDBC
@@ -32,7 +32,7 @@ JDBC driver that wraps a database's own JDBC driver so an application keeps usin
 
 | Version | Release | Status | Concepts | Source |
 |---|---|---|---|---|
-| [3.20 (latest)](./3.20/index.md) | 3.20.1 | released | 14 | https://github.com/scalar-labs/scalardb-native-jdbc/tree/3.20 |
+| [3.20 (latest)](./3.20/index.md) | 3.20.2 | released | 14 | https://github.com/scalar-labs/scalardb-native-jdbc/tree/3.20 |
 
 ## How to pick a version
 

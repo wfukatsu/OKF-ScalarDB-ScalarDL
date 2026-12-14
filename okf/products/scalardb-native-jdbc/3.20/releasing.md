@@ -2,7 +2,7 @@
 type: Release Process
 title: ScalarDB Native JDBC release process
 description: What a ScalarDB Native JDBC release publishes and where, how driver versions map to ScalarDB lines, and the branching model.
-resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/RELEASING.md
+resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/RELEASING.md
 tags:
 - scalardb-native-jdbc
 - v3.20
@@ -11,26 +11,26 @@ status: stable
 product: scalardb-native-jdbc
 product_title: ScalarDB Native JDBC
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 prerelease: false
 doc_id: releasing
 lifecycle_phase: operate
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:38:50Z'
+  at: '2026-12-14T12:46:25Z'
 sources:
 - id: scalardb-native-jdbc
-  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/RELEASING.md
+  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/RELEASING.md
   title: ScalarDB Native JDBC source repository — RELEASING.md
   author: process:scalar-labs/scalardb-native-jdbc
-  last_modified: '2026-11-26T20:16:56Z'
+  last_modified: '2026-12-02T13:50:31Z'
 ---
 
 # Releasing
 
 A release publishes two things from one tag: the driver to Maven Central, and `snsql` and the tools to
 the GitHub release, with the release notes from `.changes/`. Everything is under the Apache License
-2.0. [release.yml](https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/.github/workflows/release.yml) does both; nothing has been released yet.
+2.0. [release.yml](https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/.github/workflows/release.yml) does both; nothing has been released yet.
 
 ## What gets published
 
@@ -61,7 +61,7 @@ never from `main`. Branch names carry no prefix, `3.20`; the workflows match the
 and `[0-9]+.[0-9]+` patterns, so a name like `release/3.20` gets no CI and publishes no snapshot.
 
 Fixes land on the newest branch that needs them and are backported down the lines they apply to, by
-cherry-pick ([auto-pr.yml](https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/.github/workflows/auto-pr.yml) opens the pull requests for a merged pull
+cherry-pick ([auto-pr.yml](https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/.github/workflows/auto-pr.yml) opens the pull requests for a merged pull
 request with a `ScalarDB <version>` project attached). Version branches never merge back.
 
 ### Cutting a branch
@@ -77,7 +77,7 @@ git switch main && git pull
 git switch -c 3.20 <bump-commit>~1 && git push -u origin 3.20
 ```
 
-Then, on `main`, copy the `github-actions` entry in [.github/dependabot.yml](https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/.github/dependabot.yml)
+Then, on `main`, copy the `github-actions` entry in [.github/dependabot.yml](https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/.github/dependabot.yml)
 with `target-branch: "3.20"` added, since Dependabot reads the file from the default branch only and
 workflow files drift between lines. Delete the copy when the line reaches end of life.
 
@@ -85,7 +85,7 @@ workflow files drift between lines. Delete the copy when the line reaches end of
 
 Set `scalardb` in `gradle/libs.versions.toml` to the newest patch of the line and run the full check
 on all five engines (`./gradlew check`; CONTRIBUTING.md for the engine flags), and the
-[Isolation](https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/.github/workflows/isolation.yml) workflow on the branch. A release is cut only from a
+[Isolation](https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/.github/workflows/isolation.yml) workflow on the branch. A release is cut only from a
 commit that passed both.
 
 **3.20.0 is the exception: its tests run on ScalarDB 3.19.1.** ScalarDB 3.20.0 removed the
@@ -97,7 +97,7 @@ and states are the same in both (`Attribute` and `TransactionState` are identica
 certified against 3.20. Moving the tests to 3.20 is open; until it is done, a 3.20.x release keeps
 this exception and says so in its notes.
 
-`release.yml` runs the whole of [CI](https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/.github/workflows/ci.yml) again on the tagged commit, all six
+`release.yml` runs the whole of [CI](https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/.github/workflows/ci.yml) again on the tagged commit, all six
 engine configurations included, before it uploads anything. It does not run the isolation tests,
 which take about an hour per engine.
 
@@ -107,7 +107,7 @@ The same process as [ScalarDB Saga](https://github.com/scalar-labs/scalardb-saga
 and the ScalarDB PostgreSQL frontend, with one difference, under [When releasing](#when-releasing).
 [CHANGELOG.md](./releases/release-notes.md) and each GitHub release's notes are generated by
 [changie](https://changie.dev) (`brew install changie`, `go install github.com/miniscruff/changie@latest`,
-or `npm i -g changie`) from one entry file per change, configured in [.changie.yaml](https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/.changie.yaml).
+or `npm i -g changie`) from one entry file per change, configured in [.changie.yaml](https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/.changie.yaml).
 An entry is a file of its own, never an edit to `CHANGELOG.md`, because a backport is a cherry-pick: a
 new file always applies cleanly to a release line, while an edit to `CHANGELOG.md` either conflicts
 there or applies cleanly into a section that line has already released.
@@ -154,7 +154,7 @@ A change users cannot see the effect of (a refactor, tests, benchmarks, CI, the 
 entry. A backport needs nothing: the cherry-pick carries the entry file to the release line.
 
 Changes are pushed to `main` directly for now, so nothing checks for an entry before it lands; a
-malformed one fails `changie batch` at release. The [Changelog](https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/.github/workflows/changelog.yml)
+malformed one fails `changie batch` at release. The [Changelog](https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/.github/workflows/changelog.yml)
 workflow already runs on every pull request: it fails one that adds no entry and is not labelled
 `no-changelog` (Dependabot's are exempt), and any pull request while a pending entry is malformed.
 Titles here do not follow Conventional Commits, so unlike Saga's it cannot tell a user-facing pull
@@ -258,7 +258,7 @@ release's notes as they are and attaches only the zips it lacks.
 ## Snapshots
 
 Every commit on `main` and on each version branch publishes the driver's `-SNAPSHOT` to the Central
-snapshot repository ([release-snapshot.yml](https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/.github/workflows/release-snapshot.yml)), after the
+snapshot repository ([release-snapshot.yml](https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/.github/workflows/release-snapshot.yml)), after the
 driver's unit tests and static checks pass. A version branch publishes only a version on its own line
 (`3.20` publishes `3.20.*`), so a branch just cut and still carrying `main`'s version cannot overwrite
 `main`'s snapshot; that check cannot tell the two apart while they carry the same version, which is

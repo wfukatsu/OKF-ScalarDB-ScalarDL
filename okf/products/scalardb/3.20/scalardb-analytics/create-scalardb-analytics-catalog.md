@@ -7,6 +7,7 @@ tags:
 - scalardb
 - v3.20
 - phase:implement
+- edition:community
 - edition:enterprise-option
 status: stable
 product: scalardb
@@ -16,31 +17,26 @@ patch_version: 3.20.2
 doc_id: scalardb-analytics/create-scalardb-analytics-catalog
 lifecycle_phase: implement
 editions:
+- Community
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/scalardb-analytics/create-scalardb-analytics-catalog.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/scalardb-analytics/create-scalardb-analytics-catalog.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # Create a ScalarDB Analytics Catalog
 
 This guide explains how to create a ScalarDB Analytics catalog. The ScalarDB Analytics catalog serves as the central hub that organizes information from various underlying data sources, including database schemas and contact points, enabling you to run analytical queries across these data sources through a unified interface. This information is referred to as catalog information.
 
-:::warning
-
-You need to have a license key (trial license or commercial license) to use ScalarDB Analytics. If you don't have a license key, you can use a ready-to-use trial license key by following [How to Configure a Trial License Key](../scalar-licensing/trial.md). To obtain a commercial license, please [contact us](https://www.scalar-labs.com/contact-us).
-
-:::
-
 ## Set up ScalarDB Analytics server
 
-Catalog information is managed by a component called a ScalarDB Analytics server. So, you first need to set up a ScalarDB Analytics server. The ScalarDB Analytics server also performs several other tasks, such as collecting usage metering information and storing it in a file system or cloud blob storage.
+Catalog information is managed by a component called a ScalarDB Analytics server. So, you first need to set up a ScalarDB Analytics server. The ScalarDB Analytics server also performs several other tasks, such as collecting usage metering information (Enterprise Option only) and storing it in a file system or cloud blob storage.
 
 ### Prerequisites
 
@@ -64,32 +60,50 @@ scalar.db.analytics.server.db.username=analytics_user
 scalar.db.analytics.server.db.password=your_secure_password
 
 # gRPC server configuration (optional)
-scalar.db.analytics.server.catalog.port=11051  # default
-scalar.db.analytics.server.metering.port=11052  # default
+# Default: 11051
+scalar.db.analytics.server.catalog.port=11051
+# Default: 11052 (Enterprise Option only)
+scalar.db.analytics.server.metering.port=11052
 
 # TLS configuration (optional but recommended for production)
 scalar.db.analytics.server.tls.enabled=true
 scalar.db.analytics.server.tls.cert_chain_path=/path/to/server.crt
 scalar.db.analytics.server.tls.private_key_path=/path/to/server.key
 
-# License configuration (required)
+# License configuration (required, Enterprise Option only)
 scalar.db.analytics.server.licensing.license_key=<YOUR_LICENSE_KEY>
 scalar.db.analytics.server.licensing.license_check_cert_pem=<YOUR_LICENSE_CERT_PEM>
 
-# Metering storage configuration (required)
+# Metering storage configuration (required, Enterprise Option only)
 scalar.db.analytics.server.metering.storage.provider=filesystem
 scalar.db.analytics.server.metering.storage.path=/var/scalardb-analytics/metering
 ```
 
 :::note
 
-For production deployments, configure metering storage to use object storage (for example, Amazon S3, Google Cloud Storage, or Azure Blob Storage) instead of the local filesystem. For detailed configuration options, see [ScalarDB Analytics Configurations](./configurations.md).
+If you use the Enterprise Option, for production deployments, configure metering storage to use object storage (for example, Amazon S3, Google Cloud Storage, or Azure Blob Storage) instead of the local filesystem. For detailed configuration options, see [ScalarDB Analytics Configurations](./configurations.md).
 
 :::
 
 ### Start the ScalarDB Analytics server
 
-Start the ScalarDB Analytics server with your configuration, replacing `<X.Y.Z>` with the ScalarDB Analytics version you want to use. You can find available versions at the [container registry page](https://github.com/scalar-labs/scalardb-analytics/pkgs/container/scalardb-analytics-server-byol).
+Start the ScalarDB Analytics server with your configuration, replacing `<X.Y.Z>` with the ScalarDB Analytics version you want to use. The image name depends on the edition you use.
+
+**Community**
+
+You can find available versions at the [container registry page](https://github.com/scalar-labs/scalardb-analytics/pkgs/container/scalardb-analytics-server).
+
+```console
+docker run -d \
+  --name scalardb-analytics-server \
+  -p 11051:11051 \
+  -v /path/to/scalardb-analytics-server.properties:/scalardb-analytics-server/server.properties \
+  ghcr.io/scalar-labs/scalardb-analytics-server:<X.Y.Z>
+```
+
+**Enterprise Option**
+
+You can find available versions at the [container registry page](https://github.com/orgs/scalar-labs/packages/container/package/scalardb-analytics-enterprise-server).
 
 ```console
 docker run -d \
@@ -97,14 +111,14 @@ docker run -d \
   -p 11051:11051 \
   -p 11052:11052 \
   -v /path/to/scalardb-analytics-server.properties:/scalardb-analytics-server/server.properties \
-  ghcr.io/scalar-labs/scalardb-analytics-server:<X.Y.Z>
+  ghcr.io/scalar-labs/scalardb-analytics-enterprise-server:<X.Y.Z>
 ```
 
 The container uses the configuration file at `/scalardb-analytics-server/server.properties` by default.
 
 The ScalarDB Analytics server will perform the following during startup:
 
-1. Validate the license
+1. Validate the license (Enterprise Option only)
 2. Connect to the metadata database
 3. Start gRPC services on the configured ports
 4. Begin accepting client connections
@@ -117,17 +131,17 @@ Keep note of your server configuration (hostname and ports) as you will need thi
 
 ### Check server health (optional)
 
-If you want to verify the server is running properly, you can use grpc-health-probe (included in the container image):
+If you want to verify the server is running properly, you can use `grpc_health_probe` (included in the container image):
 
 ```console
 # Check catalog service health
-docker exec scalardb-analytics-server grpc-health-probe -addr=localhost:11051
+docker exec scalardb-analytics-server grpc_health_probe -addr=localhost:11051
 
-# Check metering service health
-docker exec scalardb-analytics-server grpc-health-probe -addr=localhost:11052
+# Check metering service health (Enterprise Option only)
+docker exec scalardb-analytics-server grpc_health_probe -addr=localhost:11052
 
 # For TLS-enabled servers
-docker exec scalardb-analytics-server grpc-health-probe -addr=localhost:11051 -tls -tls-ca-cert=/path/to/ca.crt
+docker exec scalardb-analytics-server grpc_health_probe -addr=localhost:11051 -tls -tls-ca-cert=/path/to/ca.crt
 ```
 
 ## Set up ScalarDB Analytics CLI
@@ -164,7 +178,6 @@ Create a configuration file named `client.properties` in your current directory:
 # Server connection
 scalar.db.analytics.client.server.host=localhost
 scalar.db.analytics.client.server.catalog.port=11051
-scalar.db.analytics.client.server.metering.port=11052
 
 # TLS/SSL configuration (if enabled on server)
 scalar.db.analytics.client.server.tls.enabled=true

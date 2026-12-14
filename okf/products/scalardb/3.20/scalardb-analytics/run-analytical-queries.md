@@ -7,6 +7,7 @@ tags:
 - scalardb
 - v3.20
 - phase:implement
+- edition:community
 - edition:enterprise-option
 status: stable
 product: scalardb
@@ -16,16 +17,17 @@ patch_version: 3.20.2
 doc_id: scalardb-analytics/run-analytical-queries
 lifecycle_phase: implement
 editions:
+- Community
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/scalardb-analytics/run-analytical-queries.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/scalardb-analytics/run-analytical-queries.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # Run Analytical Queries Through ScalarDB Analytics
@@ -52,7 +54,7 @@ ScalarDB Analytics requires specific Spark configurations to integrate with Scal
 To use ScalarDB Analytics with Spark, you need to configure:
 
 1. **ScalarDB Analytics package**: Add the JAR dependency that matches your Spark and Scala versions
-2. **Metering listener**: Register the listener to track resource usage for billing
+2. **Metering listener (Enterprise Option only)**: Register the listener to track resource usage for billing
 3. **Catalog registration**: Register a Spark catalog that connects to your ScalarDB Analytics server
 
 When configuring Spark, you must specify a catalog name that matches the catalog created on your ScalarDB Analytics server. This ensures Spark can correctly access the data sources managed by that catalog.
@@ -61,19 +63,39 @@ When configuring Spark, you must specify a catalog name that matches the catalog
 
 The following is a complete example configuration:
 
+**Community**
+
 ```conf
-# 1. ScalarDB Analytics package
+# ScalarDB Analytics package
 spark.jars.packages com.scalar-labs:scalardb-analytics-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>
 
-# 2. Metering listener
-spark.extraListeners com.scalar.db.analytics.spark.metering.ScalarDbAnalyticsListener
-
-# 3. Catalog registration
+# Catalog registration
 spark.sql.catalog.myanalytics com.scalar.db.analytics.spark.ScalarDbAnalyticsCatalog
+spark.sql.catalog.myanalytics.server.host analytics-server.example.com
+spark.sql.catalog.myanalytics.server.catalog.port 11051
+```
+
+**Enterprise Option**
+
+```conf
+# ScalarDB Analytics package
+spark.jars.packages com.scalar-labs:scalardb-analytics-enterprise-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>
+
+# Metering listener
+spark.extraListeners com.scalar.db.analytics.spark.enterprise.metering.ScalarDbAnalyticsListener
+
+# Catalog registration
+spark.sql.catalog.myanalytics com.scalar.db.analytics.spark.enterprise.ScalarDbAnalyticsCatalogEnterprise
 spark.sql.catalog.myanalytics.server.host analytics-server.example.com
 spark.sql.catalog.myanalytics.server.catalog.port 11051
 spark.sql.catalog.myanalytics.server.metering.port 11052
 ```
+
+:::important
+
+`ScalarDbAnalyticsCatalogEnterprise` requires the metering listener to be registered in `spark.extraListeners`. In addition, Spark must be able to connect to the metering service, which runs inside the Enterprise Option server (default port: `11052`). If either requirement isn't met, catalog initialization fails and queries cannot run. For details, see [Set Up Usage Metering in ScalarDB Analytics](./set-up-metering.md).
+
+:::
 
 The following describes what you should change the content in the angle brackets to:
 
@@ -111,7 +133,8 @@ dependencies {
 
 :::note
 
-If you bundle your application in a fat JAR by using plugins like Gradle Shadow or Maven Shade, exclude ScalarDB Analytics from the fat JAR by using configurations such as `provided` or `shadow`.
+- The artifact name in this guide is for the Community edition. If you use the Enterprise Option, use `scalardb-analytics-enterprise-spark-all-<SPARK_VERSION>_<SCALA_VERSION>` instead in all examples.
+- If you bundle your application in a fat JAR by using plugins like Gradle Shadow or Maven Shade, exclude ScalarDB Analytics from the fat JAR by using configurations such as `provided` or `shadow`.
 
 :::
 

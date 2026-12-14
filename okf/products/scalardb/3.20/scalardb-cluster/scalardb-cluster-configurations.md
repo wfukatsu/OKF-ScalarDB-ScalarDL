@@ -21,13 +21,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/scalardb-cluster/scalardb-cluster-configurations.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/scalardb-cluster/scalardb-cluster-configurations.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # ScalarDB Cluster Configurations
@@ -183,7 +183,7 @@ The following performance-related configurations are available for the Consensus
 #### `parallel_executor_count`
 
 - **Field:** `scalar.db.consensus_commit.parallel_executor_count`
-- **Description:** Number of executors (threads) for parallel execution. This number refers to the total number of threads across transactions in a ScalarDB Cluster node or a ScalarDB Core process.
+- **Description:** Number of executors (threads) for parallel execution. This number refers to the total number of threads across transactions in a ScalarDB Cluster node or a ScalarDB Core process. If asynchronous commit or asynchronous rollback is enabled, the same number also limits the threads that run those phases asynchronously. Those threads are in addition to the threads for parallel execution. While that many phases are running asynchronously, a transaction runs its commit phase or rollback phase before returning, instead of running the phase asynchronously.
 - **Default value:** `128`
 
 #### `parallel_preparation.enabled`
@@ -213,13 +213,13 @@ The following performance-related configurations are available for the Consensus
 #### `async_commit.enabled`
 
 - **Field:** `scalar.db.consensus_commit.async_commit.enabled`
-- **Description:** Whether or not the commit phase is executed asynchronously.
+- **Description:** Whether or not the commit phase is executed asynchronously. The number of threads that run the phase asynchronously is limited by `scalar.db.consensus_commit.parallel_executor_count`.
 - **Default value:** `false`
 
 #### `async_rollback.enabled`
 
 - **Field:** `scalar.db.consensus_commit.async_rollback.enabled`
-- **Description:** Whether or not the rollback phase is executed asynchronously.
+- **Description:** Whether or not the rollback phase is executed asynchronously. The number of threads that run the phase asynchronously is limited by `scalar.db.consensus_commit.parallel_executor_count`.
 - **Default value:** The value of `scalar.db.consensus_commit.async_commit.enabled`
 
 #### `parallel_implicit_pre_read.enabled`
@@ -227,6 +227,18 @@ The following performance-related configurations are available for the Consensus
 - **Field:** `scalar.db.consensus_commit.parallel_implicit_pre_read.enabled`
 - **Description:** Whether or not implicit pre-read is executed in parallel.
 - **Default value:** `true`
+
+#### `parallel_batch_get.enabled`
+
+- **Field:** `scalar.db.consensus_commit.parallel_batch_get.enabled`
+- **Description:** Whether or not consecutive `Get` operations in a Batch operation are executed in parallel. `Get` operations that use a secondary index are not executed in parallel.
+- **Default value:** `true`
+
+#### `parallel_batch_get.max_concurrency_per_batch`
+
+- **Field:** `scalar.db.consensus_commit.parallel_batch_get.max_concurrency_per_batch`
+- **Description:** Maximum number of threads that execute the `Get` operations in a single Batch operation in parallel. This number includes the thread that executes the Batch operation. The other threads come from the threads for parallel execution, whose number is specified by `scalar.db.consensus_commit.parallel_executor_count`.
+- **Default value:** `16`
 
 #### `one_phase_commit.enabled`
 
@@ -1000,7 +1012,7 @@ The following shows the authentication and authorization configurations for Scal
 #### `auth.pepper`
 
 - **Field:** `scalar.db.cluster.auth.pepper`
-- **Description:** A secret value added to a password before hashing. If not specified, the password is hashed without pepper.
+- **Description:** A secret value added to a password before hashing. If not specified, the password is hashed without pepper. The pepper must be 32 bytes or less when encoded in UTF-8. For details, see [Passwords and pepper](./scalardb-auth-with-sql.md#passwords-and-pepper).
 - **Default value:** empty
 
 ### OIDC configurations

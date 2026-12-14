@@ -19,13 +19,13 @@ editions:
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/scalardb-analytics/deployment-local.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/scalardb-analytics/deployment-local.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # Deploy ScalarDB Analytics Locally
@@ -202,6 +202,8 @@ The following is an example of a simple configuration.
 ```shell
 cat <<EOF > analytics-server-custom-values.yaml
 scalarDbAnalyticsServer:
+  image:
+    repository: ghcr.io/scalar-labs/scalardb-analytics-enterprise-server
   properties: |
     scalar.db.analytics.server.catalog.port=11051
     scalar.db.analytics.server.metering.port=11052
@@ -466,14 +468,14 @@ Create a `spark-defaults.conf` file by changing the content in the angle bracket
 
 ```shell
 cat <<EOF > ./conf/spark-defaults.conf
-spark.jars.packages com.scalar-labs:scalardb-analytics-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>
+spark.jars.packages com.scalar-labs:scalardb-analytics-enterprise-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>
 
-spark.sql.catalog.<CATALOG_NAME> com.scalar.db.analytics.spark.ScalarDbAnalyticsCatalog
+spark.sql.catalog.<CATALOG_NAME> com.scalar.db.analytics.spark.enterprise.ScalarDbAnalyticsCatalogEnterprise
 spark.sql.catalog.<CATALOG_NAME>.server.host <ANALYTICS_SERVER_HOST>
 spark.sql.catalog.<CATALOG_NAME>.server.catalog.port 11051
 spark.sql.catalog.<CATALOG_NAME>.server.metering.port 11052
 
-spark.extraListeners com.scalar.db.analytics.spark.metering.ScalarDbAnalyticsListener
+spark.extraListeners com.scalar.db.analytics.spark.enterprise.metering.ScalarDbAnalyticsListener
 EOF
 ```
 

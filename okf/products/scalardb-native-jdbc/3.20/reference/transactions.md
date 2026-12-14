@@ -2,7 +2,7 @@
 type: Reference
 title: Transactions and isolation levels
 description: 'This page describes how transactions through the driver behave beside ScalarDB transactions on the same tables: which isolation level to use and the ScalarDB settings that must match it, conflicts and retries, read-only transactions, and...'
-resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/transactions.md
+resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/transactions.md
 tags:
 - scalardb-native-jdbc
 - v3.20
@@ -12,19 +12,19 @@ status: stable
 product: scalardb-native-jdbc
 product_title: ScalarDB Native JDBC
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 prerelease: false
 doc_id: reference/transactions
 lifecycle_phase: design
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:38:50Z'
+  at: '2026-12-14T12:46:25Z'
 sources:
 - id: scalardb-native-jdbc
-  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/transactions.md
+  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/transactions.md
   title: ScalarDB Native JDBC source repository — docs/transactions.md
   author: process:scalar-labs/scalardb-native-jdbc
-  last_modified: '2026-11-26T20:16:56Z'
+  last_modified: '2026-12-02T13:50:31Z'
 ---
 
 # Transactions and isolation levels
@@ -140,8 +140,8 @@ committed, so it cannot hand the driver the old values; the driver has to find t
 Both costs remain when no ScalarDB transaction is running, because the driver can only know that
 by checking. A write costs noticeably more at READ COMMITTED than at SNAPSHOT, and TPC-C commits
 fewer transactions at READ COMMITTED on both PostgreSQL and Oracle, in both layouts; the benchmark
-pages have the figures ([PostgreSQL](https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/benchmarks/benchbase-postgresql-aws.md),
-[Oracle](https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/benchmarks/benchbase-oracle-aws.md)). Choose READ COMMITTED
+pages have the figures ([PostgreSQL](https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/benchmarks/benchbase-postgresql-aws.md),
+[Oracle](https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/benchmarks/benchbase-oracle-aws.md)). Choose READ COMMITTED
 for its behaviour, reads that never fail, and not for speed.
 
 ### Setting the level

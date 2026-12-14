@@ -2,7 +2,7 @@
 type: Reference
 title: ScalarDB Native JDBC SQL support
 description: What the driver runs and what it refuses on ScalarDB tables, per database engine, and how passthrough behaves.
-resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/sql-support.md
+resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/sql-support.md
 tags:
 - scalardb-native-jdbc
 - v3.20
@@ -12,19 +12,19 @@ status: stable
 product: scalardb-native-jdbc
 product_title: ScalarDB Native JDBC
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 prerelease: false
 doc_id: reference/sql-support
 lifecycle_phase: implement
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:38:50Z'
+  at: '2026-12-14T12:46:25Z'
 sources:
 - id: scalardb-native-jdbc
-  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/sql-support.md
+  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/sql-support.md
   title: ScalarDB Native JDBC source repository — docs/sql-support.md
   author: process:scalar-labs/scalardb-native-jdbc
-  last_modified: '2026-11-26T20:16:56Z'
+  last_modified: '2026-12-02T13:50:31Z'
 ---
 
 # SQL support
@@ -256,4 +256,4 @@ a ScalarDB table.
 
 A statement text the connection has seen costs the driver a few microseconds. A new text costs
 about 0.1 ms, and 0.6-0.8 ms on PostgreSQL, which also asks the server for its plan
-([benchmarks/read-overhead.md](https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/benchmarks/read-overhead.md)).
+([benchmarks/read-overhead.md](https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/benchmarks/read-overhead.md)).

@@ -2,7 +2,7 @@
 type: Reference
 title: ScalarDB PostgreSQL Frontend limitations
 description: What the PostgreSQL frontend cannot do, what it accepts but only partly honors, and the results that can differ from PostgreSQL without an error.
-resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/LIMITATIONS.md
+resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/3a56d20d170069755da8dee8f685842d9ed132ac/LIMITATIONS.md
 tags:
 - scalardb-postgres-frontend
 - v3.20
@@ -17,13 +17,13 @@ doc_id: limitations
 lifecycle_phase: design
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:51Z'
+  at: '2026-12-14T12:46:23Z'
 sources:
 - id: scalardb-postgres-frontend
-  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/LIMITATIONS.md
+  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/3a56d20d170069755da8dee8f685842d9ed132ac/LIMITATIONS.md
   title: ScalarDB PostgreSQL Frontend source repository — LIMITATIONS.md
   author: process:scalar-labs/scalardb-postgres-frontend
-  last_modified: '2026-11-25T20:08:46Z'
+  last_modified: '2026-12-14T09:56:45Z'
 ---
 
 # Limitations to know
@@ -50,7 +50,7 @@ at the end of this section.
   lifetime (`scalar.db.cluster.auth.auth_token_expiration_time_minutes`, a day by default) after `ALTER
   USER ... PASSWORD` or after the user is dropped and re-created, as long as it logged in through this
   frontend process before: shorten that setting on the nodes, or restart the frontend after such a
-  change ([details](https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/difftest/cluster-auth/cluster-issue-stale-passwords.md)).
+  change ([details](https://github.com/scalar-labs/scalardb-postgres-frontend/blob/3a56d20d170069755da8dee8f685842d9ed132ac/difftest/cluster-auth/cluster-issue-stale-passwords.md)).
 - **Users, roles and privileges are Cluster's.** With authentication on, `CREATE USER`/`ROLE`,
   `ALTER USER`/`ROLE`, `DROP USER`/`ROLE`, `GRANT` and `REVOKE` act on Cluster's users through
   `AuthAdmin`; with `auth=none` they fail with `0A000`. Privileges mean what they mean in ScalarDB
@@ -192,7 +192,7 @@ at the end of this section.
   (visible in psql and as a driver warning) and then ignored: violating rows are stored, and an
   omitted column with a `DEFAULT` reads `NULL`. `serial` columns do not generate values.
 - **Declared types are recorded in the frontend's metadata table** (`docs/type-encoding.md`): `CHAR(n)`,
-  `VARCHAR(n)`, `SMALLINT`, `NUMERIC`, `JSON` and `JSONB` keep their declaration and PostgreSQL's rules for it
+  `VARCHAR(n)`, `SMALLINT`, `NUMERIC`, `JSON`, `JSONB` and `UUID` keep their declaration and PostgreSQL's rules for it
   (`amount NUMERIC(10,2)` is a ScalarDB `BIGINT` column `amount` holding cents, and a row in
   `scalardb_postgres_frontend.column_types` saying so). The table is created once with `CREATE FRONTEND
   METADATA TABLES`; until then such a declaration is refused (`55000`). With Cluster authentication the
@@ -233,6 +233,12 @@ at the end of this section.
   control character (`42602`): PostgreSQL allows them in quoted identifiers, but ScalarDB's JDBC
   storage writes names into SQL without escaping them. A table or schema name may not contain a dot
   either (`42602`): ScalarDB, and the frontend's metadata table, key tables by `namespace.table`.
+- **Seven words PostgreSQL takes as names must be quoted.** `between`, `current`, `exclude`, `exists`,
+  `set`, `unbounded` and `unknown` are refused (`42601`) as unquoted column, table or alias names in
+  most places, since PostgreSQL's own syntax uses them where a name could stand; write `"current"`.
+  So does `if` as a table name in `CREATE TABLE`.
+  Other words the frontend's SQL parser reserves for other dialects, such as `sample`, `csv`, `uuid`,
+  `int` or `blob`, are read as names as PostgreSQL reads them.
 - **Keys, and the MySQL backend.** ScalarDB refuses an empty string as a partition key value
   (`22023`). On MySQL, ScalarDB creates key and indexed `TEXT` columns as `varchar(128)`
   (`scalar.db.jdbc.mysql.variable_key_column_size`), so a longer value fails at commit (`22001`),
@@ -364,6 +370,15 @@ the result is not what PostgreSQL would return.
   the writes before it and runs on its own, so a later failure no longer undoes those earlier writes.
   The reason is that ScalarDB refuses a scan over records its transaction already wrote
   (`DB-CORE-10106`). Inside `BEGIN` ... `COMMIT` the mix stays atomic, but such a scan fails.
+  Most syntax errors are found before anything runs, as in PostgreSQL: if a statement of a Query
+  string is refused by the SQL parser, or the string ends inside a quote or a comment, none of its
+  statements run. Some are found only when they run, after the statements before them:
+  - statements the frontend reads without its SQL parser: `BEGIN`, `COMMIT`, `ROLLBACK`,
+    `SAVEPOINT`, `RELEASE`, `SET`, `RESET`, `SHOW`, `DISCARD`, `CLOSE`, `UNLISTEN`, `DEALLOCATE`,
+    `EXPLAIN`, `VACUUM`, users and privileges;
+  - PostgreSQL commands the frontend does not support (`LISTEN`, `COPY`, `LOCK`, `DO`, `CALL`,
+    `CREATE EXTENSION`, ...), and text the parser takes for one of them, such as a `DROP` or
+    `ALTER` it cannot read: these are refused as unsupported when they run.
 - **A value where PostgreSQL raises an error.** `REAL` arithmetic runs in double precision, so a
   product beyond `3.4e38` is returned rather than refused; an aggregate that would overflow in a
   group that `HAVING` discards is never evaluated; `round(double, n)` and `max(boolean)` are

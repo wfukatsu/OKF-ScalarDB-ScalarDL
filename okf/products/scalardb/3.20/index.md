@@ -18,13 +18,13 @@ is_latest: true
 concept_count: 207
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/tree/07f1d405c35c0f571144367a064e997c61f1bb69
+  resource: https://github.com/scalar-labs/docs-scalardb/tree/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7
   title: ScalarDB documentation repository
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # ScalarDB 3.20
@@ -37,7 +37,7 @@ Supported release.
 | Documentation version | 3.20 |
 | Newest patch release described | 3.20.2 |
 | Docs site | https://scalardb.scalar-labs.com/docs/latest/ |
-| Upstream source | https://github.com/scalar-labs/docs-scalardb @ `07f1d405c35c` |
+| Upstream source | https://github.com/scalar-labs/docs-scalardb @ `85ac53f9b4ad` |
 | Concepts in this version | 207 |
 
 ## By lifecycle phase

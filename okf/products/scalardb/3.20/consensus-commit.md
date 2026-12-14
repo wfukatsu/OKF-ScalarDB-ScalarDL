@@ -23,13 +23,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/consensus-commit.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/consensus-commit.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # Consensus Commit Protocol
@@ -241,7 +241,7 @@ The Consensus Commit protocol employs several performance optimizations.
 
 Consensus Commit executes each phase of the atomic commitment protocol in parallel, using intra-transaction parallelism without sacrificing correctness. Specifically, it tries to execute the prepare-records phase by writing records with PREPARED status in parallel. Likewise, it uses a similar parallel execution for the validate-records phase, the commit-records phase, and the rollback process.
 
-You can enable respective parallel execution by using the following parameters:
+Parallel execution is enabled by default. You can disable respective parallel execution by using the following parameters:
 
 * Prepare-records phase
   * `scalar.db.consensus_commit.parallel_preparation.enabled`
@@ -251,6 +251,15 @@ You can enable respective parallel execution by using the following parameters:
   * `scalar.db.consensus_commit.parallel_commit.enabled`
 * Rollback processing
   * `scalar.db.consensus_commit.parallel_rollback.enabled`
+
+In addition, Consensus Commit executes consecutive `Get` operations in a [Batch operation](./api-guide.md#batch-operation) in parallel, except for `Get` operations that use a secondary index. It also executes implicit pre-read in parallel when committing a transaction. Implicit pre-read is the read that ScalarDB performs on behalf of the application when the transaction updates or deletes a record without having read the record.
+
+Parallel execution is enabled by default. You can disable respective parallel execution by using the following parameters:
+
+* `Get` operations in a Batch operation
+  * `scalar.db.consensus_commit.parallel_batch_get.enabled`
+* Implicit pre-read
+  * `scalar.db.consensus_commit.parallel_implicit_pre_read.enabled`
 
 You can also configure the execution parallelism by using the following parameter:
 

@@ -2,7 +2,7 @@
 type: Development Guide
 title: Security
 description: In a ScalarDB Cluster node with authentication enabled, PostgreSQL clients log in as ScalarDB Cluster users, and ScalarDB Cluster enforces those users' privileges on every statement. This page explains how clients log in, how to manage...
-resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/docs/user/security.md
+resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/3a56d20d170069755da8dee8f685842d9ed132ac/docs/user/security.md
 tags:
 - scalardb-postgres-frontend
 - v3.20
@@ -18,13 +18,13 @@ doc_id: user/security
 lifecycle_phase: operate
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:51Z'
+  at: '2026-12-14T12:46:23Z'
 sources:
 - id: scalardb-postgres-frontend
-  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/docs/user/security.md
+  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/3a56d20d170069755da8dee8f685842d9ed132ac/docs/user/security.md
   title: ScalarDB PostgreSQL Frontend source repository — docs/user/security.md
   author: process:scalar-labs/scalardb-postgres-frontend
-  last_modified: '2026-11-25T20:08:46Z'
+  last_modified: '2026-12-14T09:56:45Z'
 ---
 
 # Security
@@ -100,7 +100,9 @@ can occur:
 
 A login token lasts for `scalar.db.cluster.auth.auth_token_expiration_time_minutes` (one day by default).
 Set your connection pool's maximum connection lifetime below that value, so that the pool replaces
-connections before their tokens expire. `SET ROLE` and `SET SESSION AUTHORIZATION` are refused.
+connections before their tokens expire. `SET ROLE` and `SET SESSION AUTHORIZATION` are refused, except
+`SET SESSION AUTHORIZATION DEFAULT` and `RESET SESSION AUTHORIZATION`, which return to the user who
+logged in and so change nothing.
 
 :::warning
 

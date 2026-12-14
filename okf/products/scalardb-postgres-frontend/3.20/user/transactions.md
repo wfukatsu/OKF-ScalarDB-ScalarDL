@@ -2,7 +2,7 @@
 type: Development Guide
 title: Transactions
 description: Every statement that the frontend runs is a ScalarDB transaction, or part of one. ScalarDB's transactions are ACID, and they can span several backing databases when ScalarDB is configured with more than one storage, which PostgreSQL alone...
-resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/docs/user/transactions.md
+resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/3a56d20d170069755da8dee8f685842d9ed132ac/docs/user/transactions.md
 tags:
 - scalardb-postgres-frontend
 - v3.20
@@ -18,13 +18,13 @@ doc_id: user/transactions
 lifecycle_phase: implement
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:51Z'
+  at: '2026-12-14T12:46:23Z'
 sources:
 - id: scalardb-postgres-frontend
-  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/docs/user/transactions.md
+  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/3a56d20d170069755da8dee8f685842d9ed132ac/docs/user/transactions.md
   title: ScalarDB PostgreSQL Frontend source repository — docs/user/transactions.md
   author: process:scalar-labs/scalardb-postgres-frontend
-  last_modified: '2026-11-25T20:08:46Z'
+  last_modified: '2026-12-14T09:56:45Z'
 ---
 
 # Transactions

@@ -2,7 +2,7 @@
 type: Tutorial
 title: Getting started with ScalarDB Native JDBC
 description: This guide takes two existing applications, each with its own database, and integrates them with ScalarDB without merging them. Both keep their SQL and their databases' own transactions through ScalarDB Native JDBC. Then one of them adds a...
-resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/getting-started.md
+resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/getting-started.md
 tags:
 - scalardb-native-jdbc
 - v3.20
@@ -11,19 +11,19 @@ status: stable
 product: scalardb-native-jdbc
 product_title: ScalarDB Native JDBC
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 prerelease: false
 doc_id: getting-started
 lifecycle_phase: implement
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:38:50Z'
+  at: '2026-12-14T12:46:25Z'
 sources:
 - id: scalardb-native-jdbc
-  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/docs/getting-started.md
+  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/docs/getting-started.md
   title: ScalarDB Native JDBC source repository — docs/getting-started.md
   author: process:scalar-labs/scalardb-native-jdbc
-  last_modified: '2026-11-26T20:16:56Z'
+  last_modified: '2026-12-02T13:50:31Z'
 ---
 
 # Getting started with ScalarDB Native JDBC
@@ -107,7 +107,7 @@ want local transactions, you can stop after step 5. If a step fails with an erro
   The example and the driver themselves run on Java 11 or later.
 - Docker, for the two databases and the PostgreSQL frontend. Step 6 pulls the frontend's image,
   `ghcr.io/scalar-labs/scalardb-postgres-frontend:3.20.1`.
-- This repository's [`samples/getting-started`](https://github.com/scalar-labs/scalardb-native-jdbc/tree/c022dbce3ca8e052ae224e1615affe3fc67edc1a/samples/getting-started) directory. It holds every
+- This repository's [`samples/getting-started`](https://github.com/scalar-labs/scalardb-native-jdbc/tree/9e5bad4f4fe8a87a633340061cef497807695ecb/samples/getting-started) directory. It holds every
   file the guide uses, so you don't copy any from this page.
 - From the [ScalarDB releases](https://github.com/scalar-labs/scalardb/releases), ScalarDB 3.20's
   Schema Loader, `scalardb-schema-loader-3.20.0.jar`, about 170 MB. Download `scalardb-schema-loader`, not

@@ -2,7 +2,7 @@
 type: Concept
 title: ScalarDB Native JDBC
 description: ScalarDB Native JDBC lets an application use its database's own SQL and transactions on tables that ScalarDB also manages. ScalarDB's transactions on the same tables keep their guarantees.
-resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/README.md
+resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/README.md
 tags:
 - scalardb-native-jdbc
 - v3.20
@@ -11,19 +11,19 @@ status: stable
 product: scalardb-native-jdbc
 product_title: ScalarDB Native JDBC
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 prerelease: false
 doc_id: overview
 lifecycle_phase: design
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:38:50Z'
+  at: '2026-12-14T12:46:25Z'
 sources:
 - id: scalardb-native-jdbc
-  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/README.md
+  resource: https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/README.md
   title: ScalarDB Native JDBC source repository — README.md
   author: process:scalar-labs/scalardb-native-jdbc
-  last_modified: '2026-11-26T20:16:56Z'
+  last_modified: '2026-12-02T13:50:31Z'
 ---
 
 # ScalarDB Native JDBC
@@ -162,8 +162,8 @@ use for MySQL too, mssql-jdbc 13.6.0.jre11 and ojdbc11 23.26.3.0.0; not MySQL Co
 
 ## Building
 
-Building the driver and running its tests: [CONTRIBUTING.md](https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/CONTRIBUTING.md).
+Building the driver and running its tests: [CONTRIBUTING.md](https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/CONTRIBUTING.md).
 
 ## License
 
-ScalarDB Native JDBC is licensed under the [Apache License, Version 2.0](https://github.com/scalar-labs/scalardb-native-jdbc/blob/c022dbce3ca8e052ae224e1615affe3fc67edc1a/LICENSE).
+ScalarDB Native JDBC is licensed under the [Apache License, Version 2.0](https://github.com/scalar-labs/scalardb-native-jdbc/blob/9e5bad4f4fe8a87a633340061cef497807695ecb/LICENSE).

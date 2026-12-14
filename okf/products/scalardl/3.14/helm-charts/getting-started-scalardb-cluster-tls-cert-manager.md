@@ -21,13 +21,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:45Z'
+  at: '2026-12-14T12:46:16Z'
 sources:
 - id: docs-scalardl
-  resource: https://github.com/scalar-labs/docs-scalardl/blob/13285c8a5ff48c89c31ac9142b0fafaf0fb10578/docs/helm-charts/getting-started-scalardb-cluster-tls-cert-manager.mdx
+  resource: https://github.com/scalar-labs/docs-scalardl/blob/c617cb4cb756162ee3983424e01ef9a9db562024/docs/helm-charts/getting-started-scalardb-cluster-tls-cert-manager.mdx
   title: ScalarDL documentation source (MDX)
   author: process:scalar-labs/docs-scalardl
-  last_modified: '2026-12-01T16:52:08Z'
+  last_modified: '2026-12-11T02:12:06Z'
 ---
 
 # Getting Started with Helm Charts (ScalarDB Cluster with TLS by Using cert-manager)

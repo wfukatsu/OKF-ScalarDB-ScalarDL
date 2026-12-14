@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: How to Configure a Trial License Key
-description: You can use the following trial license keys for ScalarDB Enterprise Standard/Premium and ScalarDB Analytics. If you have a commercial license key, please refer to How to Configure a Commercial License Key to configure your license key.
+description: You can use the following trial license keys for ScalarDB Enterprise Standard/Premium and the ScalarDB Analytics Enterprise Option. If you have a commercial license key, please refer to How to Configure a Commercial License Key to...
 resource: https://scalardb.scalar-labs.com/docs/latest/scalar-licensing/trial/
 tags:
 - scalardb
@@ -23,20 +23,20 @@ editions:
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/scalar-licensing/trial.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/scalar-licensing/trial.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # How to Configure a Trial License Key
 
-You can use the following trial license keys for ScalarDB Enterprise Standard/Premium and ScalarDB Analytics. If you have a commercial license key, please refer to [How to Configure a Commercial License Key](./commercial.md) to configure your license key.
+You can use the following trial license keys for ScalarDB Enterprise Standard/Premium and the ScalarDB Analytics Enterprise Option. If you have a commercial license key, please refer to [How to Configure a Commercial License Key](./commercial.md) to configure your license key.
 
-To run ScalarDB Enterprise Standard/Premium or ScalarDB Analytics, you must create a configuration file and add the trial license key and the certificate to the file. In your configuration file, copy one of the following configurations, based on the product you're using, and paste the contents in the configuration file.
+To run ScalarDB Enterprise Standard/Premium or the ScalarDB Analytics Enterprise Option, you must create a configuration file and add the trial license key and the certificate to the file. In your configuration file, copy one of the following configurations, based on the product you're using, and paste the contents in the configuration file.
 
 :::warning
 
@@ -50,7 +50,7 @@ To run ScalarDB Enterprise Standard/Premium or ScalarDB Analytics, you must crea
 
 :::note
 
-ScalarDB Core is available as open-source software under the Apache 2.0 License on [GitHub](https://github.com/scalar-labs/scalardb).
+The Community editions of ScalarDB Core and ScalarDB Analytics are available on GitHub ([ScalarDB](https://github.com/scalar-labs/scalardb) and [ScalarDB Analytics](https://github.com/scalar-labs/scalardb-analytics)). The Community editions don't require a license key.
 
 :::
 

@@ -21,13 +21,13 @@ editions:
 - Enterprise Premium
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/scalardb-cluster/api-guide.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/scalardb-cluster/api-guide.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # ScalarDB Cluster Java API Guide
@@ -2105,6 +2105,12 @@ Unlike the other operation attributes, `cc-transaction-isolation` cannot be appl
 
 You can use the [`ConsensusCommitOperationAttributes`](https://javadoc.io/static/com.scalar-labs/scalardb/3.20.2/com/scalar/db/transaction/consensuscommit/ConsensusCommitOperationAttributes.html) utility class to set this attribute.
 
+###### Authentication attributes
+
+When authentication and authorization are enabled in ScalarDB Cluster, you can pass credentials as operation attributes, such as `auth-type`. Unlike the other attributes, these attributes are interpreted as credentials only in specific places, such as the `begin()` method on the transaction manager, and are not merged into the operations in the transaction. If you set them on an operation that you execute within a transaction, they are not used as credentials. For the list of the attributes and the places where you can specify them, see [Passing credentials as operation attributes](./scalardb-auth-with-sql.md#passing-credentials-as-operation-attributes).
+
+You can use the [`AuthOperationAttributes`](https://javadoc.io/static/com.scalar-labs/scalardb-cluster-java-client-sdk/3.20.2/com/scalar/db/cluster/client/AuthOperationAttributes.html) utility class to set these attributes.
+
 #### Commit a transaction
 
 After executing CRUD operations, you need to commit a transaction to finish it.
@@ -2530,6 +2536,8 @@ GlobalTransaction globalTransaction = transactionManager.startReadOnly();
 
 You can specify a map of transaction-scoped attributes when beginning or starting a global transaction. The specified attributes are merged into every operation issued within the transaction, so configuration that should apply uniformly across the whole transaction can be specified once at begin time. If an operation already has the same attribute key, the attribute on the operation takes precedence.
 
+The attributes that carry authentication credentials are an exception: they are not merged into the operations in the branches. The credentials are used only to begin, commit, and roll back the global transaction. For details, see [For a global transaction by using the primitive interface](./scalardb-auth-with-sql.md#for-a-global-transaction-by-using-the-primitive-interface).
+
 You can begin or start a global transaction with attributes as follows:
 
 ```java
@@ -2593,6 +2601,8 @@ String transactionId = branch.getGlobalTransactionId();
 ##### Begin or start a branch with attributes
 
 You can specify a map of per-branch attributes when beginning or starting a branch. The specified attributes are attached to every operation issued on that branch. If an operation already has the same attribute key, the attribute on the operation takes precedence. Likewise, if the same attribute key is also specified for the global transaction, the per-branch attribute takes precedence. In other words, the narrower scope always takes precedence.
+
+To specify the authentication credentials for the operations in a branch, pass the attributes that carry the credentials when beginning or starting the branch. For details, see [For a global transaction by using the primitive interface](./scalardb-auth-with-sql.md#for-a-global-transaction-by-using-the-primitive-interface).
 
 You can begin or start a branch with attributes as follows:
 

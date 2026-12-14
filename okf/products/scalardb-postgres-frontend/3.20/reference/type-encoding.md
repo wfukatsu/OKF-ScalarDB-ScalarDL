@@ -2,7 +2,7 @@
 type: Reference
 title: Declared types in the frontend's metadata table
 description: ScalarDB has no decimal type, no type modifiers and no metadata a client can attach to a column. So when a PostgreSQL client declares a type ScalarDB cannot hold as is, the frontend stores the value in a form that keeps it exact, under the...
-resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/docs/type-encoding.md
+resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/3a56d20d170069755da8dee8f685842d9ed132ac/docs/type-encoding.md
 tags:
 - scalardb-postgres-frontend
 - v3.20
@@ -18,13 +18,13 @@ doc_id: reference/type-encoding
 lifecycle_phase: implement
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:51Z'
+  at: '2026-12-14T12:46:23Z'
 sources:
 - id: scalardb-postgres-frontend
-  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/docs/type-encoding.md
+  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/3a56d20d170069755da8dee8f685842d9ed132ac/docs/type-encoding.md
   title: ScalarDB PostgreSQL Frontend source repository — docs/type-encoding.md
   author: process:scalar-labs/scalardb-postgres-frontend
-  last_modified: '2026-11-25T20:08:46Z'
+  last_modified: '2026-12-14T09:56:45Z'
 ---
 
 # Declared types in the frontend's metadata table
@@ -74,7 +74,7 @@ two properties.
 |---|---|---|---|
 | `full_table_name` | TEXT | partition | `namespace.table`, as in ScalarDB's metadata table |
 | `column_name` | TEXT | clustering | the column's name, the same in ScalarDB and to clients |
-| `sql_type` | TEXT | | `NUMERIC`, `VARCHAR`, `CHAR`, `SMALLINT`, `JSON`, `JSONB`, `TIMESTAMP` or `TIMESTAMPTZ` |
+| `sql_type` | TEXT | | `NUMERIC`, `VARCHAR`, `CHAR`, `SMALLINT`, `JSON`, `JSONB`, `UUID`, `TIMESTAMP` or `TIMESTAMPTZ` |
 | `type_precision` | INT | | NUMERIC digits, null for NUMERIC without a precision; TIMESTAMP fraction digits |
 | `type_scale` | INT | | NUMERIC scale; null when `type_precision` is |
 | `type_length` | INT | | n of `VARCHAR(n)` and `CHAR(n)` |
@@ -94,12 +94,17 @@ One row per column with a declared type; a table with none has no rows.
 | `SMALLINT`, `INT2` | SMALLINT | `INT` | INT | −32768 to 32767 |
 | `JSON` | JSON | `TEXT` | TEXT | valid JSON, as written |
 | `JSONB` | JSONB | `TEXT` | TEXT | valid JSON as PostgreSQL normalises jsonb: keys sorted by length then bytes, the last of a duplicate key, `": "` and `", "` separators |
+| `UUID` | UUID | `TEXT` | TEXT | the uuid in PostgreSQL's canonical form: 32 lower-case hex digits, hyphenated 8-4-4-4-12 |
 | `TIMESTAMP(p)`, `TIMESTAMPTZ(p)`, p ≤ 3 | TIMESTAMP, TIMESTAMPTZ | `TIMESTAMP`, `TIMESTAMPTZ` | TIMESTAMP, TIMESTAMPTZ | ScalarDB's own value, written rounded to p fraction digits as PostgreSQL rounds |
 
 A negative scale is allowed: `NUMERIC(5,-2)` stores 12300 as 123. A `DECIMAL_TEXT` column cannot be a key or
 index column: ScalarDB would compare its text, not its number. Neither can a `JSON` or `JSONB` column, and
 conditions on one are evaluated in the frontend: jsonb compares by value (`1.0` equals `1.00`), json not at
-all. A `JSONB` value another client stored unnormalised still reads as that value. A `TIMESTAMP` or
+all. A `JSONB` value another client stored unnormalised still reads as that value. A `UUID` column can be a key: its
+canonical text sorts as PostgreSQL sorts uuids, by their bytes. A uuid another client stored in another form
+(upper case, braces) reads as that uuid, but conditions sent to ScalarDB (keys, indexes, `=`, `<>`, ranges)
+compare the stored text and miss it, while those the frontend evaluates find it: write uuids in the canonical
+form. A `TIMESTAMP` or
 `TIMESTAMPTZ` without a precision (or with more than 3) has no row: ScalarDB keeps milliseconds, so a value
 with a finer fraction is refused (`0A000`) instead of being rounded or cut. `VARCHAR` without a length is plain `TEXT`, with
 no row.

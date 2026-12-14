@@ -7,6 +7,7 @@ tags:
 - scalardb
 - v3.20
 - phase:implement
+- edition:community
 - edition:enterprise-option
 status: stable
 product: scalardb
@@ -16,16 +17,17 @@ patch_version: 3.20.2
 doc_id: scalardb-analytics/configurations
 lifecycle_phase: implement
 editions:
+- Community
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/scalardb-analytics/configurations.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/scalardb-analytics/configurations.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # ScalarDB Analytics Configurations
@@ -36,7 +38,7 @@ This page provides a comprehensive reference for configuring all components of S
 
 ScalarDB Analytics consists of three main components that require configuration:
 
-1. **ScalarDB Analytics server** - The server that hosts the catalog information and metering services
+1. **ScalarDB Analytics server** - The server that hosts the catalog information and, in the Enterprise Option, the metering services
 2. **CLI client** - The command-line interface for managing catalogs and data sources
 3. **Spark integration** - Configuration for using ScalarDB Analytics with Apache Spark
 
@@ -75,6 +77,12 @@ Configure network settings including service ports and TLS/SSL encryption.
 
 #### `metering.port`
 
+:::note
+
+This is an Enterprise Option–only feature. The Community edition of ScalarDB Analytics doesn't include usage metering.
+
+:::
+
 - **Field:** `scalar.db.analytics.server.metering.port`
 - **Description:** Port for the metering service.
 - **Default value:** `11052`
@@ -96,6 +104,12 @@ Configure network settings including service ports and TLS/SSL encryption.
 - **Description:** Path to the server private key file. Required when `tls.enabled` is `true`.
 
 ### License configuration
+
+:::note
+
+This is an Enterprise Option–only feature. The Community edition of ScalarDB Analytics doesn't require a license key.
+
+:::
 
 Configure your ScalarDB Analytics license.
 
@@ -188,6 +202,12 @@ Configure authentication and authorization for the ScalarDB Analytics server. Fo
 
 ### Metering storage configuration
 
+:::note
+
+This is an Enterprise Option–only feature. The Community edition of ScalarDB Analytics doesn't include usage metering.
+
+:::
+
 Configure storage for metering data.
 
 #### `metering.storage.provider`
@@ -241,14 +261,7 @@ The following is a list of configurations for connecting to the server.
 #### `server.catalog.port`
 
 - **Field:** `scalar.db.analytics.client.server.catalog.port`
-- **Description:** Port number for the catalog service.
-- **Default value:** `11051`
-
-#### `server.metering.port`
-
-- **Field:** `scalar.db.analytics.client.server.metering.port`
-- **Description:** Port number for the metering service.
-- **Default value:** `11052`
+- **Description:** Port number for the catalog service. Required. The server uses `11051` by default.
 
 ### Authentication configuration
 
@@ -306,12 +319,18 @@ The following is a list of configurations for Spark Core.
 #### `spark.jars.packages`
 
 - **Field:** `spark.jars.packages`
-- **Description:** Maven coordinates for ScalarDB Analytics dependencies.
+- **Description:** Maven coordinates for ScalarDB Analytics dependencies. Use `com.scalar-labs:scalardb-analytics-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>` for the Community edition or `com.scalar-labs:scalardb-analytics-enterprise-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>` for the Enterprise Option.
 
 #### `spark.extraListeners`
 
+:::note
+
+This is an Enterprise Option–only feature. The Community edition of ScalarDB Analytics doesn't include usage metering.
+
+:::
+
 - **Field:** `spark.extraListeners`
-- **Description:** Register the ScalarDB Analytics metering listener.
+- **Description:** Register the ScalarDB Analytics metering listener. Use `com.scalar.db.analytics.spark.enterprise.metering.ScalarDbAnalyticsListener` as the value.
 
 ### Catalog configuration
 
@@ -320,11 +339,12 @@ The following is a list of configurations for the catalog.
 #### `spark.sql.catalog.<catalog-name>`
 
 - **Field:** `spark.sql.catalog.<catalog-name>`
-- **Description:** Register the ScalarDB Analytics catalog implementation. Replace `<catalog-name>` with the exact name of the catalog created in ScalarDB Analytics server. Use `com.scalar.db.analytics.spark.ScalarDbAnalyticsCatalog` as the value.
+- **Description:** Register the ScalarDB Analytics catalog implementation. Replace `<catalog-name>` with the exact name of the catalog created in ScalarDB Analytics server. Use `com.scalar.db.analytics.spark.ScalarDbAnalyticsCatalog` as the value for the Community edition or `com.scalar.db.analytics.spark.enterprise.ScalarDbAnalyticsCatalogEnterprise` for the Enterprise Option.
 
 :::important
 
-The `<catalog-name>` must match the catalog name created in ScalarDB Analytics server using the CLI. For example, if you created a catalog named `production` in the server, use `spark.sql.catalog.production`.
+- `ScalarDbAnalyticsCatalogEnterprise` requires the metering listener to be registered in `spark.extraListeners`. In addition, Spark must be able to connect to the metering service, which runs inside the Enterprise Option server (default port: `11052`). If either requirement isn't met, catalog initialization fails and queries cannot run. For details, see [Set Up Usage Metering in ScalarDB Analytics](./set-up-metering.md).
+- The `<catalog-name>` must match the catalog name created in ScalarDB Analytics server using the CLI. For example, if you created a catalog named `production` in the server, use `spark.sql.catalog.production`.
 
 :::
 
@@ -344,6 +364,12 @@ The following is a list of configurations for the server connection.
 - **Default value:** `11051`
 
 #### `spark.sql.catalog.<catalog-name>.server.metering.port`
+
+:::note
+
+This is an Enterprise Option–only feature. The Community edition of ScalarDB Analytics doesn't include usage metering.
+
+:::
 
 - **Field:** `spark.sql.catalog.<catalog-name>.server.metering.port`
 - **Description:** Port number for the metering service.
@@ -389,6 +415,15 @@ The following is a list of configurations for authentication when connecting to 
 
 This section provides some configuration examples.
 
+:::note
+
+The examples are for the Enterprise Option. If you use the Community edition, make the following changes:
+
+- **Server configuration:** Omit the license and metering settings.
+- **Spark configuration:** Omit `spark.extraListeners` and any metering port setting, replace `scalardb-analytics-enterprise-spark-all` with `scalardb-analytics-spark-all` in `spark.jars.packages`, and use `com.scalar.db.analytics.spark.ScalarDbAnalyticsCatalog` as the catalog class.
+
+:::
+
 ### Basic development configuration
 
 The following are examples of configurations for the server, CLI client, and Spark.
@@ -414,6 +449,7 @@ scalar.db.analytics.server.metering.storage.path=/tmp/scalardb-analytics-meterin
 
 ```properties
 scalar.db.analytics.client.server.host=localhost
+scalar.db.analytics.client.server.catalog.port=11051
 ```
 
 #### Spark configuration (`spark-defaults.conf`)
@@ -421,9 +457,9 @@ scalar.db.analytics.client.server.host=localhost
 Replace `<X.Y.Z>` with the ScalarDB Analytics version you want to use.
 
 ```properties
-spark.jars.packages                         com.scalar-labs:scalardb-analytics-spark-all-3.5_2.12:<X.Y.Z>
-spark.extraListeners                        com.scalar.db.analytics.spark.metering.ScalarDbAnalyticsListener
-spark.sql.catalog.analytics                 com.scalar.db.analytics.spark.ScalarDbAnalyticsCatalog
+spark.jars.packages                         com.scalar-labs:scalardb-analytics-enterprise-spark-all-3.5_2.12:<X.Y.Z>
+spark.extraListeners                        com.scalar.db.analytics.spark.enterprise.metering.ScalarDbAnalyticsListener
+spark.sql.catalog.analytics                 com.scalar.db.analytics.spark.enterprise.ScalarDbAnalyticsCatalogEnterprise
 spark.sql.catalog.analytics.server.host     localhost
 ```
 
@@ -462,6 +498,7 @@ scalar.db.analytics.server.metering.storage.path=/tmp/scalardb-analytics-meterin
 
 ```properties
 scalar.db.analytics.client.server.host=localhost
+scalar.db.analytics.client.server.catalog.port=11051
 scalar.db.analytics.client.server.tls.enabled=true
 scalar.db.analytics.client.server.tls.ca_root_cert_path=/path/to/ca.crt
 scalar.db.analytics.client.auth.username=<YOUR_ADMIN_USERNAME>
@@ -539,6 +576,7 @@ scalar.db.analytics.server.metering.storage.prefix=prod/
 
 ```properties
 scalar.db.analytics.client.server.host=analytics.example.com
+scalar.db.analytics.client.server.catalog.port=11051
 scalar.db.analytics.client.server.tls.enabled=true
 scalar.db.analytics.client.server.tls.ca_root_cert_path=/path/to/cert.pem
 ```
@@ -548,9 +586,9 @@ scalar.db.analytics.client.server.tls.ca_root_cert_path=/path/to/cert.pem
 Replace `<X.Y.Z>` with the ScalarDB Analytics version you want to use.
 
 ```properties
-spark.jars.packages                                     com.scalar-labs:scalardb-analytics-spark-all-3.5_2.12:<X.Y.Z>
-spark.extraListeners                                    com.scalar.db.analytics.spark.metering.ScalarDbAnalyticsListener
-spark.sql.catalog.analytics                             com.scalar.db.analytics.spark.ScalarDbAnalyticsCatalog
+spark.jars.packages                                     com.scalar-labs:scalardb-analytics-enterprise-spark-all-3.5_2.12:<X.Y.Z>
+spark.extraListeners                                    com.scalar.db.analytics.spark.enterprise.metering.ScalarDbAnalyticsListener
+spark.sql.catalog.analytics                             com.scalar.db.analytics.spark.enterprise.ScalarDbAnalyticsCatalogEnterprise
 spark.sql.catalog.analytics.server.host                 analytics.example.com
 spark.sql.catalog.analytics.server.tls.enabled          true
 spark.sql.catalog.analytics.server.tls.ca_root_cert_path /path/to/cert.pem

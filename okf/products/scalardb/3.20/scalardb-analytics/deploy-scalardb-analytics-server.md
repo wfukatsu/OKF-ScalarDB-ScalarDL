@@ -19,13 +19,13 @@ editions:
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/scalardb-analytics/deploy-scalardb-analytics-server.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/scalardb-analytics/deploy-scalardb-analytics-server.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # Deploy a ScalarDB Analytics server
@@ -58,7 +58,7 @@ To deploy the ScalarDB Analytics server from AWS Marketplace with a PAYG plan:
 After subscribing, you'll have permission to pull the container image of the ScalarDB Analytics server from the following container registry. You will specify this container registry and pull the container image in a later step, so keep note of it.
 
 ```console
-709825985650.dkr.ecr.us-east-1.amazonaws.com/scalar/scalardb-analytics-server-aws-payg
+709825985650.dkr.ecr.us-east-1.amazonaws.com/scalar/scalardb-analytics-enterprise-server-aws-payg
 ```
 
 :::
@@ -86,7 +86,7 @@ You will specify this container registry in a later step, so keep note of it.
 :::
 
 ```console
-ghcr.io/scalar-labs/scalardb-analytics-server-byol
+ghcr.io/scalar-labs/scalardb-analytics-enterprise-server
 ```
 
 **Other platforms**
@@ -251,7 +251,7 @@ Create your custom values file `scalardb-analytics-server.yaml` based on your en
 ```yaml
 scalarDbAnalyticsServer:
   image:
-    repository: 709825985650.dkr.ecr.us-east-1.amazonaws.com/scalar/scalardb-analytics-server-aws-payg
+    repository: 709825985650.dkr.ecr.us-east-1.amazonaws.com/scalar/scalardb-analytics-enterprise-server-aws-payg
 ```
 
 **BYOL (container offer - supported Kubernetes platform)**
@@ -265,7 +265,7 @@ You need to have a license key (trial license or commercial license) to use Scal
 ```yaml
 scalarDbAnalyticsServer:
   image:
-    repository: ghcr.io/scalar-labs/scalardb-analytics-server-byol
+    repository: ghcr.io/scalar-labs/scalardb-analytics-enterprise-server
   properties: |
     scalar.db.analytics.server.licensing.license_key=<YOUR_LICENSE_KEY>
     scalar.db.analytics.server.licensing.license_check_cert_pem=-----BEGIN CERTIFICATE-----\nMIID...certificate content...\n-----END CERTIFICATE-----
@@ -348,6 +348,7 @@ scalarDbAnalyticsServer:
 scalarDbAnalyticsServer:
   properties: |
     scalar.db.analytics.server.metering.storage.provider=aws-s3
+    scalar.db.analytics.server.metering.storage.containerName=<BUCKET_NAME>
     scalar.db.analytics.server.metering.storage.accessKeyId=<YOUR_ACCESS_KEY>
     scalar.db.analytics.server.metering.storage.secretAccessKey=<YOUR_SECRET_ACCESS_KEY>
 ```
@@ -358,6 +359,7 @@ scalarDbAnalyticsServer:
 scalarDbAnalyticsServer:
   properties: |
     scalar.db.analytics.server.metering.storage.provider=azureblob
+    scalar.db.analytics.server.metering.storage.containerName=<CONTAINER_NAME>
     scalar.db.analytics.server.metering.storage.accessKeyId=<YOUR_ACCESS_KEY>
     scalar.db.analytics.server.metering.storage.secretAccessKey=<YOUR_SECRET_ACCESS_KEY>
 ```
@@ -368,8 +370,7 @@ scalarDbAnalyticsServer:
 scalarDbAnalyticsServer:
   properties: |
     scalar.db.analytics.server.metering.storage.provider=google-cloud-storage
-    scalar.db.analytics.server.metering.storage.accessKeyId=<YOUR_ACCESS_KEY>
-    scalar.db.analytics.server.metering.storage.secretAccessKey=<YOUR_SECRET_ACCESS_KEY>
+    scalar.db.analytics.server.metering.storage.containerName=<BUCKET_NAME>
 ```
 
 **Filesystem**
@@ -425,7 +426,7 @@ scalarDbAnalyticsServer:
 ```yaml
 scalarDbAnalyticsServer:
   image:
-    repository: ghcr.io/scalar-labs/scalardb-analytics-server-byol
+    repository: ghcr.io/scalar-labs/scalardb-analytics-enterprise-server
   properties: |
     # License configurations
     scalar.db.analytics.server.licensing.license_key=<YOUR_LICENSE_KEY>
@@ -436,6 +437,7 @@ scalarDbAnalyticsServer:
     scalar.db.analytics.server.db.password=<POSTGRESQL_PASSWORD>
     # Object storage configurations
     scalar.db.analytics.server.metering.storage.provider=azureblob
+    scalar.db.analytics.server.metering.storage.containerName=<CONTAINER_NAME>
     scalar.db.analytics.server.metering.storage.accessKeyId=<YOUR_ACCESS_KEY>
     scalar.db.analytics.server.metering.storage.secretAccessKey=<YOUR_SECRET_ACCESS_KEY>
   service:
@@ -447,7 +449,7 @@ scalarDbAnalyticsServer:
 ```yaml
 scalarDbAnalyticsServer:
   image:
-    repository: 709825985650.dkr.ecr.us-east-1.amazonaws.com/scalar/scalardb-analytics-server-aws-payg
+    repository: 709825985650.dkr.ecr.us-east-1.amazonaws.com/scalar/scalardb-analytics-enterprise-server-aws-payg
   properties: |
     # Database configurations
     scalar.db.analytics.server.db.contact_points=jdbc:mysql://<MYSQL_SERVER_HOSTNAME>:<MYSQL_SERVER_PORT>/<MYSQL_DATABASE_NAME>
@@ -455,6 +457,7 @@ scalarDbAnalyticsServer:
     scalar.db.analytics.server.db.password=<MYSQL_PASSWORD>
     # Object storage configurations
     scalar.db.analytics.server.metering.storage.provider=aws-s3
+    scalar.db.analytics.server.metering.storage.containerName=<BUCKET_NAME>
     scalar.db.analytics.server.metering.storage.accessKeyId=<YOUR_ACCESS_KEY>
     scalar.db.analytics.server.metering.storage.secretAccessKey=<YOUR_SECRET_ACCESS_KEY>
   service:
@@ -475,7 +478,7 @@ You can use `filesystem` for testing or development purposes only. Filesystem is
 ```yaml
 scalarDbAnalyticsServer:
   image:
-    repository: ghcr.io/scalar-labs/scalardb-analytics-server-byol
+    repository: ghcr.io/scalar-labs/scalardb-analytics-enterprise-server
   properties: |
     # License configurations
     scalar.db.analytics.server.licensing.license_key=<YOUR_LICENSE_KEY>

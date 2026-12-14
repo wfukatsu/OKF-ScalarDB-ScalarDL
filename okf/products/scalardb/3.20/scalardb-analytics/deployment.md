@@ -19,13 +19,13 @@ editions:
 - Enterprise Option
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:27Z'
+  at: '2026-12-14T12:46:13Z'
 sources:
 - id: docs-scalardb
-  resource: https://github.com/scalar-labs/docs-scalardb/blob/07f1d405c35c0f571144367a064e997c61f1bb69/docs/scalardb-analytics/deployment.mdx
+  resource: https://github.com/scalar-labs/docs-scalardb/blob/85ac53f9b4adee31f2a29782dcb59e17fff7c7a7/docs/scalardb-analytics/deployment.mdx
   title: ScalarDB documentation source (MDX)
   author: process:scalar-labs/docs-scalardb
-  last_modified: '2026-12-01T16:38:22Z'
+  last_modified: '2026-12-11T02:12:53Z'
 ---
 
 # Deploy ScalarDB Analytics in Public Cloud Environments
@@ -78,9 +78,9 @@ To enable ScalarDB Analytics, you need to add the following configuration to the
   {
     "Classification": "spark-defaults",
     "Properties": {
-      "spark.jars.packages": "com.scalar-labs:scalardb-analytics-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>",
-      "spark.extraListeners": "com.scalar.db.analytics.spark.metering.ScalarDbAnalyticsListener",
-      "spark.sql.catalog.<CATALOG_NAME>": "com.scalar.db.analytics.spark.ScalarDbAnalyticsCatalog",
+      "spark.jars.packages": "com.scalar-labs:scalardb-analytics-enterprise-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>",
+      "spark.extraListeners": "com.scalar.db.analytics.spark.enterprise.metering.ScalarDbAnalyticsListener",
+      "spark.sql.catalog.<CATALOG_NAME>": "com.scalar.db.analytics.spark.enterprise.ScalarDbAnalyticsCatalogEnterprise",
       "spark.sql.catalog.<CATALOG_NAME>.server.host": "<CATALOG_SERVER_HOST>",
       "spark.sql.catalog.<CATALOG_NAME>.server.catalog.port": "11051",
       "spark.sql.catalog.<CATALOG_NAME>.server.metering.port": "11052"
@@ -124,7 +124,7 @@ You first need to configure the Software setting in the same way as the [Spark d
 
 set -eu -o pipefail
 cd /var/lib/spark
-sudo -u spark /usr/lib/spark/sbin/start-connect-server.sh --packages org.apache.spark:spark-connect_<SCALA_VERSION>:<SPARK_FULL_VERSION>,com.scalar-labs:scalardb-analytics-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>
+sudo -u spark /usr/lib/spark/sbin/start-connect-server.sh --packages org.apache.spark:spark-connect_<SCALA_VERSION>:<SPARK_FULL_VERSION>,com.scalar-labs:scalardb-analytics-enterprise-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>
 ```
 
     The following describes what you should change the content in the angle brackets to:
@@ -189,10 +189,10 @@ Note that Databricks provides a modified version of Apache Spark, which works di
 ### Prepare an init script for loading the ScalarDB Analytics library JAR
 
 1. Download the ScalarDB Analytics library JAR file from the Maven repository. Choose the appropriate JAR file based on your Spark, Scala, and ScalarDB versions:
-   - [scalardb-analytics-spark-all-3.4_2.13 (Spark v3.4, Scala v2.13)](https://repo1.maven.org/maven2/com/scalar-labs/scalardb-analytics-spark-all-3.4_2.13/)
-   - [scalardb-analytics-spark-all-3.5_2.13 (Spark v3.5, Scala v2.13)](https://repo1.maven.org/maven2/com/scalar-labs/scalardb-analytics-spark-all-3.5_2.13/)
-   - [scalardb-analytics-spark-all-3.4_2.12 (Spark v3.4, Scala v2.12)](https://repo1.maven.org/maven2/com/scalar-labs/scalardb-analytics-spark-all-3.4_2.12/)
-   - [scalardb-analytics-spark-all-3.5_2.12 (Spark v3.5, Scala v2.12)](https://repo1.maven.org/maven2/com/scalar-labs/scalardb-analytics-spark-all-3.5_2.12/)
+   - [scalardb-analytics-enterprise-spark-all-3.4_2.13 (Spark v3.4, Scala v2.13)](https://repo1.maven.org/maven2/com/scalar-labs/scalardb-analytics-enterprise-spark-all-3.4_2.13/)
+   - [scalardb-analytics-enterprise-spark-all-3.5_2.13 (Spark v3.5, Scala v2.13)](https://repo1.maven.org/maven2/com/scalar-labs/scalardb-analytics-enterprise-spark-all-3.5_2.13/)
+   - [scalardb-analytics-enterprise-spark-all-3.4_2.12 (Spark v3.4, Scala v2.12)](https://repo1.maven.org/maven2/com/scalar-labs/scalardb-analytics-enterprise-spark-all-3.4_2.12/)
+   - [scalardb-analytics-enterprise-spark-all-3.5_2.12 (Spark v3.5, Scala v2.12)](https://repo1.maven.org/maven2/com/scalar-labs/scalardb-analytics-enterprise-spark-all-3.5_2.12/)
 2. Upload the JAR file to the Databricks workspace.
 3. Create an init script as follows, replacing `<PATH_TO_YOUR_JAR_FILE_IN_WORKSPACE>` with the path to your JAR file in the Databricks workspace:
 
@@ -223,8 +223,8 @@ ScalarDB Analytics works with all-purpose compute on Databricks. When you launch
 5. In the `Advanced` section, select the `Spark` tab, and enter the following configurations in `Spark config`:
 
 ```
-spark.extraListeners com.scalar.db.analytics.spark.metering.ScalarDbAnalyticsListener
-spark.sql.catalog.<CATALOG_NAME> com.scalar.db.analytics.spark.ScalarDbAnalyticsCatalog
+spark.extraListeners com.scalar.db.analytics.spark.enterprise.metering.ScalarDbAnalyticsListener
+spark.sql.catalog.<CATALOG_NAME> com.scalar.db.analytics.spark.enterprise.ScalarDbAnalyticsCatalogEnterprise
 spark.sql.catalog.<CATALOG_NAME>.server.host <CATALOG_SERVER_HOST>
 spark.sql.catalog.<CATALOG_NAME>.server.catalog.port 11051
 spark.sql.catalog.<CATALOG_NAME>.server.metering.port 11052
@@ -331,9 +331,9 @@ To enable ScalarDB Analytics, add the following configuration to the Spark pool 
 3. Create a new configuration or edit an existing one with the following properties:
 
 ```text
-spark.jars.packages com.scalar-labs:scalardb-analytics-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>
-spark.extraListeners com.scalar.db.analytics.spark.metering.ScalarDbAnalyticsListener
-spark.sql.catalog.<CATALOG_NAME> com.scalar.db.analytics.spark.ScalarDbAnalyticsCatalog
+spark.jars.packages com.scalar-labs:scalardb-analytics-enterprise-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>
+spark.extraListeners com.scalar.db.analytics.spark.enterprise.metering.ScalarDbAnalyticsListener
+spark.sql.catalog.<CATALOG_NAME> com.scalar.db.analytics.spark.enterprise.ScalarDbAnalyticsCatalogEnterprise
 spark.sql.catalog.<CATALOG_NAME>.server.host <CATALOG_SERVER_IP>
 spark.sql.catalog.<CATALOG_NAME>.server.catalog.port 11051
 spark.sql.catalog.<CATALOG_NAME>.server.metering.port 11052
@@ -646,7 +646,7 @@ The following is an example Helm values file:
 ```yaml
 scalarDbAnalyticsServer:
   image:
-    repository: ghcr.io/scalar-labs/scalardb-analytics-server-byol
+    repository: ghcr.io/scalar-labs/scalardb-analytics-enterprise-server
   properties: |
     # License configuration
     scalar.db.analytics.server.licensing.license_key=<YOUR_LICENSE_KEY>
@@ -659,9 +659,7 @@ scalarDbAnalyticsServer:
 
     # Metering storage configuration
     scalar.db.analytics.server.metering.storage.provider=google-cloud-storage
-    scalar.db.analytics.server.metering.storage.bucket_name=<BUCKET_NAME>
-    scalar.db.analytics.server.metering.storage.accessKeyId=<GCS_ACCESS_KEY>
-    scalar.db.analytics.server.metering.storage.secretAccessKey=<GCS_SECRET_KEY>
+    scalar.db.analytics.server.metering.storage.containerName=<BUCKET_NAME>
   serviceAccount:
     serviceAccountName: scalardb-analytics-server
 ```
@@ -674,8 +672,6 @@ Replace the following placeholders:
 - `<DB_USERNAME>`: The database username
 - `<DB_PASSWORD>`: The database password
 - `<BUCKET_NAME>`: The Cloud Storage bucket name for storing metering information. For how to create a bucket, refer to [Create buckets](https://cloud.google.com/storage/docs/creating-buckets).
-- `<GCS_ACCESS_KEY>`: The Cloud Storage HMAC access key
-- `<GCS_SECRET_KEY>`: The Cloud Storage HMAC secret key. For how to create HMAC keys, refer to [Manage HMAC keys](https://cloud.google.com/storage/docs/authentication/managing-hmackeys).
 
 **5. Verify the ScalarDB Analytics server host address**
 
@@ -702,9 +698,9 @@ You can create a Dataproc Compute cluster by running the following command:
 gcloud dataproc clusters create <CLUSTER_NAME> \
   --region=<REGION> \
   --subnet=projects/<PROJECT_ID>/regions/<REGION>/subnetworks/<SUBNET_NAME> \
-  --properties=spark:spark.jars.packages=com.scalar-labs:scalardb-analytics-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION> \
-  --properties=spark:spark.extraListeners=com.scalar.db.analytics.spark.metering.ScalarDbAnalyticsListener \
-  --properties=spark:spark.sql.catalog.<CATALOG_NAME>=com.scalar.db.analytics.spark.ScalarDbAnalyticsCatalog \
+  --properties=spark:spark.jars.packages=com.scalar-labs:scalardb-analytics-enterprise-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION> \
+  --properties=spark:spark.extraListeners=com.scalar.db.analytics.spark.enterprise.metering.ScalarDbAnalyticsListener \
+  --properties=spark:spark.sql.catalog.<CATALOG_NAME>=com.scalar.db.analytics.spark.enterprise.ScalarDbAnalyticsCatalogEnterprise \
   --properties=spark:spark.sql.catalog.<CATALOG_NAME>.server.host=<CATALOG_SERVER_HOST> \
   --properties=spark:spark.sql.catalog.<CATALOG_NAME>.server.catalog.port=11051 \
   --properties=spark:spark.sql.catalog.<CATALOG_NAME>.server.metering.port=11052 \
@@ -792,15 +788,15 @@ spark = (
     .dataprocSessionConfig(session_config)
     .config(
         "spark.jars.packages",
-        "com.scalar-labs:scalardb-analytics-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>",
+        "com.scalar-labs:scalardb-analytics-enterprise-spark-all-<SPARK_VERSION>_<SCALA_VERSION>:<SCALARDB_ANALYTICS_VERSION>",
     )
     .config(
         "spark.extraListeners",
-        "com.scalar.db.analytics.spark.metering.ScalarDbAnalyticsListener",
+        "com.scalar.db.analytics.spark.enterprise.metering.ScalarDbAnalyticsListener",
     )
     .config(
         "spark.sql.catalog.<CATALOG_NAME>",
-        "com.scalar.db.analytics.spark.ScalarDbAnalyticsCatalog",
+        "com.scalar.db.analytics.spark.enterprise.ScalarDbAnalyticsCatalogEnterprise",
     )
     .config("spark.sql.catalog.<CATALOG_NAME>.server.host", "<CATALOG_SERVER_HOST>")
     .config("spark.sql.catalog.<CATALOG_NAME>.server.catalog.port", "11051")

@@ -1,7 +1,7 @@
 ---
 type: Product Version
 title: ScalarDB Native JDBC 3.20
-description: Documentation set for ScalarDB Native JDBC 3.20 (release 3.20.1), generated from the source repository.
+description: Documentation set for ScalarDB Native JDBC 3.20 (release 3.20.2), generated from the source repository.
 resource: https://github.com/scalar-labs/scalardb-native-jdbc/tree/3.20
 tags:
 - scalardb-native-jdbc
@@ -11,7 +11,7 @@ status: stable
 product: scalardb-native-jdbc
 product_title: ScalarDB Native JDBC
 version: '3.20'
-patch_version: 3.20.1
+patch_version: 3.20.2
 prerelease: false
 url_path: '3.20'
 maintenance: supported
@@ -19,13 +19,13 @@ is_latest: true
 concept_count: 14
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:38:50Z'
+  at: '2026-12-14T12:46:25Z'
 sources:
 - id: scalardb-native-jdbc
-  resource: https://github.com/scalar-labs/scalardb-native-jdbc/tree/c022dbce3ca8e052ae224e1615affe3fc67edc1a
+  resource: https://github.com/scalar-labs/scalardb-native-jdbc/tree/9e5bad4f4fe8a87a633340061cef497807695ecb
   title: ScalarDB Native JDBC source repository
   author: process:scalar-labs/scalardb-native-jdbc
-  last_modified: '2026-11-26T20:16:56Z'
+  last_modified: '2026-12-02T13:50:31Z'
 ---
 
 # ScalarDB Native JDBC 3.20
@@ -36,9 +36,9 @@ Supported release.
 |---|---|
 | Product | ScalarDB Native JDBC |
 | Version line | 3.20 |
-| Latest release of the line | 3.20.1 |
+| Latest release of the line | 3.20.2 |
 | Source branch | `3.20` |
-| Upstream source | https://github.com/scalar-labs/scalardb-native-jdbc @ `c022dbce3ca8` |
+| Upstream source | https://github.com/scalar-labs/scalardb-native-jdbc @ `9e5bad4f4fe8` |
 | Concepts in this version | 14 |
 
 ## By lifecycle phase

@@ -2,7 +2,7 @@
 type: Reference
 title: SQL reference
 description: The frontend accepts PostgreSQL 16's SQL dialect and reports itself to clients as PostgreSQL 16.0. This page summarizes what it supports. What it refuses, and where its results can differ from PostgreSQL, is listed in LIMITATIONS.md.
-resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/docs/user/sql-reference.md
+resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/3a56d20d170069755da8dee8f685842d9ed132ac/docs/user/sql-reference.md
 tags:
 - scalardb-postgres-frontend
 - v3.20
@@ -18,13 +18,13 @@ doc_id: user/sql-reference
 lifecycle_phase: implement
 generated:
   by: process:okf-build/1.0.0
-  at: '2026-12-02T02:37:51Z'
+  at: '2026-12-14T12:46:23Z'
 sources:
 - id: scalardb-postgres-frontend
-  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/1efb637582802786b61ac1d70f6f48ec345b61a9/docs/user/sql-reference.md
+  resource: https://github.com/scalar-labs/scalardb-postgres-frontend/blob/3a56d20d170069755da8dee8f685842d9ed132ac/docs/user/sql-reference.md
   title: ScalarDB PostgreSQL Frontend source repository — docs/user/sql-reference.md
   author: process:scalar-labs/scalardb-postgres-frontend
-  last_modified: '2026-11-25T20:08:46Z'
+  last_modified: '2026-12-14T09:56:45Z'
 ---
 
 # SQL reference
@@ -56,7 +56,7 @@ setting `search_path`, such as `SET search_path = public, inventory`.
 | Transactions | `BEGIN`, `START TRANSACTION`, `COMMIT`, `ROLLBACK`, `SAVEPOINT`, `RELEASE SAVEPOINT`, `ROLLBACK TO SAVEPOINT`, `SET TRANSACTION`, read-only transactions |
 | Users and privileges | `CREATE USER`, `CREATE ROLE`, `ALTER USER`, `ALTER ROLE`, `DROP USER`, `DROP ROLE`, `GRANT`, `REVOKE`, with ScalarDB Cluster authentication enabled. For details, see [Security](./security.md). |
 | Session | `SET`, `SET LOCAL`, `SHOW`, `RESET`, `DISCARD`, `DEALLOCATE` |
-| Other | `EXPLAIN`, `EXPLAIN ANALYZE`; `VACUUM` and `ANALYZE` are accepted and do nothing |
+| Other | `EXPLAIN`, `EXPLAIN ANALYZE`; `VACUUM`, `ANALYZE`, `CLOSE ALL`, `UNLISTEN` and `SELECT pg_advisory_unlock_all()` are accepted and do nothing, so that clients such as Npgsql can reset a pooled connection |
 
 The following are not supported and fail with an error: `COPY`, views, sequences, cursors (`DECLARE`,
 `FETCH`), `MERGE`, functions and procedures (`CREATE FUNCTION`), triggers, `COMMENT ON`, `LISTEN` and
@@ -90,7 +90,7 @@ types further, as described in the ScalarDB documentation.
 | `char(n)`, `character(n)` | `TEXT` | Yes | Padded with spaces as in PostgreSQL. |
 | `varchar(n)`, `character varying(n)` | `TEXT` | Yes | Length checked as in PostgreSQL. |
 | `text` | `TEXT` | Yes | |
-| `uuid` | `TEXT` | Yes | The column is a `text` column. |
+| `uuid` | `TEXT` | Yes | Kept as `uuid`: clients read it as their UUID type. Values are stored in PostgreSQL's canonical text form, which sorts as `uuid` does. A `uuid` column created by an earlier release stays a `text` column. |
 | `bytea` | `BLOB` | Yes | |
 | `date` | `DATE` | Yes | Years 1000 to 9999. |
 | `time` | `TIME` | Yes | Microseconds, as in PostgreSQL. |
